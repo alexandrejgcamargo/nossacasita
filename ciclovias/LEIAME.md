@@ -1,9 +1,12 @@
 # Ciclovias do Plano Piloto
 
-Mapa de ciclovias de Asa Norte, Asa Sul e Sudoeste, com satélite e links para fotos de rua.
+Mapa de ciclovias do Plano Piloto e de 10 km em volta, com satélite, caminhos e links para fotos de rua.
 
 - `index.html`: a página do mapa.
 - `dados/dados.js`: cópia das ciclovias, dos bicicletários, das oficinas e das quadras.
+- `dados/ruas.json`: rede de ruas e ciclovias, compactada, usada para pintar as ruas e traçar caminhos.
+- `rotas.js`: traça os caminhos no próprio aparelho.
+- `ferramentas/ruas.mjs`: monta a rede e classifica as ruas pela velocidade.
 - `ferramentas/regras.mjs`: área coberta e regras de classificação.
 - `ferramentas/avisos.mjs`: calcula cruzamentos com vias movimentadas e pontos em que a ciclovia para.
 - `ferramentas/passeios.mjs`: passeios sugeridos. Depois de pedalar um trajeto inteiro, ponha a data em `testado`.
@@ -15,6 +18,14 @@ Mapa de ciclovias de Asa Norte, Asa Sul e Sudoeste, com satélite e links para f
 ## Atualizar
 
 No GitHub: **Actions > Atualizar ciclovias > Run workflow**. Depois disso, roda sozinho no dia 3 de cada mês. Se o servidor recusar ou responder com poucos dados, a cópia anterior fica como está.
+
+## Ruas e caminhos
+
+- Rosa-claro: limite de até 40 km/h, ou rua comum sem limite informado. Rosa mais escuro: acima de 40, ou avenida sem limite informado.
+- O caminho respeita mão única, nunca usa via de 80 km/h ou mais e não usa rua com acesso privado ou proibida para bicicletas no OpenStreetMap.
+- Os pesos de "Mais ciclovia", "Mais curto" e "Até 40 km/h" ficam em `PESO`, no começo de `rotas.js`.
+- Da rua para a ciclovia, a passagem é suposta quando a esquina fica a até 30 m. Guias, grades e degraus não aparecem nos dados.
+- O tempo usa 12 km/h.
 
 ## Avisos e passeios
 

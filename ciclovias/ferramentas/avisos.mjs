@@ -16,7 +16,7 @@ export const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const sim = (v) => v && v !== 'no';
 const nivel = (t) => (t.layer ? +t.layer : sim(t.tunnel) ? -1 : sim(t.bridge) ? 1 : 0);
 
-function cruza(a, b, c, d) {
+export function cruza(a, b, c, d) {
   const r = [b[0] - a[0], b[1] - a[1]], s = [d[0] - c[0], d[1] - c[1]], q = r[0] * s[1] - r[1] * s[0];
   if (!q) return null;
   const t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / q, u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / q;
