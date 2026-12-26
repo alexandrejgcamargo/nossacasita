@@ -115,3 +115,9 @@ O modo foco (`body.foco`, guardado em `ciclovias-foco`) usa o fundo escuro e dei
 "Simular trajeto" faz o marcador percorrer a linha do caminho (20 m a cada 0,4 s) com a mesma tela do Seguir, sem GPS, sem voz e sem registrar distância. O botão "Ver a rua deste ponto" abre o Street View em outra aba, já virado para o rumo do caminho; a simulação para enquanto a aba do mapa está escondida. O Street View não é embutido na página: os termos da Google Maps Platform (3.2.3(e)) não permitem o conteúdo deles junto de mapa que não seja Google.
 
 Na simulação pode aparecer uma janelinha com a foto da rua do Mapillary (fotos de voluntários, CC BY-SA, com crédito e link na legenda da foto). Ela só liga com um token de cliente do Mapillary, gratuito, criado em mapillary.com/dashboard/developers: vai na constante `MAPILLARY` do `index.html` ou, só num aparelho, em `localStorage['ciclovias-mapillary']`. Sem token, nada é pedido ao Mapillary e a janelinha não aparece. A busca usa `graph.mapillary.com/images` (raio de 40 m, a cada 60 m de caminho) e escolhe a foto mais alinhada com o rumo; onde não há foto, a janelinha some. Testado só com resposta simulada.
+
+## Tela inicial, voz no modo foco e progresso no caminho
+
+Ao abrir, se há casa, trabalho, "voltar por onde vim" ou caminhos salvos, a ficha "Para onde?" os oferece a um toque (`inicio()`); sem nada guardado, o mapa abre limpo. No modo foco a voz fala só na hora da curva e nos cruzamentos e fins de ciclovia; o aviso antecipado de curva e o de faixa de pedestres ficam de fora (o cartão continua mostrando). A simulação não vibra.
+
+O progresso no caminho (`passo`) procura primeiro perto de onde a pessoa já estava na linha (60 m atrás a 350 m adiante) e só olha a linha inteira se ela não estiver ali. Antes valia o ponto mais próximo da linha toda, e num caminho de ida e volta pela mesma rua a posição pulava de um sentido para o outro e podia dar "Você chegou" na partida.

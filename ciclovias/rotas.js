@@ -130,11 +130,13 @@ function subidas(bruto) {
   for (let i = n; i < perfil.length; i++) pior = Math.max(pior, (perfil[i][1] - perfil[i - n][1]) / (perfil[i][0] - perfil[i - n][0]));
   return { perfil, sobe: Math.round(sobe), pior: Math.round(pior * 100), min: Math.round(min), max: Math.round(max) };
 }
-/** Ponto de uma linha mais perto de `p`: metros desde o começo e distância até a linha. */
-function aoLongo(l, p) {
+/** Ponto de uma linha mais perto de `p`: metros desde o começo e distância até a linha. Com `de` e `ate` (metros), só olha esse pedaço da linha; devolve null se o pedaço não existe. */
+function aoLongo(l, p, de = -Infinity, ate = Infinity) {
   let m = null, s = 0;
   for (let k = 1; k < l.length; k++) {
-    const a = l[k - 1], b = l[k], z = dist(a, b), ux = (b[0] - a[0]) * KX, uy = (b[1] - a[1]) * KY, q = ux * ux + uy * uy;
+    const a = l[k - 1], b = l[k], z = dist(a, b);
+    if (s + z < de || s > ate) { s += z; continue; }
+    const ux = (b[0] - a[0]) * KX, uy = (b[1] - a[1]) * KY, q = ux * ux + uy * uy;
     const f = q ? Math.max(0, Math.min(1, ((p[0] - a[0]) * KX * ux + (p[1] - a[1]) * KY * uy) / q)) : 0;
     const d = dist(p, [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])]);
     if (!m || d < m.d) m = { d, m: s + f * z };
