@@ -47,6 +47,7 @@ button:active,a.b:active{filter:brightness(.88)}@media(hover:hover){button:hover
 #gtopo{align-self:flex-end;width:min(64vw,236px);margin-top:env(safe-area-inset-top);display:grid;grid-template-columns:76px minmax(0,1fr);background:var(--papel);color:var(--ink)}#gseta{background:var(--azul);display:grid;place-items:center;min-height:76px}#gseta svg{transition:transform .24s}#gseta.pare{background:#1A1A1A}#gseta.olhe{background:var(--amarelo)}
 #gd{font:700 32px/1 Urbanist,sans-serif;margin:0;padding:0 8px;align-self:center;text-align:center}#gt{grid-column:1/-1;margin:0;padding:8px 12px 10px;font-size:16px;line-height:1.25;font-weight:600}
 #gdepois{grid-column:1/-1;margin:0;padding:7px 12px;font-size:14px;line-height:1.25;background:var(--ceu);color:#1A1A1A}#ga{grid-column:1/-1;background:var(--amarelo);color:#1A1A1A;padding:8px 12px;font-weight:600;font-size:14px;margin:0}
+#norte{position:absolute;left:0;top:env(safe-area-inset-top);width:76px;min-height:76px;display:grid;place-items:center;align-content:center;gap:2px;padding:6px 2px;font:700 12.5px/1.1 Urbanist,sans-serif}#norte svg{transition:transform .5s linear}#norte[aria-pressed=true]{background:var(--amarelo);color:#1A1A1A}@media(prefers-reduced-motion:reduce){#norte svg{transition:none}}
 #gfalta{background:var(--papel);margin:0;padding:10px 14px;font:700 18px/1.2 Urbanist,sans-serif}#gbot{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .segura{position:relative;overflow:hidden;min-height:60px;touch-action:none;-webkit-user-select:none;user-select:none}.segura::before{content:"";position:absolute;inset:0 100% 0 0;background:#1A1A1A;opacity:.35}.segura.indo::before{right:0;transition:right 1.2s linear}.segura span{position:relative}
 @media(prefers-reduced-motion:reduce){#gseta svg{transition:none}}#luz[aria-pressed=true],#voz[aria-pressed=true]{background:var(--amarelo);color:var(--escuro)}#eixao[aria-pressed=true]{background:var(--amarelo)!important;color:var(--escuro)!important}
@@ -100,6 +101,7 @@ button:active,a.b:active{filter:brightness(.88)}@media(hover:hover){button:hover
 </div>
 <div id="aviso" class="vermelho" role="status" hidden></div>
 <section id="guia" aria-label="Seguindo o caminho">
+ <button class="azul" id="norte" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="#D0312D" d="M12 1l5 11H7z"/><path fill="#F6F7F1" d="M7 12h10l-5 11z"/></svg><span></span></button>
  <div id="gtopo" aria-live="polite"><div id="gseta"><svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path fill="#FAE84E" d="M12 2 3 11h18z"/><path fill="#F6F7F1" d="M9 11h6v11H9z"/></svg></div><p id="gd"></p><p id="gt"></p><p id="gdepois" hidden></p><p id="ga" hidden></p></div>
  <div><p id="gfalta"></p><div id="gbot"><button class="vermelho segura" id="sair" type="button"><span>Segure para sair</span></button><button class="ceu segura" id="voz" type="button" aria-pressed="true"><span></span></button></div></div>
 </section>
@@ -301,6 +303,10 @@ function tour(i){passoAtual=i;if(i>=PASSOS.length){passoAtual=-1;try{localStorag
  const[t,x,o]=PASSOS[i];painel(t,x,{...o,acoes:true});mostra('passo');$('passo').textContent=i<PASSOS.length-1?'Próximo ('+(i+1)+' de '+PASSOS.length+')':'Começar'}
 const novato=()=>{try{return!localStorage.getItem('ciclovias-visto')}catch{return false}};
 // ---------- voz nos avisos de quem segue o caminho
+let norteFixo=false;try{norteFixo=localStorage.getItem('ciclovias-norte')==='sim'}catch{}
+/** Rumo do caminho logo à frente, em graus a partir do norte. */
+const rumoAdiante=(l,d)=>{const a=pontoEm(l,d+4),b=pontoEm(l,d+38);return a[0]===b[0]&&a[1]===b[1]?null:rumo(a,b)};
+const pintaNorte=g=>{const b=$('norte');b.setAttribute('aria-pressed',norteFixo);b.lastElementChild.textContent=norteFixo?'Norte travado':'Mapa gira';b.firstElementChild.style.transform='rotate('+(norteFixo?0:-g)+'deg)'};
 let comVoz=true;try{comVoz=localStorage.getItem('ciclovias-voz')!=='nao'}catch{}
 function fala(t){if(!comVoz||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=1.05;speechSynthesis.speak(u)}catch{}}
 // ---------- lista de botões dentro da ficha
@@ -414,7 +420,7 @@ function passo(m,p){
    const antes=VAI.de;VAI.de={n:'Onde estou',eu:true,ll:new maplibregl.LngLat(...ll)};const c=tracar(m);
    if(c.falha)VAI.de=antes;else{$('de').value='Onde estou';seg.av=noCaminho(c);seg.curvas=curvas(c);seg.ditos.clear();seg.fora=0;refeito=true;x=ROTAS.aoLongo(c.l,ll);navigator.vibrate?.(80);fala('Você saiu do caminho. Refiz a partir daqui.')}}}
  else seg.fora=0;
- partida?.remove();(moto??=novaMoto()).setLngLat(ll).addTo(m);if(seg.ant&&Math.abs(ll[0]-seg.ant[0])>2e-5)moto.getElement().lastChild.style.transform=ll[0]<seg.ant[0]?'scaleX(-1)':'';
+ partida?.remove();(moto??=novaMoto()).setLngLat(ll).addTo(m);if(seg.ant&&Math.abs(ll[0]-seg.ant[0])>2e-5)moto.getElement().lastChild.style.transform=norteFixo&&ll[0]<seg.ant[0]?'scaleX(-1)':'';
  // distância percorrida: só sinal bom, passo de 4 a 250 m e no máximo 50 km/h
  {const t=Date.now();if(!seg.ant){seg.ant=ll;seg.t=t}else if(p.coords.accuracy<=40){const d=ROTAS.dist(seg.ant,ll);if(d>=4){if(d<=250&&d/((t-seg.t)/1000||1)<=14){seg.andou+=d;somaKm(d)}seg.ant=ll;seg.t=t}}}
  const falta=rota.m-x.m;m.getSource('feito').setData(fc(x.m>5?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:ate(rota.l,x.m)}}]:[]));
@@ -432,13 +438,15 @@ function passo(m,p){
   a:refeito?'Você saiu do caminho. Refiz a partir daqui.':seg.fora?'Você parece fora da linha do caminho.':'',falta:'Faltam '+emKm(falta)+' · cerca de '+minutos(falta,modo)+' min'}
   :{d:emKm(falta),t:'Siga em frente até a chegada',a:seg.fora?'Você parece fora da linha do caminho.':'',falta:'Faltam '+emKm(falta)+' · cerca de '+minutos(falta,modo)+' min'});
  // ao começar, aproxima um pouco; depois respeita o zoom que a pessoa escolher com a pinça
- if(!seg.perto){seg.perto=true;m.easeTo({center:ll,zoom:Math.max(m.getZoom(),17.2),duration:900,offset:[0,30]})}else
- if(Date.now()-seg.livre>8000)m.easeTo({center:ll,zoom:Math.max(m.getZoom(),17),duration:1000,easing:t=>t,offset:[0,30]})} // 8 s depois de a pessoa mexer no mapa, ele volta a acompanhar de perto
+ // por padrão o mapa gira para o rumo do caminho à frente e deixa mais mapa adiante; com o norte travado, fica como um mapa de papel
+ {seg.rumo=rumoAdiante(rota.l,x.m)??seg.rumo??0;const g=norteFixo?0:seg.rumo;pintaNorte(g);const cam={center:ll,bearing:g,offset:[0,norteFixo?30:110]};
+ if(!seg.perto){seg.perto=true;m.easeTo({...cam,zoom:Math.max(m.getZoom(),17.2),duration:900})}
+ else if(Date.now()-seg.livre>8000)m.easeTo({...cam,zoom:Math.max(m.getZoom(),17),duration:1000,easing:t=>t})}} // 8 s depois de a pessoa mexer no mapa, ele volta a acompanhar de perto
 /** Começo de uma linha, até `m` metros. */
 function ate(l,m){const o=[l[0]];let s=0;for(let k=1;k<l.length;k++){const z=ROTAS.dist(l[k-1],l[k]);if(s+z>=m){const f=z?(m-s)/z:0;o.push([l[k-1][0]+f*(l[k][0]-l[k-1][0]),l[k-1][1]+f*(l[k][1]-l[k-1][1])]);break}o.push(l[k]);s+=z}return o}
 /** Encerra o acompanhamento. Sem `fica`, volta ao resumo do caminho. */
 function parar(m,fica){
- if(!seg)return;moto?.remove();balao?.remove();pino?.remove();if(!fica&&QUEM[quem]&&seg.andou>50)aviso('Registrado: '+emKm(seg.andou)+' neste trajeto.',true);navigator.geolocation.clearWatch(seg.id);seg.trava?.release?.().catch(()=>{});seg=null;m.getSource('feito')?.setData(fc([]));window.speechSynthesis?.cancel();document.body.classList.remove('seguindo');medirTopo();mostra();
+ if(!seg)return;moto?.remove();balao?.remove();pino?.remove();if(!fica&&QUEM[quem]&&seg.andou>50)aviso('Registrado: '+emKm(seg.andou)+' neste trajeto.',true);navigator.geolocation.clearWatch(seg.id);seg.trava?.release?.().catch(()=>{});seg=null;m.setBearing(0);m.getSource('feito')?.setData(fc([]));window.speechSynthesis?.cancel();document.body.classList.remove('seguindo');medirTopo();mostra();
  if(!fica)caminho(m)}
 document.addEventListener('visibilitychange',()=>{if(seg&&document.visibilityState==='visible')navigator.wakeLock?.request('screen').then(t=>{if(seg)seg.trava=t;else t.release()}).catch(()=>{})});
 // ---------- relatar um problema
@@ -675,7 +683,7 @@ function ligarBusca(m){
    poe('de',{n:'Onde estou',eu:true,ll});seguir()},()=>{if(eu===vez)recado('Não consegui obter sua localização. Veja a permissão no navegador ou digite o endereço.')},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})};
  $('irate').onclick=()=>{if(!ponto0?.ll)return;const{ll,salvo}=ponto0;abrirRota(true);poe('ate',{n:salvo,ll:[ll.lng,ll.lat]});seguir()};
  document.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{modo=b.dataset.modo;caminho(m)});
- $('eixao').onclick=()=>{eixao=!eixao;caminho(m)};$('seguir').onclick=()=>acompanhar(m);segura($('sair'),()=>parar(m));segura($('voz'),()=>{comVoz=!comVoz;try{localStorage.setItem('ciclovias-voz',comVoz?'sim':'nao')}catch{}pintaVoz();if(comVoz)fala('Voz ligada.');else window.speechSynthesis?.cancel()});$('relatar').onclick=relatar;
+ $('eixao').onclick=()=>{eixao=!eixao;caminho(m)};$('seguir').onclick=()=>acompanhar(m);segura($('sair'),()=>parar(m));$('norte').onclick=()=>{norteFixo=!norteFixo;try{localStorage.setItem('ciclovias-norte',norteFixo?'sim':'nao')}catch{}pintaNorte(seg?.rumo??0);if(seg){seg.livre=0;m.easeTo({bearing:norteFixo?0:seg.rumo??0,duration:500})}};pintaNorte(0);segura($('voz'),()=>{comVoz=!comVoz;try{localStorage.setItem('ciclovias-voz',comVoz?'sim':'nao')}catch{}pintaVoz();if(comVoz)fala('Voz ligada.');else window.speechSynthesis?.cancel()});$('relatar').onclick=relatar;
  $('luz').onclick=()=>{luz=!luz;$('luz').setAttribute('aria-pressed',luz);m.setLayoutProperty('escuro','visibility',luz?'visible':'none');legenda(m)};$('como').onclick=()=>tour(0);$('vel').onclick=()=>escolherVel(m);$('bat').onclick=()=>escolherBat(m);$('fixo').onclick=()=>definirFixo(m);$('offline').onclick=()=>verOffline(m);$('passo').onclick=()=>tour(passoAtual+1);
  $('instalar').onclick=async()=>{if(!instalavel)return;instalavel.prompt();await instalavel.userChoice.catch(()=>{});instalavel=null;$('instalar').hidden=true};
  const pintaVoz=()=>{$('voz').setAttribute('aria-pressed',comVoz);$('voz').firstElementChild.textContent=comVoz?'Segure: calar a voz':'Segure: ligar a voz'};pintaVoz();

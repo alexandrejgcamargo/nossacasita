@@ -105,3 +105,5 @@ Com o Seguir ligado, o mapa aproxima um pouco (zoom 17,2 na primeira posição; 
 Segurar o dedo no mapa durante o Seguir abre só o balão "Ver a rua aqui" (Street View em outra aba), sem mexer no caminho. Sair do Seguir continua sendo apenas pelo botão de segurar 1,2 s. Os avatares e o autopropelido vêm de `imagens/avatar-xan.webp`, `avatar-isa.webp` e `autopropelido.webp` (ilustrações geradas por Xan; no avatar do Xan o capacete foi trocado para branco e os dois ganharam fundo de cor). Se um arquivo faltar, entra o desenho reserva do código (`BONECO`, `MOTO`).
 
 O mapa acompanha a posição a cada sinal do GPS, com zoom mínimo de 17. Se a pessoa arrastar ou usar a pinça, o mapa fica onde ela deixou por 8 s e depois volta a acompanhar.
+
+Por padrão o mapa gira para o rumo do caminho logo à frente (dos 4 aos 38 m adiante na linha, não a bússola do aparelho), com o marcador mais embaixo para sobrar mapa adiante. O botão do canto de cima à esquerda alterna entre "Mapa gira" e "Norte travado"; a escolha fica em `ciclovias-norte`. Ao sair do Seguir o mapa volta ao norte.
