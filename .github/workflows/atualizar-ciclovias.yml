@@ -4,8 +4,7 @@ on:
   schedule:
     - cron: '17 9 3 * *' # dia 3 de cada mês, 6h17 em Brasília
 permissions:
-  contents: write
-  pages: write
+  contents: read
 jobs:
   atualizar:
     runs-on: ubuntu-latest
@@ -15,15 +14,7 @@ jobs:
         with:
           node-version: 22
       - run: node ciclovias/ferramentas/atualizar.mjs
-      - name: Salvar e publicar
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git add ciclovias/dados
-          git diff --cached --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Atualiza ciclovias do OpenStreetMap"
-          git push
-          # Este tipo de commit não republica o GitHub Pages sozinho.
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Site publicado por outro método: rode a publicação dele."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bruto
+          path: bruto.json
