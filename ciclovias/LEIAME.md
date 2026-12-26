@@ -58,6 +58,12 @@ Enquanto a pessoa digita, a página mostra na hora as quadras e os lugares guard
 
 A página segue o estilo Encaixe: blocos chapados que partilham arestas, sem contorno, raio ou sombra. As cores ficam no começo do `<style>`; as das vias e dos símbolos, nas constantes `VIA` e `SOLIDO`. No trecho dividido com pedestres, o miolo da faixa troca de cor.
 
+### Botões e linha do caminho
+
+Regra das cores: tudo o que se toca tem cor própria; papel e cinza ficam para texto. Escolha em grupo: rosa pálido solto, azul escolhido. Chave de ligar e desligar diz o estado no próprio texto. Linha de lista é da cor de link e termina em "›". Fechar é sempre o bloco de tinta com o X.
+
+O caminho é uma linha fina de borda escura (`fio` em `index.html`), com a cor do tipo de via: azul-céu em ciclovia, branco em rua até 40 km/h, magenta em via acima de 40, amarelo no Eixão. Setas mostram o sentido. Os outros tipos de caminho aparecem pontilhados. No modo Seguir, o trecho já percorrido fica cinza.
+
 ## Licenças
 
 - Dados: © colaboradores do OpenStreetMap, ODbL. Mantenha o crédito visível no mapa. A cópia em `dados/` segue a mesma licença.
