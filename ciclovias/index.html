@@ -32,16 +32,17 @@ button,a.b{font:600 16px/1.2 "Reddit Sans",system-ui,sans-serif;min-height:48px;
 #q::placeholder{color:var(--apoio);opacity:1}
 #irq{padding:0 20px}
 #lista{max-height:46vh;overflow:auto;background:var(--papel)}
-#lista button{display:block;width:100%;padding:9px 14px;background:none;color:var(--ink);text-align:left}
+#lista button{display:block;width:100%;padding:9px 38px 9px 14px;background:none;color:var(--link);text-align:left;position:relative}#lista button::after,.item button:first-child::after{content:"›";position:absolute;right:14px;top:50%;translate:0 -50%;font:700 24px/1 Urbanist,sans-serif}
+button:active,a.b:active{filter:brightness(.88)}@media(hover:hover){button:hover,a.b:hover{filter:brightness(.94)}}#perfil path{fill:var(--link)}
 #lista button:nth-of-type(even){background:var(--faixa)}
 #lista small{display:block;font-weight:400;color:var(--apoio);font-size:14px}
 #lista p{margin:0;padding:12px 14px;font-size:15px}
 #rota{display:grid;grid-template-columns:58px minmax(0,1fr) 52px;background:var(--papel)}#rota label{display:flex;align-items:center;padding-left:14px;font:700 17px/1 Urbanist,sans-serif}
 #rota input{min-width:0;border:0;border-radius:0;font:inherit;padding:0 8px;min-height:52px;background:none;color:var(--ink);appearance:none}#rota input::placeholder{color:var(--apoio);opacity:1}
-#rota .faixa{background:var(--faixa)}#rota svg{display:block;margin:auto}#rota>div{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}#fecharRota{background:var(--papel);color:var(--ink)}
+#rota .faixa{background:var(--faixa)}#rota svg{display:block;margin:auto}#rota>div{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}#fecharRota{background:#F0C7DB;color:var(--escuro)}
 #rota.feito>div{display:none}@media(max-height:640px){body.rotando #menu{display:none}}
-#modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#modos button{padding:4px 2px;background:var(--faixa);color:var(--ink);font-size:14.5px;line-height:1.15;min-height:46px}#modos button{flex-direction:column}body.rotando #txt{max-height:4em;overflow:auto}@media(max-height:620px){body.rotando #menu{display:none}body.rotando #perfil{display:none!important}}#modos small{display:block;font-weight:400;font-size:12.5px;margin-top:2px}#eixao{grid-column:span 2}#luz[aria-pressed=true],#voz[aria-pressed=true]{background:var(--amarelo);color:var(--escuro)}#eixao[aria-pressed=true]{background:var(--amarelo)!important;color:var(--escuro)!important}
-#perfil{display:block;width:100%;height:40px;background:var(--faixa)}body.seguindo #menu,body.seguindo #topo{display:none}#modos button[aria-pressed=true]{background:var(--ceu);color:var(--escuro)}
+#modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#modos button{padding:4px 2px;background:#F0C7DB;color:var(--escuro);font-size:14.5px;line-height:1.15;min-height:46px}#modos button{flex-direction:column}body.rotando #txt{max-height:4em;overflow:auto}@media(max-height:620px){body.rotando #menu{display:none}body.rotando #perfil{display:none!important}}#modos small{display:block;font-weight:400;font-size:12.5px;margin-top:2px}#eixao{grid-column:span 2}#luz[aria-pressed=true],#voz[aria-pressed=true]{background:var(--amarelo);color:var(--escuro)}#eixao[aria-pressed=true]{background:var(--amarelo)!important;color:var(--escuro)!important}
+#perfil{display:block;width:100%;height:40px;background:var(--faixa)}body.seguindo #menu,body.seguindo #topo{display:none}#modos button[aria-pressed=true]{background:var(--azul);color:var(--claro)}
 .dupla.rua{display:flex}.dupla.rua>*{flex:1;min-height:54px}
 #areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#areas button{min-height:40px}
 #areas button{padding:0 4px;font-family:Urbanist,sans-serif;font-weight:700;font-size:17px}
@@ -49,16 +50,16 @@ button,a.b{font:600 16px/1.2 "Reddit Sans",system-ui,sans-serif;min-height:48px;
 #ficha{position:relative;width:min(420px,100%);background:var(--papel)}
 #corpo{padding:16px 16px 14px}
 #ficha h1{font:700 23px/1.08 Urbanist,sans-serif;letter-spacing:-.01em;margin:0 40px 6px 0;text-wrap:balance}#ficha p{margin:0;color:var(--apoio);font-size:15px}
-#fechar{position:absolute;z-index:1;top:0;right:0;width:48px;background:none;color:var(--ink)}#fechar svg,.troca svg{display:block;margin:auto}
+#fechar{position:absolute;z-index:1;top:0;right:0;width:48px;background:var(--ink);color:var(--papel)}#fechar svg,.troca svg{display:block;margin:auto}
 #acoes a,#acoes button{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:8px 12px;width:100%}
 .dupla{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.dupla>*{padding:8px 2px!important;font-size:15px}
 #leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:14px;line-height:1.2;background:var(--faixa);padding:12px 16px}#leg span{display:flex;align-items:center;gap:9px}#leg svg{flex:none}
 #menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(420px,100%)}#menu button{padding:0 2px;font-family:Urbanist,sans-serif;font-weight:700;font-size:16px}
 .palido{background:#F0C7DB;color:var(--escuro)}.laranja{background:#E5883B;color:var(--escuro)}
 #ficha.gesto{display:grid;grid-template-columns:124px minmax(0,1fr)}#gesto{display:block;width:124px;height:100%;object-fit:cover}#longe{display:block;width:100%;height:auto}
-#longe+#corpo{padding-top:16px}#ficha.foto #fechar{background:var(--papel)}
+#longe+#corpo{padding-top:16px}
 #itens{max-height:34vh;overflow:auto}.item{display:grid;grid-template-columns:minmax(0,1fr) auto}.item:nth-child(odd){background:var(--faixa)}
-.item button{background:none;color:var(--ink);text-align:left;padding:10px 16px}.item small{display:block;font-weight:400;color:var(--apoio);font-size:14px;margin-top:2px}.item .tirar{color:var(--link);font-size:15px}
+.item button{background:none;color:var(--link);text-align:left;padding:10px 38px 10px 16px;position:relative}.item small{display:block;font-weight:400;color:var(--apoio);font-size:14px;margin-top:2px}.item .tirar{color:var(--link);font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:10px 16px}
 #aviso{position:absolute;z-index:4;top:100px;left:0;width:min(420px,100%);padding:12px 14px}
 #cred{background:var(--papel);padding:5px 14px 6px;font-size:11.5px;line-height:1.35;color:var(--apoio)}#cred a{color:var(--link);text-underline-offset:2px}
 .maplibregl-ctrl-top-right{top:var(--topo,100px)}@media(min-width:700px){.maplibregl-ctrl-top-right{top:0}}
@@ -129,7 +130,8 @@ const SAT={type:'raster',tileSize:256,maxzoom:19,tiles:['https://server.arcgison
 // cada tipo de via é uma faixa com miolo; nos trechos divididos, o miolo troca de cor e a faixa continua
 const VIA={ciclovia:['#1F4D9B','#FAE84E',0],compartilhada:['#1F4D9B','#FAE84E',1],ciclofaixa:['#D0312D','#F0C7DB',0],ciclorrota:['#D0312D','#F0C7DB',1]};
 // cada lugar é um sólido de duas metades: a forma muda junto com a cor
-const SOLIDO={bicicletario:'<path fill="#942485" d="M12 0a12 12 0 0 0 0 24z"/><path fill="#F0C7DB" d="M12 0a12 12 0 0 1 0 24z"/>',oficina:'<path fill="#D0312D" d="M1 1h11v22H1z"/><path fill="#E5883B" d="M12 1h11v22H12z"/>',estacao:'<path fill="#2F8048" d="M12 1v22H0z"/><path fill="#90BFAE" d="M12 1v22h12z"/>',metro:'<path fill="#1F4D9B" d="M1 1h22v11H1z"/><path fill="#FAE84E" d="M1 12h22v11H1z"/>',terminal:'<path fill="#000" d="M1 1h22v11H1z"/><path fill="#90BFAE" d="M1 12h22v11H1z"/>'};
+const SETA='<path fill="#F6F7F1" d="M5 2l14 10L5 22z"/><path fill="#1A1A1A" d="M8 6.500l8 5.500-8 5.500z"/>';
+const SOLIDO={bicicletario:'<path fill="#942485" d="M12 0a12 12 0 0 0 0 24z"/><path fill="#F0C7DB" d="M12 0a12 12 0 0 1 0 24z"/>',oficina:'<path fill="#D0312D" d="M1 1h11v22H1z"/><path fill="#E5883B" d="M12 1h11v22H12z"/>',estacao:'<path fill="#2F8048" d="M12 1v22H0z"/><path fill="#90BFAE" d="M12 1v22h12z"/>',metro:'<path fill="#1F4D9B" d="M1 1h22v11H1z"/><path fill="#FAE84E" d="M1 12h22v11H1z"/>',r0:'<path fill="#1A1A1A" d="M0 7h24v10H0z"/><path fill="#469CDC" d="M0 9.500h24v5H0z"/>',r1:'<path fill="#1A1A1A" d="M0 7h24v10H0z"/><path fill="#F6F7F1" d="M0 9.500h24v5H0z"/>',r2:'<path fill="#1A1A1A" d="M0 7h24v10H0z"/><path fill="#D22D7C" d="M0 9.500h24v5H0z"/>',terminal:'<path fill="#D22D7C" d="M1 1h22v11H1z"/><path fill="#90BFAE" d="M1 12h22v11H1z"/>'};
 // avisos: cruzamento com via movimentada e ponto em que a ciclovia para
 Object.assign(SOLIDO,{cruza:'<path fill="#FAE84E" d="M12 0v24L0 12z"/><path fill="#000" d="M12 0v24l12-12z"/>',para:'<path fill="#D0312D" d="M12 5v14H7A7 7 0 0 1 7 5z"/><path fill="#000" d="M12 5v14h5a7 7 0 0 0 0-14z"/>'});
 const svg=(d,v,w,h)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+v+'" width="'+w+'" height="'+h+'" aria-hidden="true">'+d+'</svg>';
@@ -138,7 +140,7 @@ const novoPino=()=>{const e=document.createElement('div');e.innerHTML=svg(PINO,'
 // a legenda mostra só o que existe nos dados
 $('leg').innerHTML=[['ciclovia','Ciclovia'],['compartilhada','Dividida com pedestres'],['ciclofaixa','Ciclofaixa'],['ciclorrota','Ciclorrota']].filter(([t])=>VIAS.some(v=>v.properties.t===t)).map(([t,n])=>{const[f,c,d]=VIA[t];return'<span>'+svg('<path fill="'+f+'" d="M0 0h34v12H0z"/><path fill="'+c+'" d="'+(d?'M0 3h10v6H0zM17 3h10v6H17z':'M0 3h34v6H0z')+'"/>','0 0 34 12',34,12)+n+'</span>'})
  .concat([['#F0C7DB','Rua até 40 km/h'],['#DD639F','Via acima de 40 km/h']].map(([c,n])=>'<span>'+svg('<path fill="'+c+'" d="M0 3h34v6H0z"/>','0 0 34 12',34,12)+n+'</span>'))
- .concat([['bicicletario','Bicicletário'],['oficina','Loja ou oficina'],['estacao','Bicicleta compartilhada'],['metro','Estação de metrô'],['terminal','Terminal de ônibus'],['cruza','Cruza via movimentada'],['para','Ciclovia para aqui']].filter(([t])=>PONTOS.some(v=>v.properties.k===t)||AVISOS.some(v=>(v.k==='cruza'?'cruza':'para')===t)).map(([t,n])=>'<span>'+svg(SOLIDO[t],'0 0 24 24',18,18)+n+'</span>')).join('');
+ .concat([['bicicletario','Bicicletário'],['oficina','Loja ou oficina'],['estacao','Bicicleta compartilhada'],['r0','Caminho em ciclovia'],['r1','Caminho em rua até 40'],['r2','Caminho em via acima de 40'],['metro','Estação de metrô'],['terminal','Terminal de ônibus'],['cruza','Cruza via movimentada'],['para','Ciclovia para aqui']].filter(([t])=>t[0]==='r'||PONTOS.some(v=>v.properties.k===t)||AVISOS.some(v=>(v.k==='cruza'?'cruza':'para')===t)).map(([t,n])=>'<span>'+svg(SOLIDO[t],'0 0 24 24',18,18)+n+'</span>')).join('');
 $('data').textContent=window.DADOS.data.split('-').reverse().join('/');
 let sat=true,pino,balao,ponto0;
 async function estilo(){
@@ -151,18 +153,23 @@ async function estilo(){
  s.sources.sat=SAT;
  s.sources.ciclo={type:'geojson',data:fc(VIAS)};s.sources.pontos={type:'geojson',data:fc(PONTOS)};
  s.sources.ruas={type:'geojson',data:fc([]),tolerance:.6};
- s.sources.passeio={type:'geojson',data:fc([])};s.sources.outras={type:'geojson',data:fc([])};
+ s.sources.passeio={type:'geojson',data:fc([])};s.sources.outras={type:'geojson',data:fc([])};s.sources.feito={type:'geojson',data:fc([])};
  s.sources.avisos={type:'geojson',data:fc(AVISOS.map((a,i)=>({type:'Feature',properties:{i,k:a.k==='cruza'?'cruza':'para',f:+!!a.f},geometry:{type:'Point',coordinates:a.c}})))};
  s.sources.ligacao={type:'geojson',data:fc([])};
  s.sources.mascara={type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[-49,-17],[-46,-17],[-46,-14],[-49,-14],[-49,-17]],AREA]}}};
  s.sources.quadras={type:'geojson',data:{type:'FeatureCollection',features:QUADRAS.map(([n,x,y])=>({type:'Feature',properties:{n},geometry:{type:'Point',coordinates:[x,y]}}))}};
+ const fio=f=>['interpolate',['linear'],['zoom'],10,2.6*f,15,4*f,18,6*f]; // linha do caminho: fina em qualquer aproximação
  const larg=f=>['interpolate',['linear'],['zoom'],12,3.4*f,15,8*f,18,16*f];
  const via=t=>{const[f,c,d]=VIA[t],b={type:'line',source:'ciclo',filter:['==',['get','t'],t],layout:{'line-join':'round','line-cap':d?'butt':'round'}};
   return[{...b,id:'l-'+t,layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':f,'line-width':larg(1)}},{...b,id:'m-'+t,paint:{'line-color':c,'line-width':larg(.5),...(d?{'line-dasharray':[3,2]}:{})}}]};
  const rua=(id,minzoom,c,cor,w)=>({id,type:'line',source:'ruas',minzoom,filter:['==',['get','c'],c],layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':cor,'line-opacity':.75,'line-width':['interpolate',['linear'],['zoom'],...w]}});
  const faixas=Object.keys(VIA).map(via);
  s.layers.splice(k,0,{id:'sat',type:'raster',source:'sat'},
-  rua('ruas1',12.5,1,'#F0C7DB',[12.5,.4,15,1.8,18,6]),rua('ruas2',9,2,'#DD639F',[10,.4,13,1.1,15,2.6,18,8]),{id:'outras',type:'line',source:'outras',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#F6F7F1','line-width':larg(1.2),'line-opacity':.75}},{id:'passeio',type:'line',source:'passeio',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#469CDC','line-width':larg(2)}},...faixas.map(x=>x[0]),...faixas.map(x=>x[1]),
+  rua('ruas1',12.5,1,'#F0C7DB',[12.5,.4,15,1.8,18,6]),rua('ruas2',9,2,'#DD639F',[10,.4,13,1.1,15,2.6,18,8]),{id:'outras',type:'line',source:'outras',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#1A1A1A','line-width':fio(.6),'line-dasharray':[1,1.6],'line-opacity':.8}},...faixas.map(x=>x[0]),...faixas.map(x=>x[1]),
+  {id:'passeio0',type:'line',source:'passeio',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#1A1A1A','line-width':fio(1.75)}},
+  {id:'passeio',type:'line',source:'passeio',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['match',['get','c'],1,'#F6F7F1',2,'#D22D7C',3,'#FAE84E','#469CDC'],'line-width':fio(1)}},
+  {id:'feito',type:'line',source:'feito',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#8A8D8F','line-width':fio(1)}},
+  {id:'setas',type:'symbol',source:'passeio',minzoom:13,layout:{'symbol-placement':'line','symbol-spacing':['interpolate',['linear'],['zoom'],13,70,18,160],'icon-image':'seta','icon-size':['interpolate',['linear'],['zoom'],13,.5,18,.8],'icon-allow-overlap':true,'icon-ignore-placement':true}},
   {id:'escuro',type:'line',source:'ciclo',filter:['==',['get','l'],'no'],layout:{visibility:'none'},paint:{'line-color':'#000','line-width':larg(1.5),'line-dasharray':[1,1]}},
   {id:'ligacao',type:'line',source:'ligacao',paint:{'line-color':'#D0312D','line-width':5,'line-dasharray':[1,1]}},
   {id:'mascara',type:'fill',source:'mascara',paint:{'fill-color':'#000','fill-opacity':.6}});
@@ -203,7 +210,7 @@ function maisProxima(ll){let b=null;for(const v of VIAS){const c=v.geometry.coor
 const metros=d=>d<1000?Math.max(10,Math.round(d/10)*10)+' m':(d/1000).toFixed(1).replace('.',',')+' km';
 const urlRua=(ll,h)=>{const u=new URL('https://www.google.com/maps/@');u.search=new URLSearchParams({api:1,map_action:'pano',viewpoint:ll.lat.toFixed(6)+','+ll.lng.toFixed(6),...(h==null?{}:{heading:Math.round(h)})});return u.href};
 const ligar=(m,c)=>m.getSource('ligacao')?.setData(fc(c?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c}}]:[]));
-function limpar(m){pino?.remove();partida?.remove();balao?.remove();ligar(m);m.getSource('passeio')?.setData(fc([]));m.getSource('outras')?.setData(fc([]));ponto0=null}
+function limpar(m){pino?.remove();partida?.remove();balao?.remove();ligar(m);m.getSource('passeio')?.setData(fc([]));m.getSource('outras')?.setData(fc([]));m.getSource('feito')?.setData(fc([]));ponto0=null}
 /** Troca o conteúdo da ficha; só aparece a parte pedida. */
 function painel(tit,txt,{gesto,longe,acoes,itens,leg}={}){
  $('tit').textContent=tit;$('txt').textContent=txt;$('txt').hidden=!txt;
@@ -214,7 +221,7 @@ const mostra=(...v)=>{for(const i of['modos','seguir','parar','voz','passo','sv'
 const ajuda=()=>painel('Toque ou segure no mapa','Tocar mostra os dados da ciclovia. Segurar abre a rua naquele ponto.',{gesto:true});
 const SEM_LUZ=VIAS.filter(v=>v.properties.l==='no').length,COM_LUZ=VIAS.filter(v=>v.properties.l==='yes').length;
 let luz=false,instalavel=null;
-function legenda(m){limpar(m);painel('Legenda','Tudo vem do OpenStreetMap, sem conferência na rua. Rua comum sem limite informado aparece como até 40 km/h; avenida sem limite, como acima de 40.'+(luz?' Em preto tracejado: '+SEM_LUZ+' trechos marcados sem iluminação. Só '+(SEM_LUZ+COM_LUZ)+' dos '+VIAS.length+' trechos têm essa informação; nos outros, não se sabe.':''),{leg:true,acoes:true});mostra('luz','como',instalavel&&'instalar')}
+function legenda(m){limpar(m);painel('Legenda','Tudo vem do OpenStreetMap, sem conferência na rua. Rua comum sem limite informado aparece como até 40 km/h; avenida sem limite, como acima de 40.'+(luz?' Em preto tracejado: '+SEM_LUZ+' trechos marcados sem iluminação. Só '+(SEM_LUZ+COM_LUZ)+' dos '+VIAS.length+' trechos têm essa informação; nos outros, não se sabe.':''),{leg:true,acoes:true});mostra('luz','como',instalavel&&'instalar');$('luz').textContent=luz?'Ocultar trechos sem luz':'Mostrar trechos sem luz'}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalavel=e});
 // ---------- primeira visita, em três passos
 const PASSOS=[['Toque ou segure no mapa','Tocar mostra os dados da ciclovia. Segurar abre a foto da rua naquele ponto.',{gesto:true}],
@@ -251,7 +258,7 @@ function tracar(m){
  // os outros tipos de caminho, para comparar e desenhar por baixo
  c.outros={};const linhas=[];for(const k of MODOS){const o=k===modo?c:ROTAS.caminho(REDE,a,b,k,eixao);if(!o)continue;c.outros[k]=o;if(k!==modo&&Math.abs(o.m-c.m)>30&&!linhas.some(x=>Math.abs(x.m-o.m)<30))linhas.push(o)}
  m.getSource('outras').setData(fc(linhas.map(o=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:o.l}}))));
- m.getSource('passeio').setData(fc([{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c.l}}]));
+ m.getSource('passeio').setData(fc(c.partes.map(p=>({type:'Feature',properties:{c:p.c},geometry:{type:'LineString',coordinates:p.l}}))));m.getSource('feito').setData(fc([]));
  m.getSource('ligacao').setData(fc([[pa,a.c],[pb,b.c]].map(l=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:l}}))));
  (pino??=novoPino()).setLngLat(ate.ll).addTo(m);(partida??=novaPartida()).setLngLat(de.ll).addTo(m);
  return c}
@@ -267,7 +274,7 @@ function caminho(m){
   +(c.perfil?' Subida somada: cerca de '+c.sobe+' m'+(c.pior>=3?', com trecho de até '+c.pior+'%':'')+'.':'')
   +(q[3]>=10?' O Eixão só fecha para carros aos domingos e feriados, das 6h às 18h: confira antes.':'')+' Sem teste na rua: siga a sinalização.',{acoes:true});
  perfil(c);mostra('modos','seguir','sv','comp2');$('sv').textContent='Ver a chegada';$('rota').className='feito';medirTopo();$('sv').href=urlRua(ate.ll);
- document.querySelectorAll('[data-modo]').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.modo===modo);const o=c.outros[x.dataset.modo];let p=x.querySelector('small');if(!p){p=document.createElement('small');x.append(p)}p.textContent=o?Math.max(1,Math.round(o.m/200))+' min'+(o.perfil?' · sobe '+o.sobe+' m':''):'sem caminho'});$('eixao').setAttribute('aria-pressed',eixao);
+ document.querySelectorAll('[data-modo]').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.modo===modo);const o=c.outros[x.dataset.modo];let p=x.querySelector('small');if(!p){p=document.createElement('small');x.append(p)}p.textContent=o?Math.max(1,Math.round(o.m/200))+' min'+(o.perfil?' · sobe '+o.sobe+' m':''):'sem caminho'});$('eixao').setAttribute('aria-pressed',eixao);$('eixao').textContent='Eixão do Lazer: '+(eixao?'ligado':'desligado');
  ponto0={caminho:true,tit:'Caminho até '+ate.n};
  enquadrar(m,[c.pa,...c.l,c.pb])}
 /** Desenha a altitude ao longo do caminho; a escala nunca é menor que 60 m, para trecho plano parecer plano. */
@@ -293,15 +300,17 @@ function passo(m,p){
    if(c.falha)VAI.de=antes;else{$('de').value='Onde estou';seg.av=noCaminho(c);seg.ditos.clear();seg.fora=0;refeito=true;x=ROTAS.aoLongo(c.l,ll);navigator.vibrate?.(80);fala('Você saiu do caminho. Refiz a partir daqui.')}}}
  else seg.fora=0;
  (partida??=novaPartida()).setLngLat(ll).addTo(m);
- const falta=rota.m-x.m;
+ const falta=rota.m-x.m;m.getSource('feito').setData(fc(x.m>5?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:ate(rota.l,x.m)}}]:[]));
  if(falta<30&&x.d<40){parar(m,true);navigator.vibrate?.([120,80,120]);fala('Você chegou.');return painel('Você chegou',VAI.ate.n+'.')}
  const prox=seg.av.find(v=>v.m>x.m-5&&v.m-x.m<150);
  if(prox&&!seg.ditos.has(prox.a)){seg.ditos.add(prox.a);navigator.vibrate?.([200,100,200]);fala('Em '+Math.max(10,Math.round((prox.m-x.m)/10)*10)+' metros, '+nomeAviso(prox.a)+'. Reduza e olhe antes de cruzar.')}
- painel('Faltam '+emKm(falta)+', cerca de '+Math.max(1,Math.round(falta/200))+' min',prox?'Em '+metros(Math.max(prox.m-x.m,0))+': '+nomeAviso(prox.a)+'. Reduza e olhe antes de cruzar.':refeito?'Você saiu do caminho. Refiz a partir daqui.':seg.fora?'Você parece fora da linha azul.':'Siga a linha azul. Pare em lugar seguro para olhar a tela.',{acoes:true});mostra('parar','voz');
+ painel('Faltam '+emKm(falta)+', cerca de '+Math.max(1,Math.round(falta/200))+' min',prox?'Em '+metros(Math.max(prox.m-x.m,0))+': '+nomeAviso(prox.a)+'. Reduza e olhe antes de cruzar.':refeito?'Você saiu do caminho. Refiz a partir daqui.':seg.fora?'Você parece fora da linha do caminho.':'Siga a linha do caminho. Pare em lugar seguro para olhar a tela.',{acoes:true});mostra('parar','voz');
  if(Date.now()-seg.livre>8000)m.easeTo({center:ll,zoom:Math.max(m.getZoom(),16.5),duration:800,offset:[0,-$('baixo').offsetHeight/2+20]})}
+/** Começo de uma linha, até `m` metros. */
+function ate(l,m){const o=[l[0]];let s=0;for(let k=1;k<l.length;k++){const z=ROTAS.dist(l[k-1],l[k]);if(s+z>=m){const f=z?(m-s)/z:0;o.push([l[k-1][0]+f*(l[k][0]-l[k-1][0]),l[k-1][1]+f*(l[k][1]-l[k-1][1])]);break}o.push(l[k]);s+=z}return o}
 /** Encerra o acompanhamento. Sem `fica`, volta ao resumo do caminho. */
 function parar(m,fica){
- if(!seg)return;navigator.geolocation.clearWatch(seg.id);seg.trava?.release?.().catch(()=>{});seg=null;window.speechSynthesis?.cancel();document.body.classList.remove('seguindo');medirTopo();mostra();
+ if(!seg)return;navigator.geolocation.clearWatch(seg.id);seg.trava?.release?.().catch(()=>{});seg=null;m.getSource('feito')?.setData(fc([]));window.speechSynthesis?.cancel();document.body.classList.remove('seguindo');medirTopo();mostra();
  if(!fica)caminho(m)}
 document.addEventListener('visibilitychange',()=>{if(seg&&document.visibilityState==='visible')navigator.wakeLock?.request('screen').then(t=>{if(seg)seg.trava=t;else t.release()}).catch(()=>{})});
 // ---------- relatar um problema
@@ -512,6 +521,7 @@ estilo().then(s=>{
   // quem partiu de onde está compartilha só a chegada, sem revelar a própria posição
   u.search=new URLSearchParams(ponto0.caminho?{...(VAI.de.eu?{}:{de:par(VAI.de),dn:VAI.de.n}),para:par(VAI.ate),pn:VAI.ate.n,modo}:ponto0.passeio?{passeio:ponto0.passeio}:{p:ponto0.ll.lat.toFixed(5)+','+ponto0.ll.lng.toFixed(5),n:ponto0.tit});
   try{if(navigator.share)await navigator.share({title:ponto0.tit,url:u.href});else{await navigator.clipboard.writeText(u.href);aviso('Link copiado.',true)}}catch(e){if(e.name!=='AbortError')aviso('Não consegui compartilhar neste navegador.')}};
+ {const i=new Image(48,48);i.onload=()=>m.hasImage('seta')||m.addImage('seta',i,{pixelRatio:2});i.src='data:image/svg+xml,'+encodeURIComponent(svg(SETA,'0 0 24 24',48,48))}
  for(const k in SOLIDO){const i=new Image(48,48);i.onload=()=>m.hasImage(k)||m.addImage(k,i,{pixelRatio:2});i.src='data:image/svg+xml,'+encodeURIComponent(svg(SOLIDO[k],'0 0 24 24',48,48))}
  m.on('load',()=>{comRede.then(()=>pintarRuas(m));let v=true;try{v=localStorage.getItem('ciclovias-fundo')!=='mapa'}catch{}fundo(v);
   // link compartilhado: ?p=lat,lng&n=nome, ?passeio=id ou ?de=lat,lng&para=lat,lng
