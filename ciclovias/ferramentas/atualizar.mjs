@@ -19,7 +19,7 @@ export const CONSULTA = `[out:json][timeout:90][bbox:${Math.min(...ys)},${Math.m
   way[highway][bicycle_road=yes];
 );
 out tags geom;
-way[highway~"^(motorway|trunk|primary|secondary)(_link)?$"];
+way[highway~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|road|busway)(_link)?$"];
 out tags geom;
 node[highway~"traffic_signals"];
 out;
@@ -76,6 +76,6 @@ async function baixar() {
 }
 
 if (process.argv[1]?.endsWith('atualizar.mjs')) {
-  try { gravar(converter(process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : await baixar())); }
+  try { gravar(converter(process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : (writeFileSync('bruto.json', JSON.stringify(globalThis.B = await baixar())), globalThis.B))); }
   catch (e) { console.error(e.message); process.exit(1); }
 }
