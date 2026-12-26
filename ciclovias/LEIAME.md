@@ -70,6 +70,13 @@ O caminho é uma linha fina de borda escura (`fio` em `index.html`), com a cor d
 - **Caminhos salvos**: guardados em `ciclovias-caminhos`, só no aparelho. Quem partiu de "Onde estou" salva só a chegada.
 - **Créditos**: saíram do rodapé e ficam na Legenda. Não apague: OpenStreetMap, OpenFreeMap e Esri exigem o crédito ao alcance de quem usa o mapa.
 
+### Apoio, atalhos, bateria e uso sem internet
+- **Apoio**: bebedouros, banheiros e pontos de conserto ou calibragem entram pela consulta mensal (`regras.mjs`, função `ponto`); ficam de fora os de acesso restrito. O botão Apoio mostra ou oculta cada tipo e leva ao mais perto do centro da tela. O OpenStreetMap tem poucos desses pontos em Brasília, e ninguém conferiu se funcionam.
+- **Casa, trabalho e volta**: em qualquer ponto, "Casa ou trabalho" marca o lugar. Em Salvos e na pergunta "Para onde você vai?" aparecem os atalhos, que traçam a partir de onde a pessoa está. "Voltar por onde vim" leva ao começo do último caminho traçado; esse ponto fica guardado só no aparelho (`ciclovias-ultimo`).
+- **Voz**: quem segue um caminho também ouve aviso de faixa de pedestres a 80 m, além de cruzamento e fim de ciclovia. O botão "Silenciar a voz" cala a fala; a vibração continua.
+- **Velocidade e autonomia**: a conta de tempo usa a velocidade escolhida (uma para bicicleta, outra para autopropelido; padrão 12 km/h). No perfil autopropelido, quem informa a autonomia vê a parte dela que o caminho pede. Cada metro de subida conta como 25 m no plano (`SUBIDA`): é conta nossa, para 100 kg e 13,5 Wh por km, sem fonte oficial.
+- **Sem internet**: em Legenda, "Usar sem internet" baixa o mapa de base de um bairro (OpenFreeMap, até o nível 14, mais letras e ícones) para a gaveta `ciclovias-baixado-v1`, que o `sw.js` não apara. O endereço dos blocos muda a cada semana; sem rede, o `sw.js` serve o mesmo bloco da versão guardada. Satélite não é guardado: sem rede, o mapa abre no fundo desenhado.
+
 ## Licenças
 
 - Dados: © colaboradores do OpenStreetMap, ODbL. Mantenha o crédito visível no mapa. A cópia em `dados/` segue a mesma licença.

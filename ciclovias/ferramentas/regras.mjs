@@ -42,6 +42,11 @@ export function ponto(t) {
   if (t.shop === 'bicycle') return 'oficina';
   if (t.amenity === 'bicycle_parking') return 'bicicletario';
   if (t.amenity === 'bicycle_rental') return 'estacao';
+  // pontos de apoio: ficam de fora os de uso restrito
+  const restrito = ['private', 'customers', 'no'].includes(t.access);
+  if (t.amenity === 'drinking_water' || (t.man_made === 'water_tap' && t.drinking_water === 'yes')) return restrito ? null : 'agua';
+  if (t.amenity === 'toilets') return restrito ? null : 'banheiro';
+  if (t.amenity === 'bicycle_repair_station' || t.amenity === 'compressed_air') return restrito ? null : 'conserto';
   if (t.railway === 'station' && t.station === 'subway') return 'metro';
   if (t.amenity === 'bus_station' && t.name && /^(Terminal|Rodoviária|Estação)/.test(t.name)) return 'terminal';
   return null;

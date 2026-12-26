@@ -33,6 +33,10 @@ nwr[amenity~"^(bicycle_parking|bicycle_rental)$"];
 out tags center;
 nwr[shop=bicycle];
 out tags center;
+nwr[amenity~"^(drinking_water|toilets|bicycle_repair_station|compressed_air)$"];
+out tags center;
+node[man_made=water_tap][drinking_water=yes];
+out;
 nwr[railway=station][station=subway];
 out tags center;
 wr[amenity=bus_station][name];
@@ -60,7 +64,7 @@ export function converter(json) {
     const k = ponto(t);
     if (k && visto.has(e.type + e.id)) continue;
     if (k) visto.add(e.type + e.id);
-    if (k) pontos.push({ type: 'Feature', properties: { k, n: t.name || '', v: t.capacity || '' }, geometry: { type: 'Point', coordinates: [cinco(lon), cinco(lat)] } });
+    if (k) pontos.push({ type: 'Feature', properties: { k, n: t.name || '', v: t.capacity || '', ...(t.opening_hours && ['agua', 'banheiro', 'conserto', 'oficina'].includes(k) ? { h: t.opening_hours } : {}), ...(k === 'banheiro' && t.wheelchair === 'yes' ? { a: 1 } : {}), ...(k === 'conserto' && t.amenity === 'compressed_air' ? { ar: 1 } : {}) }, geometry: { type: 'Point', coordinates: [cinco(lon), cinco(lat)] } });
     else if (t.place && t.name) quadras.push([t.name, cinco(lon), cinco(lat)]);
   }
   // a rede inteira entra na conta, para a borda da área não parecer fim de ciclovia
