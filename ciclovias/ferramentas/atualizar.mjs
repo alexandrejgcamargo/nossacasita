@@ -3,6 +3,8 @@
 //   node ciclovias/ferramentas/atualizar.mjs exportado.json  usa um JSON salvo no overpass-turbo.eu
 import { readFileSync, writeFileSync } from 'node:fs';
 import { AREA, dentro, classificar, ponto } from './regras.mjs';
+import { avisos } from './avisos.mjs';
+import { passeios } from './passeios.mjs';
 
 const DESTINO = new URL('../dados/dados.js', import.meta.url);
 const SERVIDOR = 'https://overpass-api.de/api/interpreter';
@@ -17,6 +19,12 @@ export const CONSULTA = `[out:json][timeout:90][bbox:${Math.min(...ys)},${Math.m
   way[highway][bicycle_road=yes];
 );
 out tags geom;
+way[highway~"^(motorway|trunk|primary|secondary)(_link)?$"];
+out tags geom;
+node[highway~"traffic_signals"];
+out;
+node[crossing=traffic_signals];
+out;
 nwr[amenity~"^(bicycle_parking|bicycle_rental)$"];
 out tags center;
 nwr[shop=bicycle];
@@ -27,11 +35,12 @@ out;`;
 const cinco = (n) => +n.toFixed(5);
 
 export function converter(json) {
-  const vias = [], pontos = [], quadras = [];
+  const rede = [], vias = [], pontos = [], quadras = [];
   for (const e of json.elements) {
     const t = e.tags || {};
     if (e.type === 'way' && e.geometry) {
       const tipo = classificar(t), c = e.geometry.filter(Boolean).map((p) => [cinco(p.lon), cinco(p.lat)]);
+      if (tipo && c.length > 1) rede.push({ t, g: e.geometry.filter(Boolean) });
       if (tipo && c.length > 1 && c.some(dentro)) vias.push({ type: 'Feature', properties: { t: tipo, n: t.name || '', s: t.surface || '', l: t.lit || '' }, geometry: { type: 'LineString', coordinates: c } });
       continue;
     }
@@ -41,18 +50,20 @@ export function converter(json) {
     if (k) pontos.push({ type: 'Feature', properties: { k, n: t.name || '', v: t.capacity || '' }, geometry: { type: 'Point', coordinates: [cinco(lon), cinco(lat)] } });
     else if (t.place && t.name) quadras.push([t.name, cinco(lon), cinco(lat)]);
   }
-  return { data: (json.osm3s?.timestamp_osm_base || new Date().toISOString()).slice(0, 10), area: AREA, vias, pontos, quadras };
+  // a rede inteira entra na conta, para a borda da área não parecer fim de ciclovia
+  const av = avisos(json.elements, rede);
+  return { data: (json.osm3s?.timestamp_osm_base || new Date().toISOString()).slice(0, 10), area: AREA, vias, pontos, quadras, avisos: av, passeios: passeios(rede, av) };
 }
 
 export function gravar(d, destino = DESTINO) {
   let antes = null;
   try { antes = JSON.parse(readFileSync(destino, 'utf8').replace(/^[^{]*/, '').replace(/;\s*$/, '')); } catch {}
   // Proteção: resposta vazia ou muito menor que a anterior não substitui a cópia boa.
-  for (const k of ['vias', 'pontos', 'quadras']) {
-    if (!d[k].length || (antes && d[k].length < antes[k].length * 0.5)) throw new Error(`"${k}" veio com ${d[k].length} itens (antes: ${antes?.[k].length ?? 0}). Cópia anterior mantida.`);
+  for (const k of ['vias', 'pontos', 'quadras', 'avisos']) {
+    if (!d[k].length || (d[k].length < (antes?.[k]?.length ?? 0) * 0.5)) throw new Error(`"${k}" veio com ${d[k].length} itens (antes: ${antes?.[k]?.length ?? 0}). Cópia anterior mantida.`);
   }
   writeFileSync(destino, `/* © colaboradores do OpenStreetMap, licença ODbL: openstreetmap.org/copyright */\nwindow.DADOS=${JSON.stringify(d)};\n`);
-  console.log(`Gravado: ${d.vias.length} vias, ${d.pontos.length} pontos, ${d.quadras.length} quadras (${d.data}).`);
+  console.log(`Gravado: ${d.vias.length} vias, ${d.pontos.length} pontos, ${d.quadras.length} quadras, ${d.avisos.length} avisos, ${d.passeios.length} passeios (${d.data}).`);
 }
 
 async function baixar() {
