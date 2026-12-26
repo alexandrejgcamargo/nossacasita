@@ -41,8 +41,8 @@ button:active,a.b:active{filter:brightness(.88)}@media(hover:hover){button:hover
 #rota input{min-width:0;border:0;border-radius:0;font:inherit;padding:0 8px;min-height:52px;background:none;color:var(--ink);appearance:none}#rota input::placeholder{color:var(--apoio);opacity:1}
 #rota .faixa{background:var(--faixa)}#rota svg{display:block;margin:auto}#rota>div{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}#fecharRota{background:#F0C7DB;color:var(--escuro)}
 #rota.feito>div{display:none}@media(max-height:640px){body.rotando #menu{display:none}}
-#modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#modos button{padding:4px 2px;background:#F0C7DB;color:var(--escuro);font-size:14.5px;line-height:1.15;min-height:46px}#modos button{flex-direction:column}body.rotando #txt{max-height:4em;overflow:auto}@media(max-height:620px){body.rotando #menu{display:none}body.rotando #perfil{display:none!important}}#modos small{display:block;font-weight:400;font-size:12.5px;margin-top:2px}#eixao{grid-column:span 2}#luz[aria-pressed=true],#voz[aria-pressed=true]{background:var(--amarelo);color:var(--escuro)}#eixao[aria-pressed=true]{background:var(--amarelo)!important;color:var(--escuro)!important}
-#perfil{display:block;width:100%;height:40px;background:var(--faixa)}body.seguindo #menu,body.seguindo #topo{display:none}#modos button[aria-pressed=true]{background:var(--azul);color:var(--claro)}
+#modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#modos button{padding:4px 2px;background:#F0C7DB;color:var(--escuro);font-size:14.5px;line-height:1.15;min-height:46px}#modos button{flex-direction:column}body.rotando #txt{max-height:4em;overflow:auto}@media(max-height:620px){body.rotando #menu{display:none}body.rotando #perfil{display:none!important}}#modos small{display:block;font-weight:400;font-size:12.5px;margin-top:2px}#eixao{grid-column:span 2}#modos [data-modo=ciclovia]{background:var(--ceu)}#modos [data-modo=curto]{background:var(--menta)}#modos [data-modo=auto]{background:#E5883B}#modos #eixao{background:var(--ceu)}.magenta{background:#C42470;color:var(--claro)}#trava[aria-pressed=false]{background:#E5883B}#luz[aria-pressed=true],#voz[aria-pressed=true]{background:var(--amarelo);color:var(--escuro)}#eixao[aria-pressed=true]{background:var(--amarelo)!important;color:var(--escuro)!important}
+#perfil{display:block;width:100%;height:40px;background:var(--faixa)}body.seguindo #menu,body.seguindo #topo{display:none}body.travado .maplibregl-ctrl-top-right{display:none}#modos button[aria-pressed=true]{background:var(--azul);color:var(--claro)}
 .dupla.rua{display:flex}.dupla.rua>*{flex:1;min-height:54px}
 #areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#areas button{min-height:40px}
 #areas button{padding:0 4px;font-family:Urbanist,sans-serif;font-weight:700;font-size:17px}
@@ -54,7 +54,7 @@ button:active,a.b:active{filter:brightness(.88)}@media(hover:hover){button:hover
 #acoes a,#acoes button{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:8px 12px;width:100%}
 .dupla{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.dupla>*{padding:8px 2px!important;font-size:15px}
 #leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:14px;line-height:1.2;background:var(--faixa);padding:12px 16px}#leg span{display:flex;align-items:center;gap:9px}#leg svg{flex:none}
-#menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(420px,100%)}#menu button{padding:0 1px;font-family:Urbanist,sans-serif;font-weight:700;font-size:15.5px}@media(max-width:350px){#menu button{font-size:14px}}
+#menu{border-top:4px solid var(--ink);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(420px,100%)}#menu button{padding:0 1px;font-family:Urbanist,sans-serif;font-weight:700;font-size:15.5px}@media(max-width:350px){#menu button{font-size:14px}}
 .palido{background:#F0C7DB;color:var(--escuro)}.laranja{background:#E5883B;color:var(--escuro)}
 #ficha.gesto{display:grid;grid-template-columns:124px minmax(0,1fr)}#gesto{display:block;width:124px;height:100%;object-fit:cover}#longe{display:block;width:100%;height:auto}
 #longe+#corpo{padding-top:16px}
@@ -100,8 +100,8 @@ button:active,a.b:active{filter:brightness(.88)}@media(hover:hover){button:hover
   <svg id="perfil" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" hidden><path fill="#469CDC"/></svg>
   <div id="acoes" hidden>
    <div id="modos" role="group" aria-label="Tipo de caminho" hidden><button type="button" data-modo="ciclovia">Mais ciclovia</button><button type="button" data-modo="curto">Mais curto</button><button type="button" data-modo="calmo">Até 40 km/h</button><button type="button" data-modo="auto" title="Patinete, monociclo e parecidos: evita via acima de 40 km/h, piso ruim e ladeira">Autopropelido</button><button type="button" id="eixao" aria-pressed="false" title="Usar o Eixão quando está fechado para carros: domingos e feriados, das 6h às 18h">Eixão do Lazer</button></div>
-   <div class="dupla rua"><button class="vermelho" id="seguir" type="button" hidden>Seguir</button><button class="vermelho" id="parar" type="button" hidden>Parar de seguir</button><button class="ceu" id="voz" type="button" aria-pressed="true" hidden>Voz</button><button class="vermelho" id="passo" type="button" hidden>Próximo</button><a class="b azul" id="sv" target="_blank" rel="noopener">Ver a rua</a><button class="vermelho" id="irate" type="button">Ir até aqui</button><button class="amarelo" id="comp2" type="button" hidden>Compartilhar</button></div>
-   <div class="dupla"><a class="b ceu" id="ml" target="_blank" rel="noopener">Mapillary</a><button class="amarelo" id="comp" type="button">Compartilhar</button><button class="palido" id="salvar" type="button">Salvar</button><button class="palido" id="salvarRota" type="button" hidden>Salvar caminho</button><button class="menta" id="fixo" type="button">Casa ou trabalho</button><button class="laranja" id="relatar" type="button">Relatar</button><button class="ceu" id="vel" type="button" hidden></button><button class="menta" id="bat" type="button" hidden></button><button class="ceu" id="luz" type="button" aria-pressed="false" hidden>Trechos sem luz</button><button class="menta" id="como" type="button" hidden>Como usar</button><button class="amarelo" id="offline" type="button" hidden>Usar sem internet</button><button class="azul" id="instalar" type="button" hidden>Instalar</button></div>
+   <div class="dupla rua"><button class="vermelho" id="seguir" type="button" hidden>Seguir</button><button class="vermelho" id="parar" type="button" hidden>Parar de seguir</button><button class="ceu" id="voz" type="button" aria-pressed="true" hidden>Voz</button><button class="menta" id="trava" type="button" aria-pressed="true" hidden>Liberar o mapa</button><button class="vermelho" id="passo" type="button" hidden>Próximo</button><a class="b azul" id="sv" target="_blank" rel="noopener">Ver a rua</a><button class="vermelho" id="irate" type="button">Ir até aqui</button><button class="laranja" id="comp2" type="button" hidden>Compartilhar</button></div>
+   <div class="dupla"><a class="b ceu" id="ml" target="_blank" rel="noopener">Mapillary</a><button class="amarelo" id="comp" type="button">Compartilhar</button><button class="palido" id="salvar" type="button">Salvar</button><button class="palido" id="salvarRota" type="button" hidden>Salvar caminho</button><button class="menta" id="fixo" type="button">Casa ou trabalho</button><button class="magenta" id="relatar" type="button">Relatar</button><button class="ceu" id="vel" type="button" hidden></button><button class="menta" id="bat" type="button" hidden></button><button class="ceu" id="luz" type="button" aria-pressed="false" hidden>Trechos sem luz</button><button class="vermelho" id="como" type="button" hidden>Como usar</button><button class="amarelo" id="offline" type="button" hidden>Usar sem internet</button><button class="azul" id="instalar" type="button" hidden>Instalar</button></div>
   </div>
   <div id="itens" hidden></div>
   <div id="leg"></div>
@@ -235,7 +235,7 @@ function painel(tit,txt,{gesto,longe,acoes,itens,leg}={}){
  $('gesto').hidden=!gesto;$('longe').hidden=!longe;$('perfil').setAttribute('hidden','');$('acoes').hidden=!acoes;$('itens').hidden=!itens;$('leg').hidden=$('cred').hidden=!leg;
  $('ficha').className=gesto?'gesto':longe?'foto':'';$('ficha').hidden=false}
 /** Deixa à mostra só os botões pedidos. */
-const mostra=(...v)=>{for(const i of['modos','seguir','parar','voz','passo','sv','irate','comp2','ml','comp','salvar','salvarRota','fixo','relatar','vel','bat','luz','como','offline','instalar'])$(i).hidden=!v.includes(i)};
+const mostra=(...v)=>{for(const i of['modos','seguir','parar','voz','trava','passo','sv','irate','comp2','ml','comp','salvar','salvarRota','fixo','relatar','vel','bat','luz','como','offline','instalar'])$(i).hidden=!v.includes(i)};
 const ajuda=()=>painel('Toque ou segure no mapa','Tocar mostra os dados da ciclovia. Segurar abre a rua naquele ponto.',{gesto:true});
 const SEM_LUZ=VIAS.filter(v=>v.properties.l==='no').length,COM_LUZ=VIAS.filter(v=>v.properties.l==='yes').length;
 let luz=false,instalavel=null;
@@ -244,7 +244,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalavel=e});
 // ---------- primeira visita, em três passos
 const PASSOS=[['Toque ou segure no mapa','Tocar mostra os dados da ciclovia. Segurar abre a foto da rua naquele ponto.',{gesto:true}],
  ['Trace um caminho','No botão Caminho, diga de onde sai e para onde vai. O mapa compara os tipos de caminho, com tempo e subida, e prefere ciclovia.',{}],
- ['Siga com atenção','O botão Seguir acompanha você e avisa antes de cruzamento. Os dados vêm do OpenStreetMap e ninguém testou os caminhos na rua: a sinalização vale mais que o mapa.',{}]];
+ ['Siga com atenção','O botão Seguir acompanha você, avisa antes de cruzamento e trava o mapa contra toques sem querer. Os dados vêm do OpenStreetMap e ninguém testou os caminhos na rua: a sinalização vale mais que o mapa.',{}]];
 let passoAtual=-1;
 function tour(i){passoAtual=i;if(i>=PASSOS.length){passoAtual=-1;try{localStorage.setItem('ciclovias-visto','1')}catch{}return void($('ficha').hidden=true)}
  const[t,x,o]=PASSOS[i];painel(t,x,{...o,acoes:true});mostra('passo');$('passo').textContent=i<PASSOS.length-1?'Próximo ('+(i+1)+' de '+PASSOS.length+')':'Começar'}
@@ -292,7 +292,7 @@ function caminho(m){
   +(c.perfil?' Subida somada: cerca de '+c.sobe+' m'+(c.pior>=3?', com trecho de até '+c.pior+'%':'')+'.':'')
   +bateria(c)+(q[3]>=10?' O Eixão só fecha para carros aos domingos e feriados, das 6h às 18h: confira antes.':'')+' Sem teste na rua: siga a sinalização.',{acoes:true});
  perfil(c);mostra('modos','seguir','sv','comp2','salvarRota','vel',modo==='auto'&&'bat');marcaRota();$('vel').textContent='Velocidade: '+vel(modo)+' km/h';$('bat').textContent=AJ.bat?'Autonomia: '+AJ.bat+' km':'Informar autonomia';lembrar();$('sv').textContent='Ver a chegada';$('rota').className='feito';medirTopo();$('sv').href=urlRua(ate.ll);
- document.querySelectorAll('[data-modo]').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.modo===modo);const o=c.outros[x.dataset.modo];let p=x.querySelector('small');if(!p){p=document.createElement('small');x.append(p)}p.textContent=o?minutos(o.m,x.dataset.modo)+' min'+(o.perfil?' · sobe '+o.sobe+' m':''):'sem caminho'});$('eixao').setAttribute('aria-pressed',eixao);$('eixao').textContent='Eixão do Lazer: '+(eixao?'ligado':'desligado');
+ document.querySelectorAll('[data-modo]').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.modo===modo);x.firstChild.textContent=(x.dataset.modo===modo?'✓ ':'')+NOME_MODO[x.dataset.modo];const o=c.outros[x.dataset.modo];let p=x.querySelector('small');if(!p){p=document.createElement('small');x.append(p)}p.textContent=o?minutos(o.m,x.dataset.modo)+' min'+(o.perfil?' · sobe '+o.sobe+' m':''):'sem caminho'});$('eixao').setAttribute('aria-pressed',eixao);$('eixao').textContent='Eixão do Lazer: '+(eixao?'ligado':'desligado');
  ponto0={caminho:true,tit:'Caminho até '+ate.n};
  enquadrar(m,[c.pa,...c.l,c.pb])}
 /** Parte da autonomia informada que o caminho pede, com a subida. Só no perfil autopropelido. */
@@ -308,6 +308,12 @@ function perfil(c){
  $('perfil').firstElementChild.setAttribute('d','M0 40'+c.perfil.map(([d,h])=>'L'+(d/t*100).toFixed(2)+' '+(40-(h-b)/(a-b)*40).toFixed(2)).join('')+'L100 40z');
  $('perfil').setAttribute('aria-label','Altitude ao longo do caminho: de '+c.min.toLocaleString('pt-BR')+' m a '+c.max.toLocaleString('pt-BR')+' m');$('perfil').removeAttribute('hidden')}
 // ---------- seguir o caminho
+// com o mapa travado, toque e arrasto não fazem nada; libera no botão ou segurando o dedo por 2 segundos
+const GESTOS=['dragPan','scrollZoom','touchZoomRotate','doubleClickZoom','touchPitch','dragRotate','keyboard','boxZoom'];let relogioTrava=0;
+function travar(m,v,calado){clearTimeout(relogioTrava);for(const g of GESTOS)m[g]?.[v?'disable':'enable']();if(seg)seg.travado=v;document.body.classList.toggle('travado',v);
+ $('trava').setAttribute('aria-pressed',v);$('trava').textContent=v?'Liberar o mapa':'Travar o mapa';
+ if(seg&&!v){seg.livre=Date.now();adiarTrava(m);if(!calado){navigator.vibrate?.(40);aviso('Mapa liberado. Trava de novo sozinho depois de 20 segundos sem toque.',true)}}}
+const adiarTrava=m=>{clearTimeout(relogioTrava);relogioTrava=setTimeout(()=>{if(seg&&!seg.travado)travar(m,true)},20000)};
 const nomeAviso=a=>a.k==='faixa'?'faixa de pedestres'+(a.f?' com semáforo':''):a.k==='cruza'?'cruzamento'+(a.n?' com '+a.n:a.a?' com alça de acesso':' com via movimentada')+(a.s?'':', sem semáforo informado'):'a ciclovia para e continua adiante';
 const cuidado=a=>a.k==='faixa'?'Atenção a quem atravessa.':'Reduza e olhe antes de cruzar.';
 function noCaminho(c){const av=AVISOS.filter(a=>a.k!=='fim').map(a=>({a,...ROTAS.aoLongo(c.l,a.c)})).filter(x=>x.d<15),fx=[];
@@ -317,8 +323,8 @@ function noCaminho(c){const av=AVISOS.filter(a=>a.k!=='fim').map(a=>({a,...ROTAS
  return[...av,...fx].sort((a,b)=>a.m-b.m)}
 function acompanhar(m){
  if(!rota||seg)return;if(!navigator.geolocation)return aviso('Este navegador não informa a localização.');
- seg={av:noCaminho(rota),ditos:new Set(),fora:0,livre:0};document.body.classList.add('seguindo');medirTopo();
- painel('Procurando onde você está…','Pare em lugar seguro para olhar a tela.',{acoes:true});mostra('parar','voz');fala('Acompanhando o caminho.');
+ seg={av:noCaminho(rota),ditos:new Set(),fora:0,livre:0};document.body.classList.add('seguindo');travar(m,true);medirTopo();
+ painel('Procurando onde você está…','Pare em lugar seguro para olhar a tela. O mapa fica travado contra toques: para mexer nele, use Liberar o mapa ou segure o dedo na tela por 2 segundos.',{acoes:true});mostra('parar','voz','trava');fala('Acompanhando o caminho.');
  navigator.wakeLock?.request('screen').then(t=>{if(seg)seg.trava=t;else t.release()}).catch(()=>{}); // tela acesa, onde o navegador deixa
  seg.id=navigator.geolocation.watchPosition(p=>passo(m,p),e=>{if(e.code===1){parar(m);aviso('Sem permissão para ver a localização. Libere no navegador para seguir o caminho.')}else if(!seg?.visto)aviso('Sinal de localização fraco. Continuo tentando.')},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
 function passo(m,p){
@@ -334,13 +340,13 @@ function passo(m,p){
  if(falta<30&&x.d<40){parar(m,true);navigator.vibrate?.([120,80,120]);fala('Você chegou.');return painel('Você chegou',VAI.ate.n+'.')}
  const prox=seg.av.find(v=>v.m>x.m-5&&v.m-x.m<(v.a.k==='faixa'?80:150));
  if(prox&&!seg.ditos.has(prox.a)){seg.ditos.add(prox.a);navigator.vibrate?.([200,100,200]);fala('Em '+Math.max(10,Math.round((prox.m-x.m)/10)*10)+' metros, '+nomeAviso(prox.a)+'. '+cuidado(prox.a))}
- painel('Faltam '+emKm(falta)+', cerca de '+minutos(falta,modo)+' min',prox?'Em '+metros(Math.max(prox.m-x.m,0))+': '+nomeAviso(prox.a)+'. '+cuidado(prox.a):refeito?'Você saiu do caminho. Refiz a partir daqui.':seg.fora?'Você parece fora da linha do caminho.':'Siga a linha do caminho. Pare em lugar seguro para olhar a tela.',{acoes:true});mostra('parar','voz');
+ painel('Faltam '+emKm(falta)+', cerca de '+minutos(falta,modo)+' min',prox?'Em '+metros(Math.max(prox.m-x.m,0))+': '+nomeAviso(prox.a)+'. '+cuidado(prox.a):refeito?'Você saiu do caminho. Refiz a partir daqui.':seg.fora?'Você parece fora da linha do caminho.':'Siga a linha do caminho. Pare em lugar seguro para olhar a tela.',{acoes:true});mostra('parar','voz','trava');
  if(Date.now()-seg.livre>8000)m.easeTo({center:ll,zoom:Math.max(m.getZoom(),16.5),duration:800,offset:[0,-$('baixo').offsetHeight/2+20]})}
 /** Começo de uma linha, até `m` metros. */
 function ate(l,m){const o=[l[0]];let s=0;for(let k=1;k<l.length;k++){const z=ROTAS.dist(l[k-1],l[k]);if(s+z>=m){const f=z?(m-s)/z:0;o.push([l[k-1][0]+f*(l[k][0]-l[k-1][0]),l[k-1][1]+f*(l[k][1]-l[k-1][1])]);break}o.push(l[k]);s+=z}return o}
 /** Encerra o acompanhamento. Sem `fica`, volta ao resumo do caminho. */
 function parar(m,fica){
- if(!seg)return;navigator.geolocation.clearWatch(seg.id);seg.trava?.release?.().catch(()=>{});seg=null;m.getSource('feito')?.setData(fc([]));window.speechSynthesis?.cancel();document.body.classList.remove('seguindo');medirTopo();mostra();
+ if(!seg)return;travar(m,false,true);clearTimeout(relogioTrava);navigator.geolocation.clearWatch(seg.id);seg.trava?.release?.().catch(()=>{});seg=null;m.getSource('feito')?.setData(fc([]));window.speechSynthesis?.cancel();document.body.classList.remove('seguindo');medirTopo();mostra();
  if(!fica)caminho(m)}
 document.addEventListener('visibilitychange',()=>{if(seg&&document.visibilityState==='visible')navigator.wakeLock?.request('screen').then(t=>{if(seg)seg.trava=t;else t.release()}).catch(()=>{})});
 // ---------- relatar um problema
@@ -479,7 +485,7 @@ function segurar(m,ll){
 function ligarSegurar(m){
  let rel=0,ini,ultimo=0;const parar=()=>{clearTimeout(rel);rel=0};
  const agir=ll=>{parar();if(seg||Date.now()-ultimo<900)return;ultimo=Date.now();segurar(m,ll)};
- m.on('touchstart',e=>{parar();if(e.points.length!==1)return;ini=e.point;rel=setTimeout(()=>agir(e.lngLat),500)});
+ m.on('touchstart',e=>{parar();if(seg&&!seg.travado)adiarTrava(m);if(e.points.length!==1)return;ini=e.point;rel=seg?seg.travado&&setTimeout(()=>{rel=0;travar(m,false)},2000):setTimeout(()=>agir(e.lngLat),500)});
  m.on('touchmove',e=>{if(!rel)return;if(e.points.length!==1||Math.hypot(e.point.x-ini.x,e.point.y-ini.y)>10)parar()});
  for(const ev of ['touchend','touchcancel','movestart','zoomstart'])m.on(ev,parar);
  m.on('contextmenu',e=>{e.preventDefault();agir(e.lngLat)}); // botão direito no computador e toque longo no Android
@@ -570,7 +576,7 @@ function ligarBusca(m){
    poe('de',{n:'Onde estou',eu:true,ll});seguir()},()=>{if(eu===vez)recado('Não consegui obter sua localização. Veja a permissão no navegador ou digite o endereço.')},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})};
  $('irate').onclick=()=>{if(!ponto0?.ll)return;const{ll,salvo}=ponto0;abrirRota(true);poe('ate',{n:salvo,ll:[ll.lng,ll.lat]});seguir()};
  document.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{modo=b.dataset.modo;caminho(m)});
- $('eixao').onclick=()=>{eixao=!eixao;caminho(m)};$('seguir').onclick=()=>acompanhar(m);$('parar').onclick=()=>parar(m);$('relatar').onclick=relatar;
+ $('eixao').onclick=()=>{eixao=!eixao;caminho(m)};$('seguir').onclick=()=>acompanhar(m);$('trava').onclick=()=>travar(m,!seg?.travado);$('parar').onclick=()=>parar(m);$('relatar').onclick=relatar;
  $('luz').onclick=()=>{luz=!luz;$('luz').setAttribute('aria-pressed',luz);m.setLayoutProperty('escuro','visibility',luz?'visible':'none');legenda(m)};$('como').onclick=()=>tour(0);$('vel').onclick=()=>escolherVel(m);$('bat').onclick=()=>escolherBat(m);$('fixo').onclick=()=>definirFixo(m);$('offline').onclick=()=>verOffline(m);$('passo').onclick=()=>tour(passoAtual+1);
  $('instalar').onclick=async()=>{if(!instalavel)return;instalavel.prompt();await instalavel.userChoice.catch(()=>{});instalavel=null;$('instalar').hidden=true};
  const pintaVoz=()=>{$('voz').setAttribute('aria-pressed',comVoz);$('voz').textContent=comVoz?'Silenciar a voz':'Ligar a voz'};pintaVoz();$('voz').onclick=()=>{comVoz=!comVoz;try{localStorage.setItem('ciclovias-voz',comVoz?'sim':'nao')}catch{}pintaVoz();if(comVoz)fala('Voz ligada.');else window.speechSynthesis?.cancel()};
