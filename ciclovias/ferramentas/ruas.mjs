@@ -3,6 +3,7 @@ import { cruza, dist, noSegmento, segmentos, xy } from './avisos.mjs';
 
 const RUA = /^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|road|busway)(_link)?$/;
 const FECHADA = ['no', 'private'];
+const EIXAO = /^Eixo Rodoviário( Norte| Sul)?$/; // pistas do Eixão do Lazer: classe 5, fora do caminho comum
 const LIGA = 30; // metros: distância máxima entre uma esquina e a ciclovia ao lado dela
 
 /** 1: até 40 km/h ou rua comum sem informação. 2: acima de 40, ou avenida sem informação. 3: 80 ou mais, só desenho. */
@@ -38,9 +39,12 @@ export function rede(elementos, ciclos) {
     if (e.type !== 'way' || !e.geometry || !RUA.test(t.highway || '') || daCiclovia.has(e.geometry)) continue;
     if (FECHADA.includes(t.access) && !['yes', 'designated', 'permissive'].includes(t.bicycle)) continue;
     const l = e.geometry.filter(Boolean).map(xy);
-    if (l.length > 1) linhas.push({ t, l, c: t.bicycle === 'no' ? 3 : classe(t), m: t['oneway:bicycle'] === 'no' ? 0 : mao(t), n: nivel(t) });
+    if (l.length > 1) linhas.push({ t, l, ...(EIXAO.test(t.name || '') && t.highway === 'trunk' && !sim(t.tunnel) ? { c: 5, m: 0 } : { c: t.bicycle === 'no' ? 3 : classe(t), m: t['oneway:bicycle'] === 'no' ? 0 : mao(t) }), n: nivel(t) });
   }
   const chave = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+  // alças que só servem para entrar no Eixão ou sair dele acompanham o Eixão
+  const doEixao = new Set(linhas.filter((v) => v.c === 5).flatMap((v) => v.l.map(chave)));
+  for (const v of linhas) if (v.c && v.c !== 5 && /_link$/.test(v.t.highway) && (doEixao.has(chave(v.l[0])) || doEixao.has(chave(v.l.at(-1))))) { v.c = 5; v.m = 0; }
 
   // cruzamento desenhado sem ponto em comum: abre um ponto nas duas linhas
   const g = grade(), novos = new Map();
@@ -60,7 +64,7 @@ export function rede(elementos, ciclos) {
 
   // passagens: da esquina ou do fim da rua até a ciclovia ao lado, sem atravessar via acima de 40
   const nosRua = new Map(), gc = grade();
-  for (const v of linhas) if (v.c && v.c < 3) v.l.forEach((p, i) => { if (uso.get(chave(p)) > 1) nosRua.set(chave(p), { p, n: v.n }); });
+  for (const v of linhas) if (v.c === 1 || v.c === 2) v.l.forEach((p, i) => { if (uso.get(chave(p)) > 1) nosRua.set(chave(p), { p, n: v.n }); });
   linhas.forEach((v) => { if (!v.c) segmentos(v.l).forEach(([a, b]) => gc.por({ a, b, v })); });
   const nosCiclo = new Set(linhas.filter((v) => !v.c).flatMap((v) => v.l.map(chave))), passagens = [];
   for (const [k, { p, n }] of nosRua) {

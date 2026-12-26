@@ -27,6 +27,13 @@ No GitHub: **Actions > Atualizar ciclovias > Run workflow**. Depois disso, roda 
 - Da rua para a ciclovia, a passagem é suposta quando a esquina fica a até 30 m. Guias, grades e degraus não aparecem nos dados.
 - O tempo usa 12 km/h.
 
+## Subidas, Eixão do Lazer, seguir e relatar
+
+- **Subidas**: `ferramentas/relevo.mjs` lê a altitude de cada nó nos Mapzen Terrain Tiles (dados SRTM, cerca de 30 m de resolução) e grava em `ruas.json`. O resumo do caminho mostra a subida somada, já suavizada, e o perfil. É aproximação: serve para comparar caminhos, não para medir ladeira curta. Se o relevo falhar na atualização, o mapa segue sem ele.
+- **Eixão do Lazer**: o Eixo Rodoviário entra na rede como classe 5 e só é usado quando a pessoa liga a opção. Ela já vem ligada aos domingos, das 6h às 18h. Dias e horário vêm de notícia da Agência Brasília (2025), sem número de norma: se mudarem, ajuste em `index.html`. Feriado não é detectado: a pessoa liga à mão.
+- **Seguir**: usa a localização do aparelho, mostra quanto falta, avisa e vibra perto de cruzamento ou interrupção marcados no caminho e refaz o trajeto quando a pessoa sai dele. Não dá instrução de curva. Só funciona com a página aberta e dentro da área.
+- **Relatar**: erro de mapa abre nota no OpenStreetMap; problema na rua copia o local e abre o Participa DF (ouvidoria do GDF). O site não guarda relato nenhum.
+
 ## Avisos e passeios
 
 Tudo é calculado do OpenStreetMap a cada atualização, e ninguém conferiu na rua. Via movimentada é a classificada como `motorway`, `trunk`, `primary` ou `secondary`. As que não têm semáforo no OpenStreetMap podem ter na rua, e o contrário também. Se o caminho de um passeio sumir ou mudar muito de tamanho, ele sai da lista e o registro da atualização avisa.

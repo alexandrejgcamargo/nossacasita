@@ -6,6 +6,7 @@ import { AREA, dentro, classificar, ponto } from './regras.mjs';
 import { avisos } from './avisos.mjs';
 import { passeios } from './passeios.mjs';
 import { rede as montarRuas } from './ruas.mjs';
+import { relevo } from './relevo.mjs';
 
 const DESTINO = new URL('../dados/dados.js', import.meta.url);
 const SERVIDOR = 'https://overpass-api.de/api/interpreter';
@@ -86,6 +87,9 @@ async function baixar() {
 }
 
 if (process.argv[1]?.endsWith('atualizar.mjs')) {
-  try { gravar(converter(process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : await baixar())); }
-  catch (e) { console.error(e.message); process.exit(1); }
+  try {
+    const d = converter(process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : await baixar());
+    try { await relevo(d.ruas); } catch (e) { console.warn(`Sem relevo desta vez (${e.message}). O mapa não mostrará subidas.`); }
+    gravar(d);
+  } catch (e) { console.error(e.message); process.exit(1); }
 }
