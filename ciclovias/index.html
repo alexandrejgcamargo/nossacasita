@@ -52,6 +52,7 @@ body.foco:not(.tudo) #modos,body.foco:not(.tudo) #perfil,body.foco:not(.tudo) #a
 #gd{font:700 32px/1 Urbanist,sans-serif;margin:0;padding:0 8px;align-self:center;text-align:center}#gt{grid-column:1/-1;margin:0;padding:8px 12px 10px;font-size:16px;line-height:1.25;font-weight:600}
 #gdepois{grid-column:1/-1;margin:0;padding:7px 12px;font-size:14px;line-height:1.25;background:var(--ceu);color:#1A1A1A}#ga{grid-column:1/-1;background:var(--amarelo);color:#1A1A1A;padding:8px 12px;font-weight:600;font-size:14px;margin:0}
 #norte{position:absolute;left:0;top:env(safe-area-inset-top);width:76px;min-height:76px;display:grid;place-items:center;align-content:center;gap:2px;padding:6px 2px;font:700 12.5px/1.1 Urbanist,sans-serif}#norte svg{transition:transform .5s linear}#norte[aria-pressed=true]{background:var(--amarelo);color:#1A1A1A}@media(prefers-reduced-motion:reduce){#norte svg{transition:none}}
+#grua{display:block;width:184px;background:#1A1A1A;color:#F6F7F1;text-decoration:none}#grua[hidden]{display:none}#grua img{display:block;width:184px;height:138px;object-fit:cover}#grua small{display:block;padding:4px 8px 5px;font-size:11.5px;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #gfalta{background:var(--papel);margin:0;padding:10px 14px;font:700 18px/1.2 Urbanist,sans-serif}#gbot{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .segura{position:relative;overflow:hidden;min-height:60px;touch-action:none;-webkit-user-select:none;user-select:none}.segura::before{content:"";position:absolute;inset:0 100% 0 0;background:#1A1A1A;opacity:.35}.segura.indo::before{right:0;transition:right 1.2s linear}.segura span{position:relative}
 @media(prefers-reduced-motion:reduce){#gseta svg{transition:none}}#luz[aria-pressed=true],#voz[aria-pressed=true]{background:var(--amarelo);color:var(--escuro)}#eixao[aria-pressed=true]{background:var(--amarelo)!important;color:var(--escuro)!important}
@@ -107,7 +108,7 @@ body.foco:not(.tudo) #modos,body.foco:not(.tudo) #perfil,body.foco:not(.tudo) #a
 <section id="guia" aria-label="Seguindo o caminho">
  <button class="azul" id="norte" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="#D0312D" d="M12 1l5 11H7z"/><path fill="#F6F7F1" d="M7 12h10l-5 11z"/></svg><span></span></button>
  <div id="gtopo" aria-live="polite"><div id="gseta"><svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path fill="#FAE84E" d="M12 2 3 11h18z"/><path fill="#F6F7F1" d="M9 11h6v11H9z"/></svg></div><p id="gd"></p><p id="gt"></p><p id="gdepois" hidden></p><p id="ga" hidden></p></div>
- <div><p id="gfalta"></p><div id="gbot"><button class="vermelho segura" id="sair" type="button"><span>Segure para sair</span></button><button class="ceu segura" id="voz" type="button" aria-pressed="true"><span></span></button><a class="b azul" id="gsv" target="_blank" rel="noopener">Ver a rua deste ponto</a></div></div>
+ <div><a id="grua" target="_blank" rel="noopener" hidden><img alt="Foto da rua neste ponto do caminho" width="184" height="138"><small></small></a><p id="gfalta"></p><div id="gbot"><button class="vermelho segura" id="sair" type="button"><span>Segure para sair</span></button><button class="ceu segura" id="voz" type="button" aria-pressed="true"><span></span></button><a class="b azul" id="gsv" target="_blank" rel="noopener">Ver a rua deste ponto</a></div></div>
 </section>
 <div id="baixo">
  <section id="ficha" aria-live="polite">
@@ -312,6 +313,18 @@ function tour(i){passoAtual=i;if(i>=PASSOS.length){passoAtual=-1;try{localStorag
  const[t,x,o]=PASSOS[i];painel(t,x,{...o,acoes:true});mostra('passo');$('passo').textContent=i<PASSOS.length-1?'Próximo ('+(i+1)+' de '+PASSOS.length+')':'Começar'}
 const novato=()=>{try{return!localStorage.getItem('ciclovias-visto')}catch{return false}};
 // ---------- voz nos avisos de quem segue o caminho
+// ---------- foto da rua na simulação: Mapillary (fotos de voluntários, CC BY-SA). Só funciona com um token de cliente, gratuito,
+// criado em mapillary.com/dashboard/developers: cole aqui ou guarde no aparelho em localStorage 'ciclovias-mapillary'
+let MAPILLARY='';try{MAPILLARY=MAPILLARY||localStorage.getItem('ciclovias-mapillary')||''}catch{}
+let ruaVez=0;
+/** Procura, a até 40 m do ponto, a foto mais alinhada com o rumo do caminho e a mostra na janelinha. Sem foto por perto, a janelinha some. */
+async function fotoRua(ll,g){const eu=++ruaVez,cx=$('grua');
+ try{const u=new URL('https://graph.mapillary.com/images');u.search=new URLSearchParams({access_token:MAPILLARY,fields:'id,compass_angle,captured_at,thumb_256_url,creator',lat:ll[1].toFixed(6),lng:ll[0].toFixed(6),radius:40,limit:20});
+  const r=await fetch(u);if(!r.ok)throw 0;const v=((await r.json()).data||[]).filter(x=>x.thumb_256_url&&/^https:\/\//.test(x.thumb_256_url));if(eu!==ruaVez||!seg?.sim)return;
+  if(!v.length)return void(cx.hidden=true);const torto=x=>Math.abs(((x.compass_angle??g)-g+540)%360-180);v.sort((a,b)=>torto(a)-torto(b)||(b.captured_at||0)-(a.captured_at||0));const x=v[0];
+  cx.href='https://www.mapillary.com/app/?pKey='+encodeURIComponent(x.id);cx.firstElementChild.src=x.thumb_256_url;
+  cx.lastElementChild.textContent='Mapillary'+(x.creator?.username?' · '+x.creator.username:'')+(x.captured_at?' · '+new Date(x.captured_at).getFullYear():'')+' · CC BY-SA';cx.hidden=false}
+ catch{if(eu===ruaVez)cx.hidden=true}}
 let norteFixo=false;try{norteFixo=localStorage.getItem('ciclovias-norte')==='sim'}catch{}
 /** Rumo do caminho logo à frente, em graus a partir do norte. */
 const rumoAdiante=(l,d)=>{const a=pontoEm(l,d+4),b=pontoEm(l,d+38);return a[0]===b[0]&&a[1]===b[1]?null:rumo(a,b)};
@@ -422,7 +435,7 @@ function acompanhar(m,sim){
  navigator.wakeLock?.request('screen').then(t=>{if(seg)seg.trava=t;else t.release()}).catch(()=>{}); // tela acesa, onde o navegador deixa
  if(sim){ // o marcador percorre a linha do caminho sozinho: nada de GPS, de voz nem de distância registrada
   seg.sim=true;seg.em=0;document.body.classList.add('simulando');
-  const anda=()=>{if(!seg?.sim||document.hidden)return;const ll=pontoEm(rota.l,seg.em);$('gsv').href=urlRua({lng:ll[0],lat:ll[1]},seg.rumo);passo(m,{coords:{longitude:ll[0],latitude:ll[1],accuracy:5}});if(seg?.sim)seg.em=Math.min(rota.m,seg.em+20)};
+  const anda=()=>{if(!seg?.sim||document.hidden)return;const ll=pontoEm(rota.l,seg.em);$('gsv').href=urlRua({lng:ll[0],lat:ll[1]},seg.rumo);passo(m,{coords:{longitude:ll[0],latitude:ll[1],accuracy:5}});if(seg?.sim&&MAPILLARY&&Math.abs(seg.em-(seg.ruaEm??-1e9))>=60){seg.ruaEm=seg.em;fotoRua(ll,seg.rumo??0)}if(seg?.sim)seg.em=Math.min(rota.m,seg.em+20)};
   anda();seg.tic=setInterval(anda,400);return}
  seg.id=navigator.geolocation.watchPosition(p=>passo(m,p),e=>{if(e.code===1){parar(m);aviso('Sem permissão para ver a localização. Libere no navegador para seguir o caminho.')}else if(!seg?.visto)aviso('Sinal de localização fraco. Continuo tentando.')},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
 function passo(m,p){
@@ -459,7 +472,7 @@ function passo(m,p){
 function ate(l,m){const o=[l[0]];let s=0;for(let k=1;k<l.length;k++){const z=ROTAS.dist(l[k-1],l[k]);if(s+z>=m){const f=z?(m-s)/z:0;o.push([l[k-1][0]+f*(l[k][0]-l[k-1][0]),l[k-1][1]+f*(l[k][1]-l[k-1][1])]);break}o.push(l[k]);s+=z}return o}
 /** Encerra o acompanhamento. Sem `fica`, volta ao resumo do caminho. */
 function parar(m,fica){
- if(!seg)return;moto?.remove();balao?.remove();pino?.remove();if(!fica&&!seg.sim&&QUEM[quem]&&seg.andou>50)aviso('Registrado: '+emKm(seg.andou)+' neste trajeto.',true);if(seg.sim)clearInterval(seg.tic);else navigator.geolocation.clearWatch(seg.id);document.body.classList.remove('simulando');seg.trava?.release?.().catch(()=>{});seg=null;m.setBearing(0);m.getSource('feito')?.setData(fc([]));window.speechSynthesis?.cancel();document.body.classList.remove('seguindo');medirTopo();mostra();
+ if(!seg)return;moto?.remove();balao?.remove();pino?.remove();if(!fica&&!seg.sim&&QUEM[quem]&&seg.andou>50)aviso('Registrado: '+emKm(seg.andou)+' neste trajeto.',true);if(seg.sim)clearInterval(seg.tic);else navigator.geolocation.clearWatch(seg.id);document.body.classList.remove('simulando');ruaVez++;$('grua').hidden=true;seg.trava?.release?.().catch(()=>{});seg=null;m.setBearing(0);m.getSource('feito')?.setData(fc([]));window.speechSynthesis?.cancel();document.body.classList.remove('seguindo');medirTopo();mostra();
  if(!fica)caminho(m)}
 document.addEventListener('visibilitychange',()=>{if(seg&&document.visibilityState==='visible')navigator.wakeLock?.request('screen').then(t=>{if(seg)seg.trava=t;else t.release()}).catch(()=>{})});
 // ---------- relatar um problema
