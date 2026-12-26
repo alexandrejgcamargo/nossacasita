@@ -1,12 +1,8 @@
 // Temporário: baixa só estações e terminais.
 import { writeFileSync } from 'node:fs';
-const Q = `[out:json][timeout:90][bbox:-15.9344,-48.0297,-15.6433,-47.7477];
-nwr[railway=station];out tags center;
-nwr[public_transport=station];out tags center;
-nwr[amenity=bus_station];out tags center;
-nwr[railway=subway_entrance];out tags center;
-nwr[amenity=drinking_water];out tags center;
-nwr[amenity=toilets];out tags center;`;
+const Q = `[out:json][timeout:120][bbox:-15.9344,-48.0297,-15.6433,-47.7477];
+node[highway=crossing];out;
+way[footway=crossing];out tags center;`;
 for (let i = 0; i < 5; i++) {
   try {
     const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(Q), headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'mapa-ciclovias' } });
