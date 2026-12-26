@@ -81,7 +81,9 @@ export function rede(elementos, ciclos) {
   }
 
   // guarda só esquinas; o resto vira desenho do trecho
-  const nos = new Map(), N = [], E = [], int = (p) => xyInt(p);
+  const nos = new Map(), N = [], E = [], int = (p) => xyInt(p), nomes = [''], lugarDoNome = new Map([['', 0]]);
+  // nome da rua de cada trecho, para dizer onde virar
+  const nome = (t) => { const n = (t?.name || '').trim(); if (!lugarDoNome.has(n)) { lugarDoNome.set(n, nomes.length); nomes.push(n); } return lugarDoNome.get(n); };
   const no = (p) => { const k = chave(p); if (!nos.has(k)) { nos.set(k, N.length); N.push(int(p)); } return nos.get(k); };
   for (const v of [...linhas, ...passagens]) {
     let de = 0;
@@ -91,10 +93,10 @@ export function rede(elementos, ciclos) {
       if (chave(t[0]) === chave(t.at(-1)) && t.length < 3) continue;
       const m = Math.round(segmentos(t).reduce((s, [a, b]) => s + dist(a, b), 0));
       const s = simplificar(v.m < 0 ? t.slice().reverse() : t);
-      E.push([no(s[0]), no(s.at(-1)), v.c * 2 + (v.m ? 1 : 0) + 16 * (v.t ? sinais(v.t) : 0), m, s.slice(1, -1).map(int)]);
+      E.push([no(s[0]), no(s.at(-1)), v.c * 2 + (v.m ? 1 : 0) + 16 * (v.t ? sinais(v.t) : 0), m, s.slice(1, -1).map(int), nome(v.t)]);
     }
   }
-  return compactar(N, E);
+  return { ...compactar(N, E), nm: nomes };
 }
 const KX = 111320 * Math.cos((15.79 * Math.PI) / 180), KY = 110600;
 const xyInt = (p) => [Math.round((p[0] / KX) * 1e5), Math.round((p[1] / KY) * 1e5)];
@@ -105,10 +107,10 @@ function compactar(N, E) {
   ordem.forEach((v, i) => { para[v] = i; });
   let x = 0, y = 0; const n = [];
   for (const i of ordem) { n.push(N[i][0] - x, N[i][1] - y); [x, y] = N[i]; }
-  let ant = 0; const e = [];
-  for (const [a, b, c, m, meio] of E.map((v) => [para[v[0]], para[v[1]], v[2], v[3], v[4]]).sort((p, q) => p[0] - q[0])) {
-    e.push(a - ant, b - a, c, m, meio.length); ant = a;
+  let ant = 0; const e = [], r = [];
+  for (const [a, b, c, m, meio, nome] of E.map((v) => [para[v[0]], para[v[1]], v[2], v[3], v[4], v[5]]).sort((p, q) => p[0] - q[0])) {
+    e.push(a - ant, b - a, c, m, meio.length); ant = a; r.push(nome);
     let [u, w] = N[ordem[a]]; for (const [p, q] of meio) { e.push(p - u, q - w); u = p; w = q; }
   }
-  return { n, e };
+  return { n, e, r };
 }

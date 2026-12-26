@@ -77,9 +77,12 @@ O caminho é uma linha fina de borda escura (`fio` em `index.html`), com a cor d
 - **Velocidade e autonomia**: a conta de tempo usa a velocidade escolhida (uma para bicicleta, outra para autopropelido; padrão 12 km/h). No perfil autopropelido, quem informa a autonomia vê a parte dela que o caminho pede. Cada metro de subida conta como 25 m no plano (`SUBIDA`): é conta nossa, para 100 kg e 13,5 Wh por km, sem fonte oficial.
 - **Sem internet**: em Legenda, "Usar sem internet" baixa o mapa de base de um bairro (OpenFreeMap, até o nível 14, mais letras e ícones) para a gaveta `ciclovias-baixado-v1`, que o `sw.js` não apara. O endereço dos blocos muda a cada semana; sem rede, o `sw.js` serve o mesmo bloco da versão guardada. Satélite não é guardado: sem rede, o mapa abre no fundo desenhado.
 
-### Mapa travado ao seguir e cores vizinhas
-- Ao seguir um caminho, os gestos do mapa ficam desligados (`travar`) e os botões de aproximar somem. Libera pelo botão "Liberar o mapa" ou segurando o dedo por 2 segundos; trava de novo sozinho depois de 20 segundos sem toque.
-- Botões que se encostam, lado a lado ou um sobre o outro, nunca têm a mesma cor. O menu de baixo ganhou uma faixa escura que o separa da ficha. O tipo de caminho escolhido leva "✓" além do azul.
+### Tela de seguir, curvas, faixas e feriados
+- **Seguir em tela cheia**: o mapa ocupa a tela; em cima, seta e distância da próxima curva; embaixo, o que falta. Arrastar e pinçar funcionam, tocar no mapa não faz nada. "Segure para sair" e o botão da voz só agem com o dedo parado neles por 1,2 segundo (`segura`).
+- **Curvas**: `ruas.json` guarda o nome da rua de cada trecho (`nm` e `r`). `curvas()` olha as esquinas do caminho e marca as que mudam a direção em 40 graus ou mais; desvio curto para um lado e logo para o outro é ignorado. A voz fala a 120 m e de novo em cima da curva. Não há tratamento próprio para rotatória.
+- **Faixas de pedestre**: placa amarela (verde com semáforo), visível a partir do nível 13,5. As que ficam sobre o caminho traçado aparecem maiores e entram na contagem do resumo.
+- **Feriados do Eixão**: `FERIADOS` traz os de 2027, tirados de lista do Metrópoles de 24/12/2026 (a portaria do GDF ainda não tinha saído). Carnaval e Corpus Christi ficaram de fora de propósito. O funcionamento "aos domingos e feriados, das 6h às 18h" está no art. 3º do Plano de Uso e Ocupação do Eixão do Lazer, do DER-DF. Atualize a lista a cada ano.
+- **Cores vizinhas**: botões que se encostam, lado a lado ou um sobre o outro, nunca têm a mesma cor. Uma faixa escura separa o menu de baixo da ficha. O tipo de caminho escolhido leva "✓" além do azul.
 
 ## Licenças
 
