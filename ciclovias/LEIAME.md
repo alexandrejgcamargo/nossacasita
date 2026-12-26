@@ -84,9 +84,26 @@ O caminho é uma linha fina de borda escura (`fio` em `index.html`), com a cor d
 - **Feriados do Eixão**: `FERIADOS` traz os de 2027, tirados de lista do Metrópoles de 24/12/2026 (a portaria do GDF ainda não tinha saído). Carnaval e Corpus Christi ficaram de fora de propósito. O funcionamento "aos domingos e feriados, das 6h às 18h" está no art. 3º do Plano de Uso e Ocupação do Eixão do Lazer, do DER-DF. Atualize a lista a cada ano.
 - **Cores vizinhas**: botões que se encostam, lado a lado ou um sobre o outro, nunca têm a mesma cor. Uma faixa escura separa o menu de baixo da ficha. O tipo de caminho escolhido leva "✓" além do azul.
 
+### Avatares, distância da semana e layout do caminho
+- **Fundo**: o mapa abre no modo desenhado. O satélite só volta para quem tocar no botão de troca (chave `ciclovias-fundo2`).
+- **Quem usa**: na primeira visita, a pessoa escolhe o avatar (`QUEM`) ou entra como visitante. A escolha fica no aparelho (`ciclovias-quem`).
+- **Distância**: com o Seguir ligado, o mapa soma o que foi percorrido (sinal com erro de até 40 m, passos de 4 a 250 m, até 50 km/h) na semana de segunda a domingo (`ciclovias-km`). Não há servidor: cada aparelho guarda a do dono. "Enviar minha semana", em Salvos > Distância da semana, gera um link `?km=` que leva os números para o outro aparelho. Na primeira abertura da semana aparece o resumo da anterior.
+- **Imagens**: `imagens/avatar-xan.webp`, `imagens/avatar-isa.webp` e `imagens/autopropelido.webp` substituem os desenhos provisórios assim que existirem; não é preciso mexer no código.
+- **Tipos de trajeto**: uma linha por tipo, com tempo, distância e subida; o botão Seguir ocupa a largura toda.
+
 ## Licenças
 
 - Dados: © colaboradores do OpenStreetMap, ODbL. Mantenha o crédito visível no mapa. A cópia em `dados/` segue a mesma licença.
 - Cópia inicial: dados do OpenStreetMap de 23/12/2026, extraídos do arquivo público do CicloMapa e reclassificados com as regras deste projeto.
 - MapLibre GL JS: ver `lib/LICENCA-maplibre.txt`.
 - Satélite: imagem da Esri. Para divulgar o mapa, confira os termos e use uma conta própria.
+
+## Seguir: cartão do próximo passo
+
+Com o Seguir ligado, o mapa aproxima um pouco (zoom 17,2 na primeira posição; depois vale o zoom que a pessoa escolher com a pinça) e o canto de cima à direita mostra o próximo passo: sinal, distância e o que fazer. O próximo passo é o que vier primeiro no caminho, curva ou aviso (cruzamento, faixa de pedestres, fim de ciclovia); a faixa azul embaixo do cartão diz o que vem depois. "Pare e olhe" aparece nos cruzamentos sem semáforo informado no OpenStreetMap; o dado não foi conferido na rua.
+
+Segurar o dedo no mapa durante o Seguir abre só o balão "Ver a rua aqui" (Street View em outra aba), sem mexer no caminho. Sair do Seguir continua sendo apenas pelo botão de segurar 1,2 s. Os avatares e o autopropelido vêm de `imagens/avatar-xan.webp`, `avatar-isa.webp` e `autopropelido.webp` (ilustrações geradas por Xan; no avatar do Xan o capacete foi trocado para branco e os dois ganharam fundo de cor). Se um arquivo faltar, entra o desenho reserva do código (`BONECO`, `MOTO`).
+
+O mapa acompanha a posição a cada sinal do GPS, com zoom mínimo de 17. Se a pessoa arrastar ou usar a pinça, o mapa fica onde ela deixou por 8 s e depois volta a acompanhar.
+
+Por padrão o mapa gira para o rumo do caminho logo à frente (dos 4 aos 38 m adiante na linha, não a bússola do aparelho), com o marcador mais embaixo para sobrar mapa adiante. O botão do canto de cima à esquerda alterna entre "Mapa gira" e "Norte travado"; a escolha fica em `ciclovias-norte`. Ao sair do Seguir o mapa volta ao norte.
