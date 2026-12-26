@@ -9,7 +9,7 @@ import { passeios } from './passeios.mjs';
 const DESTINO = new URL('../dados/dados.js', import.meta.url);
 const SERVIDOR = 'https://overpass-api.de/api/interpreter';
 const xs = AREA.map((p) => p[0]), ys = AREA.map((p) => p[1]);
-export const CONSULTA = `[out:json][timeout:90][bbox:${Math.min(...ys)},${Math.min(...xs)},${Math.max(...ys)},${Math.max(...xs)}];
+export const CONSULTA = `[out:json][timeout:180][bbox:${Math.min(...ys)},${Math.min(...xs)},${Math.max(...ys)},${Math.max(...xs)}];
 (
   way[highway=cycleway];
   way[highway][~"^cycleway(:left|:right|:both)?$"~"^(track|lane|shared_lane|share_busway|opposite_track|opposite_lane|opposite_share_busway)$"];
@@ -19,7 +19,7 @@ export const CONSULTA = `[out:json][timeout:90][bbox:${Math.min(...ys)},${Math.m
   way[highway][bicycle_road=yes];
 );
 out tags geom;
-way[highway~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|road|busway)(_link)?$"];
+way[highway~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|road|busway)(_link)?$"][service!~"^(driveway|parking_aisle|drive-through)$"];
 out tags geom;
 node[highway~"traffic_signals"];
 out;
@@ -66,13 +66,20 @@ export function gravar(d, destino = DESTINO) {
   console.log(`Gravado: ${d.vias.length} vias, ${d.pontos.length} pontos, ${d.quadras.length} quadras, ${d.avisos.length} avisos, ${d.passeios.length} passeios (${d.data}).`);
 }
 
+const espera = (s) => new Promise((f) => setTimeout(f, s * 1000));
+
 async function baixar() {
   const quem = process.env.GITHUB_REPOSITORY ? ` (+https://github.com/${process.env.GITHUB_REPOSITORY})` : '';
-  const r = await fetch(SERVIDOR, { method: 'POST', headers: { 'User-Agent': 'mapa-ciclovias-plano-piloto/1.0' + quem, Accept: 'application/json' }, body: new URLSearchParams({ data: CONSULTA }), signal: AbortSignal.timeout(120000) });
-  if (!r.ok) throw new Error(`O servidor do OpenStreetMap respondeu ${r.status}. Tente de novo em algumas horas.`);
-  const j = await r.json();
-  if (j.remark) throw new Error(j.remark);
-  return j;
+  for (let vez = 1; ; vez++) {
+    let erro;
+    try {
+      const r = await fetch(SERVIDOR, { method: 'POST', headers: { 'User-Agent': 'mapa-ciclovias-plano-piloto/1.0' + quem, Accept: 'application/json' }, body: new URLSearchParams({ data: CONSULTA }), signal: AbortSignal.timeout(240000) });
+      if (r.ok) { const j = await r.json(); if (!j.remark) return j; erro = j.remark; } else erro = `resposta ${r.status}`;
+    } catch (e) { erro = e.message; }
+    if (vez === 4) throw new Error(`O servidor do OpenStreetMap não atendeu (${erro}). Cópia anterior mantida.`);
+    console.warn(`Tentativa ${vez}: ${erro}. Nova tentativa em ${vez * 60} s.`);
+    await espera(vez * 60); // o servidor é público e às vezes está cheio
+  }
 }
 
 if (process.argv[1]?.endsWith('atualizar.mjs')) {
