@@ -44,9 +44,9 @@ button:active,a.b:active{filter:brightness(.88)}@media(hover:hover){button:hover
 #modos{display:grid}#modos p{margin:0;padding:8px 16px 6px;font-size:13.5px;color:var(--apoio)}#modos button{background:#F0C7DB}#acoes #modos button{padding:0 16px;color:var(--escuro);font-size:16px;min-height:44px;justify-content:space-between;gap:10px;text-align:left}body.rotando #txt{max-height:4em;overflow:auto}@media(max-height:620px){body.rotando #menu{display:none}body.rotando #perfil{display:none!important}}#modos small{font-weight:400;font-size:14px;text-align:right}#seguir{flex:1 0 100%!important;min-height:58px!important;font-size:19px!important}#modos [data-modo=ciclovia]{background:var(--ceu)}#modos [data-modo=curto]{background:var(--menta)}#modos [data-modo=auto]{background:#E5883B}#modos #eixao{background:var(--ceu)}.magenta{background:#C42470;color:var(--claro)}.quem{display:grid;grid-template-columns:1fr 1fr}.quem button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;font:700 20px/1 Urbanist,sans-serif}.quem button:last-child{grid-column:1/-1;font:600 15px/1.2 "Reddit Sans",system-ui,sans-serif;min-height:48px;justify-content:center}
 /* tela de quem segue o caminho: o mapa ocupa tudo; em cima, a próxima curva; embaixo, o que falta e os botões de segurar */
 #guia{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}#guia>*{pointer-events:auto;opacity:.999}
-#gtopo{display:grid;grid-template-columns:84px minmax(0,1fr);background:var(--papel)}#gseta{background:var(--azul);display:grid;place-items:center;min-height:84px}#gseta svg{transition:transform .24s}
-#gtopo>div{padding:10px 14px 10px}#gd{font:700 34px/1 Urbanist,sans-serif;margin:0}#gt{margin:4px 0 0;font-size:16px;line-height:1.25}
-#ga{grid-column:1/-1;background:var(--amarelo);color:var(--escuro);padding:10px 14px;font-weight:600;margin:0}
+#gtopo{align-self:flex-end;width:min(64vw,236px);margin-top:env(safe-area-inset-top);display:grid;grid-template-columns:76px minmax(0,1fr);background:var(--papel);color:var(--ink)}#gseta{background:var(--azul);display:grid;place-items:center;min-height:76px}#gseta svg{transition:transform .24s}#gseta.pare{background:#1A1A1A}#gseta.olhe{background:var(--amarelo)}
+#gd{font:700 32px/1 Urbanist,sans-serif;margin:0;padding:0 8px;align-self:center;text-align:center}#gt{grid-column:1/-1;margin:0;padding:8px 12px 10px;font-size:16px;line-height:1.25;font-weight:600}
+#gdepois{grid-column:1/-1;margin:0;padding:7px 12px;font-size:14px;line-height:1.25;background:var(--ceu);color:#1A1A1A}#ga{grid-column:1/-1;background:var(--amarelo);color:#1A1A1A;padding:8px 12px;font-weight:600;font-size:14px;margin:0}
 #gfalta{background:var(--papel);margin:0;padding:10px 14px;font:700 18px/1.2 Urbanist,sans-serif}#gbot{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .segura{position:relative;overflow:hidden;min-height:60px;touch-action:none;-webkit-user-select:none;user-select:none}.segura::before{content:"";position:absolute;inset:0 100% 0 0;background:#1A1A1A;opacity:.35}.segura.indo::before{right:0;transition:right 1.2s linear}.segura span{position:relative}
 @media(prefers-reduced-motion:reduce){#gseta svg{transition:none}}#luz[aria-pressed=true],#voz[aria-pressed=true]{background:var(--amarelo);color:var(--escuro)}#eixao[aria-pressed=true]{background:var(--amarelo)!important;color:var(--escuro)!important}
@@ -91,7 +91,7 @@ button:active,a.b:active{filter:brightness(.88)}@media(hover:hover){button:hover
   <button id="irq" class="vermelho">Buscar</button>
  </form>
 <form id="rota" autocomplete="off" hidden>
-  <label for="de">De</label><input id="de" enterkeyhint="search" placeholder="Endereço ou toque no mapa" aria-controls="lista"><button id="aqui" class="ceu" type="button" aria-label="Partir de onde estou" title="Partir de onde estou"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#1A1A1A" d="M10.5 0h3v5h-3zM10.5 19h3v5h-3zM0 10.5h5v3H0zM19 10.5h5v3h-5z"/><path fill="#1A1A1A" fill-rule="evenodd" d="M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zm0 3a5.500 5.500 0 1 1 0 11 5.500 5.500 0 0 1 0-11z"/><circle cx="12" cy="12" r="2.500" fill="#C22A26"/></svg></button>
+  <label for="de">De</label><input id="de" enterkeyhint="search" placeholder="Endereço ou toque no mapa" aria-controls="lista"><button id="aqui" class="ceu" type="button" aria-label="Partir de onde estou" title="Partir de onde estou"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#1A1A1A" d="M10.5 0h3v5h-3zM10.5 19h3v5h-3zM0 10.5h5v3H0zM19 10.5h5v3h-5z"/><path fill="#1A1A1A" fill-rule="evenodd" d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zm0 3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/><circle cx="12" cy="12" r="2.5" fill="#C22A26"/></svg></button>
   <label for="ate" class="faixa">Para</label><input id="ate" class="faixa" enterkeyhint="search" placeholder="Endereço ou toque no mapa" aria-controls="lista"><button id="inverter" class="menta" type="button" aria-label="Trocar partida e chegada" title="Trocar partida e chegada"><svg viewBox="0 0 24 24" width="24" height="24" fill="#1A1A1A" aria-hidden="true"><path d="M7 1 1 8h4v14h4V8h4zM17 23l6-7h-4V2h-4v14h-4z"/></svg></button>
   <div><button id="fecharRota" type="button">Fechar</button><button id="tracar" class="vermelho">Traçar caminho</button></div>
  </form>
@@ -100,7 +100,7 @@ button:active,a.b:active{filter:brightness(.88)}@media(hover:hover){button:hover
 </div>
 <div id="aviso" class="vermelho" role="status" hidden></div>
 <section id="guia" aria-label="Seguindo o caminho">
- <div id="gtopo" aria-live="polite"><div id="gseta"><svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path fill="#FAE84E" d="M12 2 3 11h18z"/><path fill="#F6F7F1" d="M9 11h6v11H9z"/></svg></div><div><p id="gd"></p><p id="gt"></p></div><p id="ga" hidden></p></div>
+ <div id="gtopo" aria-live="polite"><div id="gseta"><svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path fill="#FAE84E" d="M12 2 3 11h18z"/><path fill="#F6F7F1" d="M9 11h6v11H9z"/></svg></div><p id="gd"></p><p id="gt"></p><p id="gdepois" hidden></p><p id="ga" hidden></p></div>
  <div><p id="gfalta"></p><div id="gbot"><button class="vermelho segura" id="sair" type="button"><span>Segure para sair</span></button><button class="ceu segura" id="voz" type="button" aria-pressed="true"><span></span></button></div></div>
 </section>
 <div id="baixo">
@@ -143,9 +143,9 @@ const SAT={type:'raster',tileSize:256,maxzoom:19,tiles:['https://server.arcgison
 // cada tipo de via é uma faixa com miolo; nos trechos divididos, o miolo troca de cor e a faixa continua
 const VIA={ciclovia:['#1F4D9B','#FAE84E',0],compartilhada:['#1F4D9B','#FAE84E',1],ciclofaixa:['#D0312D','#F0C7DB',0],ciclorrota:['#D0312D','#F0C7DB',1]};
 // cada lugar é um sólido de duas metades: a forma muda junto com a cor
-const SETA='<path fill="#F6F7F1" d="M5 2l14 10L5 22z"/><path fill="#1A1A1A" d="M8 6.500l8 5.500-8 5.500z"/>';
+const SETA='<path fill="#F6F7F1" d="M5 2l14 10L5 22z"/><path fill="#1A1A1A" d="M8 6.5l8 5.5-8 5.5z"/>';
 const FAIXAS=window.DADOS.faixas||[];
-const SOLIDO={zebra:'<path fill="#1A1A1A" d="M0 0h24v24H0z"/><path fill="#FAE84E" d="M2 2h20v20H2z"/><path fill="#1A1A1A" d="M5 5h3v14H5zM10.500 5h3v14h-3zM16 5h3v14h-3z"/>',zebra2:'<path fill="#1A1A1A" d="M0 0h24v24H0z"/><path fill="#2F8048" d="M2 2h20v20H2z"/><path fill="#F6F7F1" d="M5 5h3v14H5zM10.500 5h3v14h-3zM16 5h3v14h-3z"/>',bicicletario:'<path fill="#942485" d="M12 0a12 12 0 0 0 0 24z"/><path fill="#F0C7DB" d="M12 0a12 12 0 0 1 0 24z"/>',oficina:'<path fill="#D0312D" d="M1 1h11v22H1z"/><path fill="#E5883B" d="M12 1h11v22H12z"/>',estacao:'<path fill="#2F8048" d="M12 1v22H0z"/><path fill="#90BFAE" d="M12 1v22h12z"/>',metro:'<path fill="#1F4D9B" d="M1 1h22v11H1z"/><path fill="#FAE84E" d="M1 12h22v11H1z"/>',r0:'<path fill="#1A1A1A" d="M0 7h24v10H0z"/><path fill="#469CDC" d="M0 9.500h24v5H0z"/>',r1:'<path fill="#1A1A1A" d="M0 7h24v10H0z"/><path fill="#F6F7F1" d="M0 9.500h24v5H0z"/>',r2:'<path fill="#1A1A1A" d="M0 7h24v10H0z"/><path fill="#D22D7C" d="M0 9.500h24v5H0z"/>',terminal:'<path fill="#D22D7C" d="M1 1h22v11H1z"/><path fill="#90BFAE" d="M1 12h22v11H1z"/>'};
+const SOLIDO={zebra:'<path fill="#1A1A1A" d="M0 0h24v24H0z"/><path fill="#FAE84E" d="M2 2h20v20H2z"/><path fill="#1A1A1A" d="M5 5h3v14H5zM10.5 5h3v14h-3zM16 5h3v14h-3z"/>',zebra2:'<path fill="#1A1A1A" d="M0 0h24v24H0z"/><path fill="#2F8048" d="M2 2h20v20H2z"/><path fill="#F6F7F1" d="M5 5h3v14H5zM10.5 5h3v14h-3zM16 5h3v14h-3z"/>',bicicletario:'<path fill="#942485" d="M12 0a12 12 0 0 0 0 24z"/><path fill="#F0C7DB" d="M12 0a12 12 0 0 1 0 24z"/>',oficina:'<path fill="#D0312D" d="M1 1h11v22H1z"/><path fill="#E5883B" d="M12 1h11v22H12z"/>',estacao:'<path fill="#2F8048" d="M12 1v22H0z"/><path fill="#90BFAE" d="M12 1v22h12z"/>',metro:'<path fill="#1F4D9B" d="M1 1h22v11H1z"/><path fill="#FAE84E" d="M1 12h22v11H1z"/>',r0:'<path fill="#1A1A1A" d="M0 7h24v10H0z"/><path fill="#469CDC" d="M0 9.5h24v5H0z"/>',r1:'<path fill="#1A1A1A" d="M0 7h24v10H0z"/><path fill="#F6F7F1" d="M0 9.5h24v5H0z"/>',r2:'<path fill="#1A1A1A" d="M0 7h24v10H0z"/><path fill="#D22D7C" d="M0 9.5h24v5H0z"/>',terminal:'<path fill="#D22D7C" d="M1 1h22v11H1z"/><path fill="#90BFAE" d="M1 12h22v11H1z"/>'};
 // avisos: cruzamento com via movimentada e ponto em que a ciclovia para
 // pontos de apoio: gota, losango e hexágono
 Object.assign(SOLIDO,{agua:'<path fill="#469CDC" d="M12 1 3 14h18z"/><path fill="#1F4D9B" d="M3 14a9 9 0 0 0 18 0z"/>',banheiro:'<path fill="#942485" d="M12 0 0 12h24z"/><path fill="#F0C7DB" d="M0 12h24L12 24z"/>',conserto:'<path fill="#E5883B" d="M6 1h12l6 11H0z"/><path fill="#1A1A1A" d="M0 12h24l-6 11H6z"/>'});
@@ -165,11 +165,14 @@ const gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}c
 const QUEM={xan:{n:'Xan',c:['#1F4D9B','#FAE84E']},isa:{n:'Isa',c:['#D22D7C','#90BFAE']}};
 let quem='';try{quem=localStorage.getItem('ciclovias-quem')||''}catch{}
 // enquanto a ilustração não chega em imagens/, vale o desenho feito aqui
-const BONECO=([a,b],l)=>'<path fill="'+b+'" d="M0 0h48v48H0z"/><path fill="#F6F7F1" d="M14 22h20v12a10 10 0 0 1-20 0z"/><path fill="'+a+'" d="M10 22a14 14 0 0 1 28 0z"/><path fill="#1A1A1A" d="M10 22h28v3H10z"/><text x="24" y="38" text-anchor="middle" font-family="Urbanist,sans-serif" font-weight="700" font-size="13" fill="#1A1A1A">'+l+'</text>';
+// avatares no estilo Encaixe: capacete branco (Xan) e rosa (Isa)
+const ROSTO=(c,e)=>'<path fill="#DDAA7F" d="M20 30h8v10h-8z"/><path fill="#F0CBA6" d="M15 17h9.5v18.5A9.5 9.5 0 0 1 15 26z"/><path fill="#DDAA7F" d="M24 17h9v9a9 9 0 0 1-9 9.5z"/><path fill="#F0CBA6" d="M24 23l3 6h-3z"/>'+e+'<path fill="'+c[0]+'" d="M11 19a13 13 0 0 1 26 0z"/><path fill="'+c[1]+'" d="M11 19h26v2.5H11z"/>';
+const BONECO={xan:'<path fill="#1F4D9B" d="M0 0h48v48H0z"/><path fill="#5E3724" d="M13 20h3v6h-3zM32 20h3v6h-3z"/><path fill="#469CDC" d="M7 48a11 11 0 0 1 11-11h12a11 11 0 0 1 11 11z"/><path fill="#F6F7F1" d="M18 37h12l-6 7z"/>'+ROSTO(['#F6F7F1','#B9BDBF'],'<path fill="#E5883B" d="M15 24.5h18v1.5H15z"/><circle cx="19.5" cy="26" r="3.6" fill="#E5883B"/><circle cx="28.5" cy="26" r="3.6" fill="#E5883B"/><circle cx="19.5" cy="26" r="2.4" fill="#3B2219"/><circle cx="28.5" cy="26" r="2.4" fill="#3B2219"/><path fill="#F6F7F1" d="M21 31h6a3 3 0 0 1-6 0z"/>'),
+ isa:'<path fill="#469CDC" d="M0 0h48v48H0z"/><path fill="#3B2219" d="M11 19h26v17a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4z"/><path fill="#1F4D9B" d="M9 48a9 9 0 0 1 9-9h12a9 9 0 0 1 9 9z"/>'+ROSTO(['#DD639F','#C42470'],'<path fill="#3B2219" d="M17.7 25.5a1.9 1.9 0 0 0 3.800 0zM26.5 25.5a1.9 1.9 0 0 0 3.800 0z"/><path fill="#C22A26" d="M21 31h6a3 3 0 0 1-6 0z"/><circle cx="14" cy="30" r="1.5" fill="#FAE84E"/><circle cx="34" cy="30" r="1.5" fill="#FAE84E"/>')};
 const MOTO='<g transform="translate(64 0) scale(-1 1)"><path fill="#1A1A1A" d="M3 9h12v10H3z"/><path fill="#1A1A1A" d="M12 4h11v3H12z"/><path fill="#9AA0A6" d="M14 7h5l4 26h-7z"/><path fill="#9AA0A6" d="M18 29h28v6H18z"/><path fill="#CFE0EE" d="M33 18h18l2 14H33z"/><path fill="#B5683A" d="M31 12h23v6H31z"/><path fill="#F2EBDD" d="M19 34h27l8-13-3-2-7 11H19z"/><circle cx="13" cy="39" r="8" fill="#1A1A1A"/><circle cx="52" cy="39" r="8" fill="#1A1A1A"/><circle cx="13" cy="39" r="3" fill="#B9BDBF"/><circle cx="52" cy="39" r="3" fill="#B9BDBF"/></g>';
 /** Imagem de imagens/<arquivo>; se o arquivo não existe, entra o desenho reserva. */
 function figura(arquivo,reserva,w,h,alt){const i=new Image(w,h);i.alt=alt;i.style.display='block';i.onerror=()=>{i.onerror=null;i.src='data:image/svg+xml,'+encodeURIComponent(reserva)};i.src='imagens/'+arquivo;return i}
-const avatar=(k,t)=>figura('avatar-'+k+'.webp',svg(BONECO(QUEM[k].c,QUEM[k].n[0]),'0 0 48 48',t,t),t,t,'');
+const avatar=(k,t)=>{const i=new Image(t,t);i.alt='';i.style.display='block';i.src='data:image/svg+xml,'+encodeURIComponent(svg(BONECO[k],'0 0 48 48',t,t));return i};
 let moto;const novaMoto=()=>{const e=document.createElement('div');e.style.cssText='display:grid;justify-items:center';if(QUEM[quem]){const a=avatar(quem,30);a.style.cssText='display:block;border-radius:50%;margin-bottom:-4px';e.append(a)}e.append(figura('autopropelido.webp',svg(MOTO,'0 0 64 48',64,48),64,48,''));return new maplibregl.Marker({element:e,anchor:'bottom'})};
 // ----- distância por semana (segunda a domingo, no horário de Brasília)
 const segunda=(dia=agoraDF().dia,menos=0)=>{const d=new Date(dia+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7-7*menos);return d.toISOString().slice(0,10)};
@@ -363,7 +366,12 @@ function perfil(c){
  $('perfil').setAttribute('aria-label','Altitude ao longo do caminho: de '+c.min.toLocaleString('pt-BR')+' m a '+c.max.toLocaleString('pt-BR')+' m');$('perfil').removeAttribute('hidden')}
 // ---------- seguir o caminho
 /** Escreve a tela de quem segue: seta, distância, instrução, aviso e o que falta. */
-function guia({lado=0,d='',t='',a='',falta}){$('gseta').firstElementChild.style.transform='rotate('+lado*90+'deg)';$('gd').textContent=d;$('gt').textContent=t;$('ga').textContent=a;$('ga').hidden=!a;if(falta)$('gfalta').textContent=falta}
+const SINAL={seta:'<path fill="#FAE84E" d="M12 2 3 11h18z"/><path fill="#F6F7F1" d="M9 11h6v11H9z"/>',volta:'<path fill="#F6F7F1" d="M14 22V10a4 4 0 0 0-8 0v2H2v-2a8 8 0 0 1 16 0v12z"/><path fill="#FAE84E" d="M-2 12h12l-6 7z"/>',pare:'<path fill="#D0312D" d="M7.5 1h9L23 7.5v9L16.5 23h-9L1 16.5v-9z"/><text x="12" y="14.6" text-anchor="middle" font-family="Urbanist,sans-serif" font-weight="700" font-size="6.6" fill="#F6F7F1">PARE</text>',olhe:'<path fill="#1A1A1A" d="M12 1 23 22H1z"/><path fill="#FAE84E" d="M11 9h2v7h-2zM11 17.5h2v2h-2z"/>',faixa:'<path fill="#1A1A1A" d="M1 4h22v16H1z"/><path fill="#FAE84E" d="M3 6h3v12H3zM8 6h3v12H8zM13 6h3v12h-3zM18 6h3v12h-3z"/>'};
+/** Cartão do próximo passo, no canto de cima à direita: sinal, distância, o que fazer e o que vem depois. */
+function guia({sinal='seta',lado=0,d='',t='',depois='',a='',falta}){const g=$('gseta'),k=sinal==='seta'&&lado===2?'volta':sinal;if(g.dataset.k!==k){g.dataset.k=k;g.className=k==='pare'?'pare':k==='seta'||k==='volta'?'':'olhe';g.firstElementChild.innerHTML=SINAL[k]}
+ g.firstElementChild.style.transform=k==='seta'?'rotate('+lado*90+'deg)':'';$('gd').textContent=d;$('gt').textContent=t;$('gdepois').textContent=depois;$('gdepois').hidden=!depois;$('ga').textContent=a;$('ga').hidden=!a;if(falta)$('gfalta').textContent=falta}
+/** O que fazer diante de um aviso do caminho, em poucas palavras. */
+const passoAviso=a=>a.k==='faixa'?{sinal:'faixa',t:'Faixa de pedestres'+(a.f?' com semáforo':'')+': dê passagem'}:a.k==='cruza'?{sinal:a.s?'olhe':'pare',t:(a.s?'Cruzamento com semáforo':'Pare e olhe: cruzamento')+(a.n?' com '+a.n:a.a?' com alça de acesso':'')}:{sinal:'olhe',t:'A ciclovia para e continua adiante'};
 /** Botão que só age com o dedo parado nele por 1,2 segundo: toque sem querer não faz nada. No teclado, Enter age na hora. */
 function segura(b,f){let r=0;const solta=()=>{clearTimeout(r);r=0;b.classList.remove('indo')};
  b.addEventListener('pointerdown',e=>{e.preventDefault();solta();b.classList.add('indo');r=setTimeout(()=>{solta();navigator.vibrate?.(60);f()},1200)});
@@ -417,14 +425,20 @@ function passo(m,p){
  const cv=seg.curvas.find(v=>v.m>x.m-8),dc=cv?Math.max(0,cv.m-x.m):0;
  if(cv&&dc<130&&dc>45&&!seg.ditos.has(cv)){seg.ditos.add(cv);fala('Em '+Math.round(dc/10)*10+' metros, '+cv.fala+'.')}
  if(cv&&dc<=30&&!seg.ditos.has(cv.m)){seg.ditos.add(cv.m);seg.ditos.add(cv);navigator.vibrate?.(60);fala(maiuscula(cv.fala)+'.')}
- guia({lado:cv&&dc<400?cv.lado:0,d:cv?metros(dc):emKm(falta),t:cv?(dc<400?maiuscula(cv.fala):'Siga em frente, depois '+cv.fala):'Siga em frente até a chegada',
-  a:prox?'Em '+metros(Math.max(prox.m-x.m,0))+': '+nomeAviso(prox.a):refeito?'Você saiu do caminho. Refiz a partir daqui.':seg.fora?'Você parece fora da linha do caminho.':'',falta:'Faltam '+emKm(falta)+' · cerca de '+minutos(falta,modo)+' min'});
+ const pa=seg.av.find(v=>v.m>x.m-5),da=pa?Math.max(0,pa.m-x.m):1e9,fila=[];
+ if(pa&&da<400)fila.push({m:da,...passoAviso(pa.a)});if(cv)fila.push({m:dc,sinal:'seta',lado:dc<400?cv.lado:0,t:dc<400?maiuscula(cv.fala):'Siga em frente, depois '+cv.fala,s:cv.fala,longe:dc>=400});
+ fila.sort((a,b)=>a.m-b.m);const p1=fila[0],p2=fila[1];
+ guia(p1?{sinal:p1.sinal,lado:p1.lado,d:metros(p1.m),t:p1.t,depois:p2&&!p1.longe&&p2.m<1500?'Depois, em '+metros(p2.m)+': '+(p2.s||p2.t.charAt(0).toLowerCase()+p2.t.slice(1)):'',
+  a:refeito?'Você saiu do caminho. Refiz a partir daqui.':seg.fora?'Você parece fora da linha do caminho.':'',falta:'Faltam '+emKm(falta)+' · cerca de '+minutos(falta,modo)+' min'}
+  :{d:emKm(falta),t:'Siga em frente até a chegada',a:seg.fora?'Você parece fora da linha do caminho.':'',falta:'Faltam '+emKm(falta)+' · cerca de '+minutos(falta,modo)+' min'});
+ // ao começar, aproxima um pouco; depois respeita o zoom que a pessoa escolher com a pinça
+ if(!seg.perto){seg.perto=true;m.easeTo({center:ll,zoom:Math.max(m.getZoom(),17.2),duration:900,offset:[0,30]})}else
  if(Date.now()-seg.livre>8000)m.easeTo({center:ll,zoom:Math.max(m.getZoom(),16.5),duration:800,offset:[0,30]})}
 /** Começo de uma linha, até `m` metros. */
 function ate(l,m){const o=[l[0]];let s=0;for(let k=1;k<l.length;k++){const z=ROTAS.dist(l[k-1],l[k]);if(s+z>=m){const f=z?(m-s)/z:0;o.push([l[k-1][0]+f*(l[k][0]-l[k-1][0]),l[k-1][1]+f*(l[k][1]-l[k-1][1])]);break}o.push(l[k]);s+=z}return o}
 /** Encerra o acompanhamento. Sem `fica`, volta ao resumo do caminho. */
 function parar(m,fica){
- if(!seg)return;moto?.remove();if(!fica&&QUEM[quem]&&seg.andou>50)aviso('Registrado: '+emKm(seg.andou)+' neste trajeto.',true);navigator.geolocation.clearWatch(seg.id);seg.trava?.release?.().catch(()=>{});seg=null;m.getSource('feito')?.setData(fc([]));window.speechSynthesis?.cancel();document.body.classList.remove('seguindo');medirTopo();mostra();
+ if(!seg)return;moto?.remove();balao?.remove();pino?.remove();if(!fica&&QUEM[quem]&&seg.andou>50)aviso('Registrado: '+emKm(seg.andou)+' neste trajeto.',true);navigator.geolocation.clearWatch(seg.id);seg.trava?.release?.().catch(()=>{});seg=null;m.getSource('feito')?.setData(fc([]));window.speechSynthesis?.cancel();document.body.classList.remove('seguindo');medirTopo();mostra();
  if(!fica)caminho(m)}
 document.addEventListener('visibilitychange',()=>{if(seg&&document.visibilityState==='visible')navigator.wakeLock?.request('screen').then(t=>{if(seg)seg.trava=t;else t.release()}).catch(()=>{})});
 // ---------- relatar um problema
@@ -560,9 +574,16 @@ function segurar(m,ll){
  t.textContent=maiuscula(quadraPerto(ll))||'Ponto escolhido';a.className='b azul';a.target='_blank';a.rel='noopener';a.href=urlRua(ll);a.textContent='Ver a rua aqui';d.append(t,a);
  balao=new maplibregl.Popup({offset:{bottom:[0,-52],top:[0,8],left:[16,-16],right:[-16,-16],'bottom-left':[0,-52],'bottom-right':[0,-52],'top-left':[0,8],'top-right':[0,8]},maxWidth:'280px',closeOnClick:false,locale:{}}).setLngLat(ll).setDOMContent(d).addTo(m);
  const este=balao;este.on('close',()=>{if(balao===este)pino.remove()})}
+/** Com o Seguir ligado, segurar o dedo só oferece a foto da rua: o caminho e o acompanhamento ficam como estão. */
+function ruaNoCaminho(m,ll){
+ navigator.vibrate?.(15);seg.livre=Date.now();balao?.remove();pino??=novoPino();pino.setLngLat(ll).addTo(m);
+ const d=document.createElement('div'),t=document.createElement('p'),a=document.createElement('a');
+ t.textContent=maiuscula(quadraPerto(ll))||'Ponto escolhido';a.className='b azul';a.target='_blank';a.rel='noopener';a.href=urlRua(ll);a.textContent='Ver a rua aqui';d.append(t,a);
+ const este=balao=new maplibregl.Popup({offset:{bottom:[0,-52],top:[0,8]},anchor:'bottom',maxWidth:'260px',closeOnClick:false,locale:{}}).setLngLat(ll).setDOMContent(d).addTo(m);
+ este.on('close',()=>{if(balao===este)pino.remove()});setTimeout(()=>este.remove(),12000)}
 function ligarSegurar(m){
  let rel=0,ini,ultimo=0;const parar=()=>{clearTimeout(rel);rel=0};
- const agir=ll=>{parar();if(seg||Date.now()-ultimo<900)return;ultimo=Date.now();segurar(m,ll)};
+ const agir=ll=>{parar();if(Date.now()-ultimo<900)return;ultimo=Date.now();seg?ruaNoCaminho(m,ll):segurar(m,ll)};
  m.on('touchstart',e=>{parar();if(e.points.length!==1)return;ini=e.point;rel=setTimeout(()=>agir(e.lngLat),500)});
  m.on('touchmove',e=>{if(!rel)return;if(e.points.length!==1||Math.hypot(e.point.x-ini.x,e.point.y-ini.y)>10)parar()});
  for(const ev of ['touchend','touchcancel','movestart','zoomstart'])m.on(ev,parar);
