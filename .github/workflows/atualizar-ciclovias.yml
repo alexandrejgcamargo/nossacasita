@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '17 9 3 * *' # dia 3 de cada mês, 6h17 em Brasília
 permissions:
-  contents: read
+  contents: write
 jobs:
   atualizar:
     runs-on: ubuntu-latest
@@ -14,7 +14,8 @@ jobs:
         with:
           node-version: 22
       - run: node ciclovias/ferramentas/atualizar.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: bruto
-          path: bruto.json
+      - run: |
+          gzip -9 bruto.json && git add bruto.json.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Dados brutos (temporário)" && git push
