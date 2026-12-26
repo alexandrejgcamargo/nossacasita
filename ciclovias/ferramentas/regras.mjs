@@ -42,5 +42,7 @@ export function ponto(t) {
   if (t.shop === 'bicycle') return 'oficina';
   if (t.amenity === 'bicycle_parking') return 'bicicletario';
   if (t.amenity === 'bicycle_rental') return 'estacao';
+  if (t.railway === 'station' && t.station === 'subway') return 'metro';
+  if (t.amenity === 'bus_station' && t.name && /^(Terminal|Rodoviária|Estação)/.test(t.name)) return 'terminal';
   return null;
 }

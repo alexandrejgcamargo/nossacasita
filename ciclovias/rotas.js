@@ -4,7 +4,9 @@
 const KX = 111320 * Math.cos((15.79 * Math.PI) / 180), KY = 110600, F = 1e5;
 // peso de cada metro: ciclovia, rua até 40, acima de 40, 80 ou mais (não usa), passagem até a ciclovia, Eixão do Lazer
 // (o Eixão só entra quando a pessoa diz que ele está fechado para carros)
-const PESO = { ciclovia: [1, 1.7, 5, 0, 2, 0.8], curto: [1, 1.05, 1.5, 0, 1.2, 1], calmo: [1, 1.3, 60, 0, 1.5, 0.8] };
+const PESO = { ciclovia: [1, 1.7, 5, 0, 2, 0.8], curto: [1, 1.05, 1.5, 0, 1.2, 1], calmo: [1, 1.3, 60, 0, 1.5, 0.8], auto: [1, 1.3, 60, 0, 1.5, 0.8] };
+// autopropelido (patinete, monociclo e parecidos): além de fugir de via acima de 40, foge de piso ruim e de ladeira
+const PISO_RUIM = 4, LADEIRA = 0.04;
 const dist = (a, b) => Math.hypot((a[0] - b[0]) * KX, (a[1] - b[1]) * KY);
 
 /** Abre o arquivo compacto. Trecho: [de, para, classe, mão única, metros, desenho]. */
@@ -17,7 +19,7 @@ function abrir({ n, e, h }) {
     a += e[i]; const b = a + e[i + 1], c = e[i + 2], m = e[i + 3], q = e[i + 4]; i += 5;
     const l = [N[a]]; let u = Math.round(N[a][0] * F), w = Math.round(N[a][1] * F);
     for (let k = 0; k < q; k++, i += 2) l.push([(u += e[i]) / F, (w += e[i + 1]) / F]);
-    l.push(N[b]); T.push([a, b, c >> 1, c & 1, m, l]);
+    l.push(N[b]); T.push([a, b, (c >> 1) & 7, c & 1, m, l, c >> 4]);
   }
   const V = N.map(() => []);
   T.forEach((t, i) => { if (t[2] === 3) return; V[t[0]].push(i); if (!t[3]) V[t[1]].push(i); });
@@ -84,21 +86,29 @@ function caminho(R, de, para, modo = 'ciclovia', eixao = false) {
       if (k === fim[0]) chega('fim', s + para.m * P[fim[2]], { t: fim, x: 0, y: para.m, de: k });
       if (k === fim[1] && !fim[3]) chega('fim', s + (zf - para.m) * P[fim[2]], { t: fim, x: zf, y: para.m, de: k });
     } else if (R.V[k].some((i) => R.T[i][2] === 0)) return montar(refaz(k));
-    for (const i of R.V[k]) { const t = R.T[i]; if (!P[t[2]]) continue; const vai = t[0] === k, z = inteiro(t); chega(vai ? t[1] : t[0], s + t[4] * P[t[2]], { t, x: vai ? 0 : z, y: vai ? z : 0, de: k }); }
+    for (const i of R.V[k]) {
+      const t = R.T[i]; if (!P[t[2]]) continue;
+      const vai = t[0] === k, z = inteiro(t), para2 = vai ? t[1] : t[0]; let w = P[t[2]];
+      if (modo === 'auto') {
+        if (t[6] & 1) w *= PISO_RUIM;
+        if (R.H && t[4] >= 40) w *= 1 + 25 * Math.max(0, Math.min(0.15, (R.H[para2] - R.H[k]) / t[4]) - LADEIRA);
+      }
+      chega(para2, s + t[4] * w, { t, x: vai ? 0 : z, y: vai ? z : 0, de: k });
+    }
   }
   return null;
   function refaz(k) { const o = []; while (k !== undefined) { const v = veio.get(k); o.unshift([v.t, v.x, v.y]); k = v.de; } return o; }
 }
 function montarCom(R, p) {
-  const partes = [], l = [], perfil = []; let m = 0;
+  const partes = [], l = [], perfil = []; let m = 0, ruim = 0, escuro = 0;
   for (const [t, x, y] of p) {
     const g = pedaco(t, x, y), z = Math.abs(x - y), c = t[2] === 4 ? 1 : t[2] === 5 ? 3 : t[2];
     if (R.H) { const a = R.H[t[0]], b = R.H[t[1]], n = inteiro(t) || 1; perfil.push([m, a + ((b - a) * x) / n], [m + z, a + ((b - a) * y) / n]); }
-    m += z;
+    m += z; if (t[6] & 1) ruim += z; if (t[6] & 2) escuro += z;
     if (partes.at(-1)?.c === c) { partes.at(-1).m += z; partes.at(-1).l.push(...g.slice(1)); } else partes.push({ c, m: z, l: g });
     l.push(...(l.length ? g.slice(1) : g));
   }
-  return { l, partes, m, ...subidas(perfil) };
+  return { l, partes, m, ruim, escuro, ...subidas(perfil) };
 }
 /** Subida acumulada e trecho mais íngreme. O relevo vem de satélite e tem ruído de prédios e árvores:
  *  a conta usa a média de 300 m em volta de cada ponto e ignora desníveis menores que 4 m. */

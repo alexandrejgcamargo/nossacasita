@@ -34,6 +34,16 @@ No GitHub: **Actions > Atualizar ciclovias > Run workflow**. Depois disso, roda 
 - **Seguir**: usa a localização do aparelho, mostra quanto falta, avisa e vibra perto de cruzamento ou interrupção marcados no caminho e refaz o trajeto quando a pessoa sai dele. Não dá instrução de curva. Só funciona com a página aberta e dentro da área.
 - **Relatar**: erro de mapa abre nota no OpenStreetMap; problema na rua copia o local e abre o Participa DF (ouvidoria do GDF). O site não guarda relato nenhum.
 
+## Autopropelido, comparação, estações, luz, app, primeira visita e voz
+
+- **Autopropelido**: quarto tipo de caminho. Usa os pesos de "Até 40 km/h" e ainda foge de piso ruim (etiquetas `surface` e `smoothness`) e de ladeira acima de 4%. Não verifica a regra de circulação desses veículos, que é do órgão de trânsito.
+- **Comparação**: ao traçar, a página calcula os quatro tipos e mostra tempo e subida em cada botão; os outros caminhos aparecem em linha clara por baixo do escolhido.
+- **Estações**: metrô (`railway=station` com `station=subway`) e terminais de ônibus com nome. O OpenStreetMap não separa aqui o que é BRT. A regra de bicicleta no metrô vem de notícia da Agência Brasília de 4/8/2024, sem número de regulamento: se mudar, ajuste `METRO` em `index.html`.
+- **Luz**: na Legenda, "Trechos sem luz" destaca as ciclovias com `lit=no`. Poucos trechos têm essa etiqueta; o texto diz quantos. O resumo do caminho soma os metros sem iluminação.
+- **App**: `manifest.webmanifest` e `sw.js` deixam instalar e abrir sem internet. O `sw.js` guarda a página, os dados e os blocos do mapa de base já vistos (até 700). A imagem de satélite não é guardada. Para forçar a troca de tudo, mude o número em `PAGINA` no `sw.js`.
+- **Primeira visita**: três passos, guardados em `ciclovias-visto` no aparelho. "Como usar", na Legenda, repete.
+- **Voz**: no modo Seguir, os avisos são falados pela voz do próprio aparelho (`speechSynthesis`). O botão "Voz" desliga.
+
 ## Avisos e passeios
 
 Tudo é calculado do OpenStreetMap a cada atualização, e ninguém conferiu na rua. Via movimentada é a classificada como `motorway`, `trunk`, `primary` ou `secondary`. As que não têm semáforo no OpenStreetMap podem ter na rua, e o contrário também. Se o caminho de um passeio sumir ou mudar muito de tamanho, ele sai da lista e o registro da atualização avisa.
