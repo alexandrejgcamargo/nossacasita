@@ -4,6 +4,9 @@ import { cruza, dist, noSegmento, segmentos, xy } from './avisos.mjs';
 const RUA = /^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|road|busway)(_link)?$/;
 const FECHADA = ['no', 'private'];
 const EIXAO = /^Eixo Rodoviário( Norte| Sul)?$/; // pistas do Eixão do Lazer: classe 5, fora do caminho comum
+const RUIM = /^(unpaved|gravel|fine_gravel|dirt|earth|ground|grass|sand|mud|cobblestone|sett|unhewn_cobblestone|pebblestone|compacted)$/;
+/** Sinais do trecho: 1 piso ruim para roda pequena, 2 sem iluminação segundo o mapa. */
+const sinais = (t) => (RUIM.test(t.surface || '') || /^(bad|very_bad|horrible|very_horrible|impassable)$/.test(t.smoothness || '') ? 1 : 0) + (t.lit === 'no' ? 2 : 0);
 const LIGA = 30; // metros: distância máxima entre uma esquina e a ciclovia ao lado dela
 
 /** 1: até 40 km/h ou rua comum sem informação. 2: acima de 40, ou avenida sem informação. 3: 80 ou mais, só desenho. */
@@ -88,7 +91,7 @@ export function rede(elementos, ciclos) {
       if (chave(t[0]) === chave(t.at(-1)) && t.length < 3) continue;
       const m = Math.round(segmentos(t).reduce((s, [a, b]) => s + dist(a, b), 0));
       const s = simplificar(v.m < 0 ? t.slice().reverse() : t);
-      E.push([no(s[0]), no(s.at(-1)), v.c * 2 + (v.m ? 1 : 0), m, s.slice(1, -1).map(int)]);
+      E.push([no(s[0]), no(s.at(-1)), v.c * 2 + (v.m ? 1 : 0) + 16 * (v.t ? sinais(v.t) : 0), m, s.slice(1, -1).map(int)]);
     }
   }
   return compactar(N, E);

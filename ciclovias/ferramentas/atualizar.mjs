@@ -31,6 +31,10 @@ nwr[amenity~"^(bicycle_parking|bicycle_rental)$"];
 out tags center;
 nwr[shop=bicycle];
 out tags center;
+nwr[railway=station][station=subway];
+out tags center;
+wr[amenity=bus_station][name];
+out tags center;
 node[place~"^(neighbourhood|quarter)$"][name];
 out;`;
 
@@ -38,6 +42,7 @@ const cinco = (n) => +n.toFixed(5);
 
 export function converter(json) {
   const rede = [], vias = [], pontos = [], quadras = [];
+  const visto = new Set();
   for (const e of json.elements) {
     const t = e.tags || {};
     if (e.type === 'way' && e.geometry) {
@@ -49,6 +54,8 @@ export function converter(json) {
     const lon = e.lon ?? e.center?.lon, lat = e.lat ?? e.center?.lat;
     if (lon == null || !dentro([lon, lat])) continue;
     const k = ponto(t);
+    if (k && visto.has(e.type + e.id)) continue;
+    if (k) visto.add(e.type + e.id);
     if (k) pontos.push({ type: 'Feature', properties: { k, n: t.name || '', v: t.capacity || '' }, geometry: { type: 'Point', coordinates: [cinco(lon), cinco(lat)] } });
     else if (t.place && t.name) quadras.push([t.name, cinco(lon), cinco(lat)]);
   }

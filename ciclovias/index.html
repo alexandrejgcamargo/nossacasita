@@ -9,6 +9,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pessoa de cabelo grisalho e capacete pedala; a roda da frente vira um pino de mapa">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="icone.svg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="imagens/icone-180.png"><meta name="theme-color" content="#1F4D9B"><meta name="apple-mobile-web-app-title" content="Ciclovias">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
 @font-face{font-family:Urbanist;src:url(fontes/urbanist.woff2) format('woff2');font-weight:100 900;font-display:swap}
@@ -39,10 +40,10 @@ button,a.b{font:600 16px/1.2 "Reddit Sans",system-ui,sans-serif;min-height:48px;
 #rota input{min-width:0;border:0;border-radius:0;font:inherit;padding:0 8px;min-height:52px;background:none;color:var(--ink);appearance:none}#rota input::placeholder{color:var(--apoio);opacity:1}
 #rota .faixa{background:var(--faixa)}#rota svg{display:block;margin:auto}#rota>div{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}#fecharRota{background:var(--papel);color:var(--ink)}
 #rota.feito>div{display:none}@media(max-height:640px){body.rotando #menu{display:none}}
-#modos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#modos button{padding:4px 2px;background:var(--faixa);color:var(--ink);font-size:14.5px;line-height:1.15}#eixao[aria-pressed=true]{background:var(--amarelo)!important;color:var(--escuro)!important}
+#modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#modos button{padding:4px 2px;background:var(--faixa);color:var(--ink);font-size:14.5px;line-height:1.15;min-height:46px}#modos button{flex-direction:column}body.rotando #txt{max-height:4em;overflow:auto}@media(max-height:620px){body.rotando #menu{display:none}body.rotando #perfil{display:none!important}}#modos small{display:block;font-weight:400;font-size:12.5px;margin-top:2px}#eixao{grid-column:span 2}#luz[aria-pressed=true],#voz[aria-pressed=true]{background:var(--amarelo);color:var(--escuro)}#eixao[aria-pressed=true]{background:var(--amarelo)!important;color:var(--escuro)!important}
 #perfil{display:block;width:100%;height:40px;background:var(--faixa)}body.seguindo #menu,body.seguindo #topo{display:none}#modos button[aria-pressed=true]{background:var(--ceu);color:var(--escuro)}
 .dupla.rua{display:flex}.dupla.rua>*{flex:1;min-height:54px}
-#areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#areas button{min-height:40px}
 #areas button{padding:0 4px;font-family:Urbanist,sans-serif;font-weight:700;font-size:17px}
 #baixo{position:absolute;z-index:2;left:0;right:0;bottom:0;pointer-events:none}#baixo>*{pointer-events:auto}
 #ficha{position:relative;width:min(420px,100%);background:var(--papel)}
@@ -86,7 +87,7 @@ button,a.b{font:600 16px/1.2 "Reddit Sans",system-ui,sans-serif;min-height:48px;
   <div><button id="fecharRota" type="button">Fechar</button><button id="tracar" class="vermelho">Traçar caminho</button></div>
  </form>
  <div id="lista" role="status" hidden></div>
- <div id="areas" role="group" aria-label="Ir para"><button class="azul" data-ir="norte">Asa Norte</button><button class="ceu" data-ir="sul">Asa Sul</button><button class="amarelo" data-ir="sudoeste">Sudoeste</button></div>
+ <div id="areas" role="group" aria-label="Ir para"><button class="azul" data-ir="norte">Asa Norte</button><button class="ceu" data-ir="sul">Asa Sul</button><button class="amarelo" data-ir="sudoeste">Sudoeste</button><button class="menta" data-ir="cruzeiro">Cruzeiro</button><button class="palido" data-ir="guara">Guará</button><button class="laranja" data-ir="planalto">Vila Planalto</button></div>
 </div>
 <div id="aviso" class="vermelho" role="status" hidden></div>
 <div id="baixo">
@@ -97,15 +98,15 @@ button,a.b{font:600 16px/1.2 "Reddit Sans",system-ui,sans-serif;min-height:48px;
   <div id="corpo"><h1 id="tit"></h1><p id="txt"></p></div>
   <svg id="perfil" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" hidden><path fill="#469CDC"/></svg>
   <div id="acoes" hidden>
-   <div id="modos" role="group" aria-label="Tipo de caminho" hidden><button type="button" data-modo="ciclovia">Mais ciclovia</button><button type="button" data-modo="curto">Mais curto</button><button type="button" data-modo="calmo">Até 40 km/h</button><button type="button" id="eixao" aria-pressed="false" title="Usar o Eixão quando está fechado para carros: domingos e feriados, das 6h às 18h">Eixão do Lazer</button></div>
-   <div class="dupla rua"><button class="vermelho" id="seguir" type="button" hidden>Seguir</button><button class="vermelho" id="parar" type="button" hidden>Parar de seguir</button><a class="b azul" id="sv" target="_blank" rel="noopener">Ver a rua</a><button class="vermelho" id="irate" type="button">Ir até aqui</button><button class="amarelo" id="comp2" type="button" hidden>Compartilhar</button></div>
-   <div class="dupla"><a class="b ceu" id="ml" target="_blank" rel="noopener">Mapillary</a><button class="amarelo" id="comp" type="button">Compartilhar</button><button class="palido" id="salvar" type="button">Salvar</button><button class="laranja" id="relatar" type="button">Relatar</button></div>
+   <div id="modos" role="group" aria-label="Tipo de caminho" hidden><button type="button" data-modo="ciclovia">Mais ciclovia</button><button type="button" data-modo="curto">Mais curto</button><button type="button" data-modo="calmo">Até 40 km/h</button><button type="button" data-modo="auto" title="Patinete, monociclo e parecidos: evita via acima de 40 km/h, piso ruim e ladeira">Autopropelido</button><button type="button" id="eixao" aria-pressed="false" title="Usar o Eixão quando está fechado para carros: domingos e feriados, das 6h às 18h">Eixão do Lazer</button></div>
+   <div class="dupla rua"><button class="vermelho" id="seguir" type="button" hidden>Seguir</button><button class="vermelho" id="parar" type="button" hidden>Parar de seguir</button><button class="ceu" id="voz" type="button" aria-pressed="true" hidden>Voz</button><button class="vermelho" id="passo" type="button" hidden>Próximo</button><a class="b azul" id="sv" target="_blank" rel="noopener">Ver a rua</a><button class="vermelho" id="irate" type="button">Ir até aqui</button><button class="amarelo" id="comp2" type="button" hidden>Compartilhar</button></div>
+   <div class="dupla"><a class="b ceu" id="ml" target="_blank" rel="noopener">Mapillary</a><button class="amarelo" id="comp" type="button">Compartilhar</button><button class="palido" id="salvar" type="button">Salvar</button><button class="laranja" id="relatar" type="button">Relatar</button><button class="ceu" id="luz" type="button" aria-pressed="false" hidden>Trechos sem luz</button><button class="menta" id="como" type="button" hidden>Como usar</button><button class="azul" id="instalar" type="button" hidden>Instalar</button></div>
   </div>
   <div id="itens" hidden></div>
   <div id="leg"></div>
  </section>
  <div id="menu" role="group" aria-label="Mais do mapa"><button class="azul" id="bRota" type="button">Caminho</button><button class="menta" id="bPas" type="button">Passeios</button><button class="palido" id="bSal" type="button">Salvos</button><button class="laranja" id="bLeg" type="button">Legenda</button></div>
- <div id="cred"><a href="../"><b>Voltar ao site</b></a> · Satélite: Esri, Vantor, Earthstar Geographics, comunidade GIS. Base: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © OpenMapTiles. Ciclovias: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a> (ODbL), cópia de <span id="data"></span>. Endereços: <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a>. Relevo: Mapzen Terrain Tiles, dados SRTM</div>
+ <div id="cred"><a href="../"><b>Voltar ao site</b></a> · Satélite: Esri, Vantor, Earthstar Geographics, comunidade GIS. Base: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © OpenMapTiles. Ciclovias: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a> (ODbL), cópia de <span id="data"></span>. Endereços: <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a> e <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>. Relevo: Mapzen Terrain Tiles, dados SRTM</div>
 </div>
 <script src="lib/maplibre-gl.js"></script>
 <script src="dados/dados.js"></script>
@@ -117,16 +118,18 @@ const {vias:VIAS,pontos:PONTOS,quadras:QUADRAS,area:AREA,avisos:AVISOS=[],passei
 const dentro=([x,y])=>{let r=false;for(let i=1;i<AREA.length;i++){const[a,b]=AREA[i-1],[c,d]=AREA[i];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)r=!r}return r};
 const fc=features=>({type:'FeatureCollection',features});
 const LIM=[[-48.2,-16.06],[-47.6,-15.52]];
-const AREAS={norte:[[-47.905,-15.79],[-47.868,-15.737]],sul:[[-47.932,-15.84],[-47.882,-15.796]],sudoeste:[[-47.937,-15.812],[-47.912,-15.785]]};
+const AREAS={norte:[[-47.905,-15.79],[-47.868,-15.737]],sul:[[-47.932,-15.84],[-47.882,-15.796]],sudoeste:[[-47.937,-15.812],[-47.912,-15.785]],cruzeiro:[[-47.9462,-15.8065],[-47.9293,-15.7773]],guara:[[-48.0049,-15.8643],[-47.9484,-15.7996]],planalto:[[-47.856,-15.800],[-47.838,-15.785]]};
 const NOMES={ciclovia:'Ciclovia fora da pista dos carros',compartilhada:'Caminho dividido com pedestres',ciclofaixa:'Ciclofaixa pintada na rua',ciclorrota:'Ciclorrota, dividida com os carros'};
-const LUGAR={oficina:'Loja ou oficina',bicicletario:'Bicicletário',estacao:'Estação de bicicleta compartilhada'};
+const LUGAR={oficina:'Loja ou oficina',bicicletario:'Bicicletário',estacao:'Estação de bicicleta compartilhada',metro:'Estação de metrô',terminal:'Terminal de ônibus'};
+// regra do metrô conforme notícia da Agência Brasília de 4/8/2024, que não cita o número do regulamento
+const METRO='Bicicleta no metrô, segundo a Agência Brasília (2024): em dia útil, só no último carro, uma por pessoa e até cinco por viagem; no fim de semana, sem esse limite. Nas estações, só pela escada fixa. Confira antes de ir.';
 const PISO={asphalt:'asfalto',concrete:'concreto',paved:'pavimentado',paving_stones:'bloquete',unpaved:'sem pavimento',ground:'terra',dirt:'terra'};
 let some;const aviso=(t,bom)=>{$('aviso').textContent=t;$('aviso').className=bom?'menta':'vermelho';$('aviso').hidden=!t;clearTimeout(some);if(t)some=setTimeout(()=>aviso(''),9000)};
 const SAT={type:'raster',tileSize:256,maxzoom:19,tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],attribution:'Imagem: Esri, Vantor, Earthstar Geographics e comunidade GIS'};
 // cada tipo de via é uma faixa com miolo; nos trechos divididos, o miolo troca de cor e a faixa continua
 const VIA={ciclovia:['#1F4D9B','#FAE84E',0],compartilhada:['#1F4D9B','#FAE84E',1],ciclofaixa:['#D0312D','#F0C7DB',0],ciclorrota:['#D0312D','#F0C7DB',1]};
 // cada lugar é um sólido de duas metades: a forma muda junto com a cor
-const SOLIDO={bicicletario:'<path fill="#942485" d="M12 0a12 12 0 0 0 0 24z"/><path fill="#F0C7DB" d="M12 0a12 12 0 0 1 0 24z"/>',oficina:'<path fill="#D0312D" d="M1 1h11v22H1z"/><path fill="#E5883B" d="M12 1h11v22H12z"/>',estacao:'<path fill="#2F8048" d="M12 1v22H0z"/><path fill="#90BFAE" d="M12 1v22h12z"/>'};
+const SOLIDO={bicicletario:'<path fill="#942485" d="M12 0a12 12 0 0 0 0 24z"/><path fill="#F0C7DB" d="M12 0a12 12 0 0 1 0 24z"/>',oficina:'<path fill="#D0312D" d="M1 1h11v22H1z"/><path fill="#E5883B" d="M12 1h11v22H12z"/>',estacao:'<path fill="#2F8048" d="M12 1v22H0z"/><path fill="#90BFAE" d="M12 1v22h12z"/>',metro:'<path fill="#1F4D9B" d="M1 1h22v11H1z"/><path fill="#FAE84E" d="M1 12h22v11H1z"/>',terminal:'<path fill="#000" d="M1 1h22v11H1z"/><path fill="#90BFAE" d="M1 12h22v11H1z"/>'};
 // avisos: cruzamento com via movimentada e ponto em que a ciclovia para
 Object.assign(SOLIDO,{cruza:'<path fill="#FAE84E" d="M12 0v24L0 12z"/><path fill="#000" d="M12 0v24l12-12z"/>',para:'<path fill="#D0312D" d="M12 5v14H7A7 7 0 0 1 7 5z"/><path fill="#000" d="M12 5v14h5a7 7 0 0 0 0-14z"/>'});
 const svg=(d,v,w,h)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+v+'" width="'+w+'" height="'+h+'" aria-hidden="true">'+d+'</svg>';
@@ -135,7 +138,7 @@ const novoPino=()=>{const e=document.createElement('div');e.innerHTML=svg(PINO,'
 // a legenda mostra só o que existe nos dados
 $('leg').innerHTML=[['ciclovia','Ciclovia'],['compartilhada','Dividida com pedestres'],['ciclofaixa','Ciclofaixa'],['ciclorrota','Ciclorrota']].filter(([t])=>VIAS.some(v=>v.properties.t===t)).map(([t,n])=>{const[f,c,d]=VIA[t];return'<span>'+svg('<path fill="'+f+'" d="M0 0h34v12H0z"/><path fill="'+c+'" d="'+(d?'M0 3h10v6H0zM17 3h10v6H17z':'M0 3h34v6H0z')+'"/>','0 0 34 12',34,12)+n+'</span>'})
  .concat([['#F0C7DB','Rua até 40 km/h'],['#DD639F','Via acima de 40 km/h']].map(([c,n])=>'<span>'+svg('<path fill="'+c+'" d="M0 3h34v6H0z"/>','0 0 34 12',34,12)+n+'</span>'))
- .concat([['bicicletario','Bicicletário'],['oficina','Loja ou oficina'],['estacao','Bicicleta compartilhada'],['cruza','Cruza via movimentada'],['para','Ciclovia para aqui']].filter(([t])=>PONTOS.some(v=>v.properties.k===t)||AVISOS.some(v=>(v.k==='cruza'?'cruza':'para')===t)).map(([t,n])=>'<span>'+svg(SOLIDO[t],'0 0 24 24',18,18)+n+'</span>')).join('');
+ .concat([['bicicletario','Bicicletário'],['oficina','Loja ou oficina'],['estacao','Bicicleta compartilhada'],['metro','Estação de metrô'],['terminal','Terminal de ônibus'],['cruza','Cruza via movimentada'],['para','Ciclovia para aqui']].filter(([t])=>PONTOS.some(v=>v.properties.k===t)||AVISOS.some(v=>(v.k==='cruza'?'cruza':'para')===t)).map(([t,n])=>'<span>'+svg(SOLIDO[t],'0 0 24 24',18,18)+n+'</span>')).join('');
 $('data').textContent=window.DADOS.data.split('-').reverse().join('/');
 let sat=true,pino,balao,ponto0;
 async function estilo(){
@@ -148,7 +151,7 @@ async function estilo(){
  s.sources.sat=SAT;
  s.sources.ciclo={type:'geojson',data:fc(VIAS)};s.sources.pontos={type:'geojson',data:fc(PONTOS)};
  s.sources.ruas={type:'geojson',data:fc([]),tolerance:.6};
- s.sources.passeio={type:'geojson',data:fc([])};
+ s.sources.passeio={type:'geojson',data:fc([])};s.sources.outras={type:'geojson',data:fc([])};
  s.sources.avisos={type:'geojson',data:fc(AVISOS.map((a,i)=>({type:'Feature',properties:{i,k:a.k==='cruza'?'cruza':'para',f:+!!a.f},geometry:{type:'Point',coordinates:a.c}})))};
  s.sources.ligacao={type:'geojson',data:fc([])};
  s.sources.mascara={type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[-49,-17],[-46,-17],[-46,-14],[-49,-14],[-49,-17]],AREA]}}};
@@ -159,12 +162,15 @@ async function estilo(){
  const rua=(id,minzoom,c,cor,w)=>({id,type:'line',source:'ruas',minzoom,filter:['==',['get','c'],c],layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':cor,'line-opacity':.75,'line-width':['interpolate',['linear'],['zoom'],...w]}});
  const faixas=Object.keys(VIA).map(via);
  s.layers.splice(k,0,{id:'sat',type:'raster',source:'sat'},
-  rua('ruas1',12.5,1,'#F0C7DB',[12.5,.4,15,1.8,18,6]),rua('ruas2',9,2,'#DD639F',[10,.4,13,1.1,15,2.6,18,8]),{id:'passeio',type:'line',source:'passeio',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#469CDC','line-width':larg(2)}},...faixas.map(x=>x[0]),...faixas.map(x=>x[1]),
+  rua('ruas1',12.5,1,'#F0C7DB',[12.5,.4,15,1.8,18,6]),rua('ruas2',9,2,'#DD639F',[10,.4,13,1.1,15,2.6,18,8]),{id:'outras',type:'line',source:'outras',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#F6F7F1','line-width':larg(1.2),'line-opacity':.75}},{id:'passeio',type:'line',source:'passeio',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#469CDC','line-width':larg(2)}},...faixas.map(x=>x[0]),...faixas.map(x=>x[1]),
+  {id:'escuro',type:'line',source:'ciclo',filter:['==',['get','l'],'no'],layout:{visibility:'none'},paint:{'line-color':'#000','line-width':larg(1.5),'line-dasharray':[1,1]}},
   {id:'ligacao',type:'line',source:'ligacao',paint:{'line-color':'#D0312D','line-width':5,'line-dasharray':[1,1]}},
   {id:'mascara',type:'fill',source:'mascara',paint:{'fill-color':'#000','fill-opacity':.6}});
  const aviso=(id,minzoom,filter)=>({id,type:'symbol',source:'avisos',minzoom,filter,layout:{'icon-image':['get','k'],'icon-size':['interpolate',['linear'],['zoom'],13,.5,17,1],'icon-allow-overlap':true,'icon-ignore-placement':true}});
  s.layers.push(aviso('av1',13,['==',['get','f'],1]),aviso('av2',14.5,['==',['get','f'],0]));
- s.layers.push({id:'poi',type:'symbol',source:'pontos',minzoom:13.5,layout:{'icon-image':['get','k'],'icon-size':['interpolate',['linear'],['zoom'],13.5,.42,17,.9],'icon-allow-overlap':true,'icon-ignore-placement':true}});
+ const grande=['in',['get','k'],['literal',['metro','terminal']]];
+ s.layers.push({id:'poi2',type:'symbol',source:'pontos',minzoom:11.5,filter:grande,layout:{'icon-image':['get','k'],'icon-size':['interpolate',['linear'],['zoom'],11.5,.4,17,1],'icon-allow-overlap':true,'icon-ignore-placement':true}});
+ s.layers.push({id:'poi',type:'symbol',source:'pontos',minzoom:13.5,filter:['!',grande],layout:{'icon-image':['get','k'],'icon-size':['interpolate',['linear'],['zoom'],13.5,.42,17,.9],'icon-allow-overlap':true,'icon-ignore-placement':true}});
  // nomes das quadras aparecem mais cedo que no mapa de base
  if(s.glyphs)s.layers.push({id:'quadras',type:'symbol',source:'quadras',minzoom:13.6,layout:{'text-field':['get','n'],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],13.6,11,17,17],'text-padding':4},paint:{'text-color':'#1A1A1A','text-halo-color':'#fff','text-halo-width':1.6}});
  // fundo de mapa em tons calmos: as ruas não podem disputar com as ciclovias
@@ -197,16 +203,30 @@ function maisProxima(ll){let b=null;for(const v of VIAS){const c=v.geometry.coor
 const metros=d=>d<1000?Math.max(10,Math.round(d/10)*10)+' m':(d/1000).toFixed(1).replace('.',',')+' km';
 const urlRua=(ll,h)=>{const u=new URL('https://www.google.com/maps/@');u.search=new URLSearchParams({api:1,map_action:'pano',viewpoint:ll.lat.toFixed(6)+','+ll.lng.toFixed(6),...(h==null?{}:{heading:Math.round(h)})});return u.href};
 const ligar=(m,c)=>m.getSource('ligacao')?.setData(fc(c?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c}}]:[]));
-function limpar(m){pino?.remove();partida?.remove();balao?.remove();ligar(m);m.getSource('passeio')?.setData(fc([]));ponto0=null}
+function limpar(m){pino?.remove();partida?.remove();balao?.remove();ligar(m);m.getSource('passeio')?.setData(fc([]));m.getSource('outras')?.setData(fc([]));ponto0=null}
 /** Troca o conteúdo da ficha; só aparece a parte pedida. */
 function painel(tit,txt,{gesto,longe,acoes,itens,leg}={}){
  $('tit').textContent=tit;$('txt').textContent=txt;$('txt').hidden=!txt;
  $('gesto').hidden=!gesto;$('longe').hidden=!longe;$('perfil').setAttribute('hidden','');$('acoes').hidden=!acoes;$('itens').hidden=!itens;$('leg').hidden=!leg;
  $('ficha').className=gesto?'gesto':longe?'foto':'';$('ficha').hidden=false}
 /** Deixa à mostra só os botões pedidos. */
-const mostra=(...v)=>{for(const i of['modos','seguir','parar','sv','irate','comp2','ml','comp','salvar','relatar'])$(i).hidden=!v.includes(i)};
+const mostra=(...v)=>{for(const i of['modos','seguir','parar','voz','passo','sv','irate','comp2','ml','comp','salvar','relatar','luz','como','instalar'])$(i).hidden=!v.includes(i)};
 const ajuda=()=>painel('Toque ou segure no mapa','Tocar mostra os dados da ciclovia. Segurar abre a rua naquele ponto.',{gesto:true});
-function legenda(m){limpar(m);painel('Legenda','Tudo vem do OpenStreetMap, sem conferência na rua. Rua comum sem limite informado aparece como até 40 km/h; avenida sem limite, como acima de 40.',{leg:true})}
+const SEM_LUZ=VIAS.filter(v=>v.properties.l==='no').length,COM_LUZ=VIAS.filter(v=>v.properties.l==='yes').length;
+let luz=false,instalavel=null;
+function legenda(m){limpar(m);painel('Legenda','Tudo vem do OpenStreetMap, sem conferência na rua. Rua comum sem limite informado aparece como até 40 km/h; avenida sem limite, como acima de 40.'+(luz?' Em preto tracejado: '+SEM_LUZ+' trechos marcados sem iluminação. Só '+(SEM_LUZ+COM_LUZ)+' dos '+VIAS.length+' trechos têm essa informação; nos outros, não se sabe.':''),{leg:true,acoes:true});mostra('luz','como',instalavel&&'instalar')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalavel=e});
+// ---------- primeira visita, em três passos
+const PASSOS=[['Toque ou segure no mapa','Tocar mostra os dados da ciclovia. Segurar abre a foto da rua naquele ponto.',{gesto:true}],
+ ['Trace um caminho','No botão Caminho, diga de onde sai e para onde vai. O mapa compara os tipos de caminho, com tempo e subida, e prefere ciclovia.',{}],
+ ['Siga com atenção','O botão Seguir acompanha você e avisa antes de cruzamento. Os dados vêm do OpenStreetMap e ninguém testou os caminhos na rua: a sinalização vale mais que o mapa.',{}]];
+let passoAtual=-1;
+function tour(i){passoAtual=i;if(i>=PASSOS.length){passoAtual=-1;try{localStorage.setItem('ciclovias-visto','1')}catch{}return void($('ficha').hidden=true)}
+ const[t,x,o]=PASSOS[i];painel(t,x,{...o,acoes:true});mostra('passo');$('passo').textContent=i<PASSOS.length-1?'Próximo ('+(i+1)+' de '+PASSOS.length+')':'Começar'}
+const novato=()=>{try{return!localStorage.getItem('ciclovias-visto')}catch{return false}};
+// ---------- voz nos avisos de quem segue o caminho
+let comVoz=true;try{comVoz=localStorage.getItem('ciclovias-voz')!=='nao'}catch{}
+function fala(t){if(!comVoz||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=1.05;speechSynthesis.speak(u)}catch{}}
 // ---------- lista de botões dentro da ficha
 function listar(v){$('itens').replaceChildren(...v.map(({n,d,abrir,tirar})=>{const o=document.createElement('div'),b=document.createElement('button'),s=document.createElement('small');o.className='item';b.type='button';b.textContent=n;s.textContent=d;b.append(s);b.onclick=abrir;o.append(b);
  if(tirar){const t=document.createElement('button');t.type='button';t.className='tirar';t.textContent='Tirar';t.setAttribute('aria-label','Tirar '+n+' dos salvos');t.onclick=tirar;o.append(t)}return o}))}
@@ -221,13 +241,16 @@ let modo='ciclovia';const VAI={de:null,ate:null};
 const emKm=v=>v<1000?metros(v):km(v);
 // domingo, das 6h às 18h de Brasília: o Eixão do Lazer já começa ligado (feriado, a pessoa liga)
 let eixao=(()=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()),v=t=>p.find(x=>x.type===t).value;return v('weekday')==='Sun'&&+v('hour')>=6&&+v('hour')<18}catch{return false}})();
-let rota=null,seg=null;
+let rota=null,seg=null;const MODOS=['ciclovia','curto','calmo','auto'];
 /** Calcula e desenha o caminho. Devolve o caminho ou o motivo da falha. */
 function tracar(m){
  const {de,ate}=VAI,pa=[de.ll.lng,de.ll.lat],pb=[ate.ll.lng,ate.ll.lat],a=ROTAS.encostar(REDE,pa),b=ROTAS.encostar(REDE,pb);
  if(!a||!b)return{falha:(a?'A chegada':'A partida')+' fica longe das ruas deste mapa, que cobre o Plano Piloto e 10 km em volta. Escolha outro ponto.'};
  const c=ROTAS.caminho(REDE,a,b,modo,eixao);if(!c)return{falha:'Não há ligação entre os dois pontos nas ruas e ciclovias mapeadas.'};
  rota=c;c.pa=pa;c.pb=pb;
+ // os outros tipos de caminho, para comparar e desenhar por baixo
+ c.outros={};const linhas=[];for(const k of MODOS){const o=k===modo?c:ROTAS.caminho(REDE,a,b,k,eixao);if(!o)continue;c.outros[k]=o;if(k!==modo&&Math.abs(o.m-c.m)>30&&!linhas.some(x=>Math.abs(x.m-o.m)<30))linhas.push(o)}
+ m.getSource('outras').setData(fc(linhas.map(o=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:o.l}}))));
  m.getSource('passeio').setData(fc([{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c.l}}]));
  m.getSource('ligacao').setData(fc([[pa,a.c],[pb,b.c]].map(l=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:l}}))));
  (pino??=novoPino()).setLngLat(ate.ll).addTo(m);(partida??=novaPartida()).setLngLat(de.ll).addTo(m);
@@ -238,11 +261,13 @@ function caminho(m){
  const c=tracar(m);if(c.falha)return painel('Não consegui traçar',c.falha);
  const q=[0,0,0,0];for(const p of c.partes)q[p.c]+=p.m;
  const lista=[q[0]>=10&&emKm(q[0])+' em ciclovia ou ciclofaixa',q[3]>=10&&emKm(q[3])+' pelo Eixão do Lazer',q[1]>=10&&emKm(q[1])+' em ruas até 40 km/h',q[2]>=10&&emKm(q[2])+' em vias acima de 40'].filter(Boolean);
- painel(emKm(c.m)+', cerca de '+Math.max(1,Math.round(c.m/200))+' min',maiuscula(lista.join(', '))+'.'+(modo==='calmo'&&q[2]>=10?' Não achei opção sem nenhuma via acima de 40.':'')
+ painel(emKm(c.m)+', cerca de '+Math.max(1,Math.round(c.m/200))+' min',maiuscula(lista.join(', '))+'.'+(['calmo','auto'].includes(modo)&&q[2]>=10?' Não achei opção sem nenhuma via acima de 40.':'')
+  +(c.ruim>=30?' '+maiuscula(emKm(c.ruim))+' em piso ruim para roda pequena.':'')+(c.escuro>=50?' '+maiuscula(emKm(c.escuro))+' sem iluminação, segundo o mapa.':'')
+  +(modo==='auto'?' Perfil para patinete, monociclo e parecidos: evita via acima de 40 km/h, piso ruim e ladeira. Onde eles podem circular é regra do órgão de trânsito, que este mapa não verifica.':'')
   +(c.perfil?' Subida somada: cerca de '+c.sobe+' m'+(c.pior>=3?', com trecho de até '+c.pior+'%':'')+'.':'')
   +(q[3]>=10?' O Eixão só fecha para carros aos domingos e feriados, das 6h às 18h: confira antes.':'')+' Sem teste na rua: siga a sinalização.',{acoes:true});
  perfil(c);mostra('modos','seguir','sv','comp2');$('sv').textContent='Ver a chegada';$('rota').className='feito';medirTopo();$('sv').href=urlRua(ate.ll);
- document.querySelectorAll('[data-modo]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.modo===modo));$('eixao').setAttribute('aria-pressed',eixao);
+ document.querySelectorAll('[data-modo]').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.modo===modo);const o=c.outros[x.dataset.modo];let p=x.querySelector('small');if(!p){p=document.createElement('small');x.append(p)}p.textContent=o?Math.max(1,Math.round(o.m/200))+' min'+(o.perfil?' · sobe '+o.sobe+' m':''):'sem caminho'});$('eixao').setAttribute('aria-pressed',eixao);
  ponto0={caminho:true,tit:'Caminho até '+ate.n};
  enquadrar(m,[c.pa,...c.l,c.pb])}
 /** Desenha a altitude ao longo do caminho; a escala nunca é menor que 60 m, para trecho plano parecer plano. */
@@ -256,7 +281,7 @@ const noCaminho=c=>AVISOS.filter(a=>a.k!=='fim').map(a=>({a,...ROTAS.aoLongo(c.l
 function acompanhar(m){
  if(!rota||seg)return;if(!navigator.geolocation)return aviso('Este navegador não informa a localização.');
  seg={av:noCaminho(rota),ditos:new Set(),fora:0,livre:0};document.body.classList.add('seguindo');medirTopo();
- painel('Procurando onde você está…','Pare em lugar seguro para olhar a tela.',{acoes:true});mostra('parar');
+ painel('Procurando onde você está…','Pare em lugar seguro para olhar a tela.',{acoes:true});mostra('parar','voz');fala('Acompanhando o caminho.');
  navigator.wakeLock?.request('screen').then(t=>{if(seg)seg.trava=t;else t.release()}).catch(()=>{}); // tela acesa, onde o navegador deixa
  seg.id=navigator.geolocation.watchPosition(p=>passo(m,p),e=>{if(e.code===1){parar(m);aviso('Sem permissão para ver a localização. Libere no navegador para seguir o caminho.')}else if(!seg?.visto)aviso('Sinal de localização fraco. Continuo tentando.')},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
 function passo(m,p){
@@ -265,18 +290,18 @@ function passo(m,p){
  let x=ROTAS.aoLongo(rota.l,ll),refeito=false;
  if(x.d>60&&p.coords.accuracy<60){if(++seg.fora>=2){ // dois sinais seguidos fora da linha: refaz daqui
    const antes=VAI.de;VAI.de={n:'Onde estou',eu:true,ll:new maplibregl.LngLat(...ll)};const c=tracar(m);
-   if(c.falha)VAI.de=antes;else{$('de').value='Onde estou';seg.av=noCaminho(c);seg.ditos.clear();seg.fora=0;refeito=true;x=ROTAS.aoLongo(c.l,ll);navigator.vibrate?.(80)}}}
+   if(c.falha)VAI.de=antes;else{$('de').value='Onde estou';seg.av=noCaminho(c);seg.ditos.clear();seg.fora=0;refeito=true;x=ROTAS.aoLongo(c.l,ll);navigator.vibrate?.(80);fala('Você saiu do caminho. Refiz a partir daqui.')}}}
  else seg.fora=0;
  (partida??=novaPartida()).setLngLat(ll).addTo(m);
  const falta=rota.m-x.m;
- if(falta<30&&x.d<40){parar(m,true);navigator.vibrate?.([120,80,120]);return painel('Você chegou',VAI.ate.n+'.')}
+ if(falta<30&&x.d<40){parar(m,true);navigator.vibrate?.([120,80,120]);fala('Você chegou.');return painel('Você chegou',VAI.ate.n+'.')}
  const prox=seg.av.find(v=>v.m>x.m-5&&v.m-x.m<150);
- if(prox&&!seg.ditos.has(prox.a)){seg.ditos.add(prox.a);navigator.vibrate?.([200,100,200])}
- painel('Faltam '+emKm(falta)+', cerca de '+Math.max(1,Math.round(falta/200))+' min',prox?'Em '+metros(Math.max(prox.m-x.m,0))+': '+nomeAviso(prox.a)+'. Reduza e olhe antes de cruzar.':refeito?'Você saiu do caminho. Refiz a partir daqui.':seg.fora?'Você parece fora da linha azul.':'Siga a linha azul. Pare em lugar seguro para olhar a tela.',{acoes:true});mostra('parar');
+ if(prox&&!seg.ditos.has(prox.a)){seg.ditos.add(prox.a);navigator.vibrate?.([200,100,200]);fala('Em '+Math.max(10,Math.round((prox.m-x.m)/10)*10)+' metros, '+nomeAviso(prox.a)+'. Reduza e olhe antes de cruzar.')}
+ painel('Faltam '+emKm(falta)+', cerca de '+Math.max(1,Math.round(falta/200))+' min',prox?'Em '+metros(Math.max(prox.m-x.m,0))+': '+nomeAviso(prox.a)+'. Reduza e olhe antes de cruzar.':refeito?'Você saiu do caminho. Refiz a partir daqui.':seg.fora?'Você parece fora da linha azul.':'Siga a linha azul. Pare em lugar seguro para olhar a tela.',{acoes:true});mostra('parar','voz');
  if(Date.now()-seg.livre>8000)m.easeTo({center:ll,zoom:Math.max(m.getZoom(),16.5),duration:800,offset:[0,-$('baixo').offsetHeight/2+20]})}
 /** Encerra o acompanhamento. Sem `fica`, volta ao resumo do caminho. */
 function parar(m,fica){
- if(!seg)return;navigator.geolocation.clearWatch(seg.id);seg.trava?.release?.().catch(()=>{});seg=null;document.body.classList.remove('seguindo');medirTopo();mostra();
+ if(!seg)return;navigator.geolocation.clearWatch(seg.id);seg.trava?.release?.().catch(()=>{});seg=null;window.speechSynthesis?.cancel();document.body.classList.remove('seguindo');medirTopo();mostra();
  if(!fica)caminho(m)}
 document.addEventListener('visibilitychange',()=>{if(seg&&document.visibilityState==='visible')navigator.wakeLock?.request('screen').then(t=>{if(seg)seg.trava=t;else t.release()}).catch(()=>{})});
 // ---------- relatar um problema
@@ -344,9 +369,9 @@ const frase=v=>{const t=v.filter(Boolean).join(' · ');return t?maiuscula(t)+'.'
 function abrir(m,e){
  const p=e.point,R=14,cx=[[p.x-R,p.y-R],[p.x+R,p.y+R]];let alvo=null;
  if(!dentro([e.lngLat.lng,e.lngLat.lat]))return ficha(m,{ll:e.lngLat,tit:'Fora da área das ciclovias',txt:'Este mapa cobre o Plano Piloto e 10 km em volta. A foto de rua funciona aqui também.'});
- const lugar=m.getLayer('poi')&&m.queryRenderedFeatures(cx,{layers:['poi']})[0];
+ const lugar=m.getLayer('poi')&&m.queryRenderedFeatures(cx,{layers:['poi2','poi']})[0];
  if(lugar){const q=lugar.properties,ll=new maplibregl.LngLat(...lugar.geometry.coordinates);
-  return ficha(m,{ll,tit:q.n||LUGAR[q.k],txt:frase([q.n&&LUGAR[q.k],q.v&&q.v+' vagas',quadraPerto(ll)]),medir:true})}
+  return ficha(m,{ll,tit:q.k==='metro'&&q.n?'Metrô '+q.n:q.n||LUGAR[q.k],txt:frase([q.n&&LUGAR[q.k],q.v&&q.v+' vagas',quadraPerto(ll)])+(q.k==='metro'?' '+METRO:''),medir:true})}
  const av=m.getLayer('av1')&&m.queryRenderedFeatures(cx,{layers:['av1','av2']})[0];if(av)return fichaAviso(m,AVISOS[av.properties.i]);
  for(const f of m.queryRenderedFeatures(cx,{layers:Object.keys(VIA).map(t=>'l-'+t)})){const t=trecho(m,p,f);if(t&&(!alvo||t.d<alvo.d))alvo={...t,p:f.properties}}
  if(alvo){const q=alvo.p;return ficha(m,{ll:alvo.ll,h:alvo.h,tit:q.n||NOMES[q.t],txt:frase([q.n&&NOMES[q.t],quadraPerto(alvo.ll)])+' Piso: '+(PISO[q.s]||'não informado')+'. Iluminação: '+(q.l==='yes'?'sim, segundo o OpenStreetMap':q.l==='no'?'não há':'não informada')+'.'})}
@@ -389,6 +414,20 @@ async function externos(q,preso){
  for(const x of await r.json()){const ps=x.display_name.split(', '),n=(x.name||ps[0]),resto=ps.filter(v=>v!==n&&!/^(Brasília|Plano Piloto|Distrito Federal|Região .*|Brasil|\d{5}-?\d{3}|\d{8})$/.test(v)).slice(0,2).join(', ');
   const c=n+resto;if(vistos.has(c))continue;vistos.add(c);o.push({n:/^bloco /i.test(n)&&resto?n+', '+resto.split(', ')[0]:n,d:resto,ll:[+x.lon,+x.lat],tudo:x.display_name})}
  guardado.set(k,o);return o}
+// ----- sugestões enquanto a pessoa digita: Photon (komoot), também com dados do OpenStreetMap
+const SUGESTOES=true; // false deixa só a lista guardada no próprio mapa
+const sugerido=new Map();let semPhoton=0;
+const TIPO={amenity:'Lugar',shop:'Comércio',tourism:'Turismo',leisure:'Lazer',office:'Escritório',highway:'Rua',building:'Prédio',place:'Bairro ou quadra',railway:'Estação',public_transport:'Transporte',historic:'Lugar histórico',natural:'Natureza',healthcare:'Saúde'};
+async function sugestoes(q,centro){
+ const k=limpo(q).trim();if(!SUGESTOES||k.length<3||Date.now()<semPhoton)return[];if(sugerido.has(k))return sugerido.get(k);
+ const u=new URL('https://photon.komoot.io/api/');u.search=new URLSearchParams({q,limit:7,lang:'default',bbox:[LIM[0][0],LIM[0][1],LIM[1][0],LIM[1][1]].join(','),lat:centro.lat.toFixed(3),lon:centro.lng.toFixed(3),zoom:12});
+ let j;try{const r=await fetch(u,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw 0;j=await r.json()}catch{semPhoton=Date.now()+60000;return[]} // sem resposta: fica um minuto sem pedir
+ const vistos=new Set(),o=[];
+ for(const f of j.features||[]){const p=f.properties||{},c=f.geometry?.coordinates;if(!c||p.type==='country'||p.type==='state')continue;
+  const rua=[p.street,p.housenumber].filter(Boolean).join(', '),n=p.name||rua;if(!n)continue;
+  const d=[...new Set([p.name&&rua!==n?rua:'',p.locality,p.district,p.city].filter(v=>v&&v!==n&&v!=='Brasília'))].slice(0,2).join(', ')||TIPO[p.osm_key]||'';
+  const ch=junto(n+d);if(vistos.has(ch))continue;vistos.add(ch);o.push({n,d,ll:[+c[0].toFixed(5),+c[1].toFixed(5)]})}
+ sugerido.set(k,o);return o}
 /** Procura um lugar: devolve {um}, {varios, nota} ou {} quando não acha. */
 async function achar(q){
  const meus=locais(q);if(meus[0]?.p===0)return{um:meus[0]};
@@ -415,14 +454,18 @@ function ligarBusca(m){
  const ir=l=>{fechar();Q.value=l.n;Q.blur();vez++;const ll=new maplibregl.LngLat(...l.ll);
   if(!dentro(l.ll))return m.getMaxBounds().contains(ll)?(ficha(m,{ll,tit:l.n,txt:frase([l.d])+' Fica fora da área das ciclovias deste mapa.'}),m.flyTo({center:ll,zoom:15.5})):ficha(m,{ll,semPino:true,tit:l.n,txt:frase([l.d])+' Fica fora deste mapa, que cobre o Plano Piloto e 10 km em volta. Você ainda pode ver a rua.'});
   ficha(m,{ll,tit:l.n,txt:frase([l.d]),medir:true});m.flyTo({center:ll,zoom:16.5,offset:[0,-60]})};
- // enquanto digita, só a lista guardada no próprio mapa
- Q.oninput=()=>{vez++;mostrar(locais(Q.value).slice(0,5),ir)};
+ // enquanto digita: na hora, a lista guardada no próprio mapa; depois de uma pausa, as sugestões de fora
+ let pausa=0;
+ const sugerir=(campo,escolher)=>{const eu=++vez,q=campo.value.trim(),meus=locais(q).slice(0,4);mostrar(meus,escolher);clearTimeout(pausa);
+  pausa=setTimeout(async()=>{if(eu!==vez)return;const fora=await sugestoes(q,m.getCenter());if(eu!==vez||!fora.length)return;
+   const tenho=new Set(meus.map(l=>junto(l.n)));mostrar([...meus,...fora.filter(l=>!tenho.has(junto(l.n)))].slice(0,8),escolher)},450)};
+ Q.oninput=()=>sugerir(Q,ir);
  $('busca').onsubmit=e=>{e.preventDefault();const q=Q.value.trim();if(q)procurar(q,ir);else Q.focus()};
  // ----- de um lugar a outro
  const poe=(c,l)=>{fechar();vez++;VAI[c]=l&&{n:l.n,eu:l.eu,ll:new maplibregl.LngLat(...l.ll)};$(c).value=l?.n||'';$(c).blur()};
  const seguir=()=>{for(const c of['de','ate']){const q=$(c).value.trim();if(VAI[c]&&VAI[c].n===q)continue;VAI[c]=null;if(!q){fechar();limpar(m);return painel(c==='de'?'De onde você sai?':'Para onde você vai?',c==='de'?'Digite um endereço, toque no mapa ou use o botão azul para partir de onde está.':'Digite um endereço ou toque no mapa.')}
    return procurar(q,l=>{poe(c,l);seguir()})}fechar();caminho(m)};
- for(const c of['de','ate']){$(c).oninput=()=>{vez++;VAI[c]=null;$('rota').className='';mostrar(locais($(c).value).slice(0,5),l=>{poe(c,l);if(VAI.de&&VAI.ate)seguir()})}}
+ for(const c of['de','ate']){$(c).oninput=()=>{VAI[c]=null;$('rota').className='';sugerir($(c),l=>{poe(c,l);if(VAI.de&&VAI.ate)seguir()})}}
  for(const i of['q','de','ate'])$(i).onkeydown=e=>{if(e.key==='Escape')fechar()};
  const abrirRota=v=>{$('rota').hidden=!v;$('busca').hidden=$('areas').hidden=v;$('rota').className='';document.body.classList.toggle('rotando',v);medirTopo()};
  $('rota').onsubmit=e=>{e.preventDefault();seguir()};
@@ -436,11 +479,14 @@ function ligarBusca(m){
  $('irate').onclick=()=>{if(!ponto0?.ll)return;const{ll,salvo}=ponto0;abrirRota(true);poe('ate',{n:salvo,ll:[ll.lng,ll.lat]});seguir()};
  document.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{modo=b.dataset.modo;caminho(m)});
  $('eixao').onclick=()=>{eixao=!eixao;caminho(m)};$('seguir').onclick=()=>acompanhar(m);$('parar').onclick=()=>parar(m);$('relatar').onclick=relatar;
+ $('luz').onclick=()=>{luz=!luz;$('luz').setAttribute('aria-pressed',luz);m.setLayoutProperty('escuro','visibility',luz?'visible':'none');legenda(m)};$('como').onclick=()=>tour(0);$('passo').onclick=()=>tour(passoAtual+1);
+ $('instalar').onclick=async()=>{if(!instalavel)return;instalavel.prompt();await instalavel.userChoice.catch(()=>{});instalavel=null;$('instalar').hidden=true};
+ const pintaVoz=()=>{$('voz').setAttribute('aria-pressed',comVoz);$('voz').textContent=comVoz?'Voz ligada':'Voz desligada'};pintaVoz();$('voz').onclick=()=>{comVoz=!comVoz;try{localStorage.setItem('ciclovias-voz',comVoz?'sim':'nao')}catch{}pintaVoz();if(comVoz)fala('Voz ligada.');else window.speechSynthesis?.cancel()};
  // com a tela de caminho aberta, tocar no mapa preenche o campo vazio
  const toque=ll=>{if($('rota').hidden)return false;const c=!VAI.de&&!$('de').value?'de':!VAI.ate&&!$('ate').value?'ate':'';if(!c)return false;poe(c,{n:maiuscula(quadraPerto(ll))||'Ponto no mapa',ll:[ll.lng,ll.lat]});seguir();return true};
  return{fechar,toque,abrirRota,poe,seguir}}
 
-ajuda();
+if(novato()&&!location.search)tour(0);else $('ficha').hidden=true;
 if(location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 estilo().then(s=>{
  const m=window.mapa=new maplibregl.Map({container:'map',style:s,bounds:[[-47.94,-15.842],[-47.865,-15.737]],maxBounds:LIM,maxZoom:19,hash:true,attributionControl:false,locale:{'NavigationControl.ZoomIn':'Aproximar','NavigationControl.ZoomOut':'Afastar','NavigationControl.ResetBearing':'Voltar o norte para cima','GeolocateControl.FindMyLocation':'Onde estou','GeolocateControl.LocationNotAvailable':'Localização indisponível'}});
@@ -459,7 +505,7 @@ estilo().then(s=>{
  m.on('click',e=>{if(seg||acabouDeSegurar())return;fecharLista();if(!busca.toque(e.lngLat))abrir(m,e)});
  m.on('dragstart',()=>{fecharLista();if(seg)seg.livre=Date.now()});
  document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{limpar(m);fecharLista();$('ficha').hidden=true;m.fitBounds(AREAS[b.dataset.ir],{padding:{top:120,bottom:60,left:10,right:60}})});
- $('fechar').onclick=()=>{if(seg)return parar(m);if(ponto0?.caminho)return $('fecharRota').click();limpar(m);$('ficha').hidden=true};
+ $('fechar').onclick=()=>{if(passoAtual>=0)return tour(PASSOS.length);if(seg)return parar(m);if(ponto0?.caminho)return $('fecharRota').click();limpar(m);$('ficha').hidden=true};
  for(const[b,f]of[['bLeg',legenda],['bPas',passeios],['bSal',verSalvos]])$(b).onclick=()=>{fecharLista();busca.abrirRota(false);f(m)};
  $('salvar').onclick=alternar;
  $('comp').onclick=$('comp2').onclick=async()=>{if(!ponto0)return;const u=new URL(location.pathname,location.origin);const par=l=>l.ll.lat.toFixed(5)+','+l.ll.lng.toFixed(5);
@@ -471,7 +517,7 @@ estilo().then(s=>{
   // link compartilhado: ?p=lat,lng&n=nome, ?passeio=id ou ?de=lat,lng&para=lat,lng
   const a=new URLSearchParams(location.search),q=PASSEIOS.find(p=>p.id===a.get('passeio'));if(q)return passeio(m,q);
   const lugar=(k,n,padrao)=>{const c=(a.get(k)||'').split(',').map(Number);return c.length===2&&c.every(Number.isFinite)&&m.getMaxBounds().contains([c[1],c[0]])?{n:(a.get(n)||padrao).slice(0,80),ll:[c[1],c[0]]}:null},chegada=lugar('para','pn','Chegada');
-  if(chegada){if(['curto','calmo'].includes(a.get('modo')))modo=a.get('modo');busca.abrirRota(true);busca.poe('ate',chegada);const d=lugar('de','dn','Partida');if(d)busca.poe('de',d);return busca.seguir()}
+  if(chegada){if(['curto','calmo','auto'].includes(a.get('modo')))modo=a.get('modo');busca.abrirRota(true);busca.poe('ate',chegada);const d=lugar('de','dn','Partida');if(d)busca.poe('de',d);return busca.seguir()}
   const c=(a.get('p')||'').split(',').map(Number);
   if(c.length===2&&c.every(Number.isFinite)&&m.getMaxBounds().contains([c[1],c[0]])){m.jumpTo({center:[c[1],c[0]],zoom:16.5});ficha(m,{ll:new maplibregl.LngLat(c[1],c[0]),tit:(a.get('n')||'Ponto compartilhado').slice(0,80),medir:true})}});
 });
