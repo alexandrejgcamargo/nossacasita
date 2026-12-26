@@ -42,7 +42,7 @@ Os lugares salvos ficam só no aparelho de quem usa (`localStorage`).
 
 ## Busca
 
-Enquanto a pessoa digita, a página procura só nas quadras e nos lugares guardados em `dados/dados.js`. Ao tocar em **Buscar**, consulta o Nominatim, serviço público do OpenStreetMap: no máximo um pedido por segundo e sem sugestões a cada letra, como pede a política de uso. O texto buscado vai para esse serviço. Para desligar a consulta, troque `BUSCA_EXTERNA` para `false` em `index.html`.
+Enquanto a pessoa digita, a página mostra na hora as quadras e os lugares guardados em `dados/dados.js` e, depois de uma pausa de quase meio segundo e a partir de três letras, sugestões do Photon (komoot), que também usa dados do OpenStreetMap e aceita busca por trecho de nome. O servidor público do Photon é de demonstração: sem garantia de funcionamento e só para uso ocasional. Se ele não responder, a página fica um minuto sem pedir e segue só com a lista local. Para desligar, troque `SUGESTOES` para `false`. Ao tocar em **Buscar**, consulta o Nominatim, serviço público do OpenStreetMap: no máximo um pedido por segundo e sem sugestões a cada letra, como pede a política de uso. O texto buscado vai para esse serviço. Para desligar a consulta, troque `BUSCA_EXTERNA` para `false` em `index.html`.
 
 ## Aparência
 

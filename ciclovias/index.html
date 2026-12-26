@@ -42,7 +42,7 @@ button,a.b{font:600 16px/1.2 "Reddit Sans",system-ui,sans-serif;min-height:48px;
 #modos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#modos button{padding:4px 2px;background:var(--faixa);color:var(--ink);font-size:14.5px;line-height:1.15}#eixao[aria-pressed=true]{background:var(--amarelo)!important;color:var(--escuro)!important}
 #perfil{display:block;width:100%;height:40px;background:var(--faixa)}body.seguindo #menu,body.seguindo #topo{display:none}#modos button[aria-pressed=true]{background:var(--ceu);color:var(--escuro)}
 .dupla.rua{display:flex}.dupla.rua>*{flex:1;min-height:54px}
-#areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#areas button{min-height:40px}
 #areas button{padding:0 4px;font-family:Urbanist,sans-serif;font-weight:700;font-size:17px}
 #baixo{position:absolute;z-index:2;left:0;right:0;bottom:0;pointer-events:none}#baixo>*{pointer-events:auto}
 #ficha{position:relative;width:min(420px,100%);background:var(--papel)}
@@ -86,7 +86,7 @@ button,a.b{font:600 16px/1.2 "Reddit Sans",system-ui,sans-serif;min-height:48px;
   <div><button id="fecharRota" type="button">Fechar</button><button id="tracar" class="vermelho">Traçar caminho</button></div>
  </form>
  <div id="lista" role="status" hidden></div>
- <div id="areas" role="group" aria-label="Ir para"><button class="azul" data-ir="norte">Asa Norte</button><button class="ceu" data-ir="sul">Asa Sul</button><button class="amarelo" data-ir="sudoeste">Sudoeste</button></div>
+ <div id="areas" role="group" aria-label="Ir para"><button class="azul" data-ir="norte">Asa Norte</button><button class="ceu" data-ir="sul">Asa Sul</button><button class="amarelo" data-ir="sudoeste">Sudoeste</button><button class="menta" data-ir="cruzeiro">Cruzeiro</button><button class="palido" data-ir="guara">Guará</button><button class="laranja" data-ir="planalto">Vila Planalto</button></div>
 </div>
 <div id="aviso" class="vermelho" role="status" hidden></div>
 <div id="baixo">
@@ -105,7 +105,7 @@ button,a.b{font:600 16px/1.2 "Reddit Sans",system-ui,sans-serif;min-height:48px;
   <div id="leg"></div>
  </section>
  <div id="menu" role="group" aria-label="Mais do mapa"><button class="azul" id="bRota" type="button">Caminho</button><button class="menta" id="bPas" type="button">Passeios</button><button class="palido" id="bSal" type="button">Salvos</button><button class="laranja" id="bLeg" type="button">Legenda</button></div>
- <div id="cred"><a href="../"><b>Voltar ao site</b></a> · Satélite: Esri, Vantor, Earthstar Geographics, comunidade GIS. Base: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © OpenMapTiles. Ciclovias: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a> (ODbL), cópia de <span id="data"></span>. Endereços: <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a>. Relevo: Mapzen Terrain Tiles, dados SRTM</div>
+ <div id="cred"><a href="../"><b>Voltar ao site</b></a> · Satélite: Esri, Vantor, Earthstar Geographics, comunidade GIS. Base: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © OpenMapTiles. Ciclovias: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a> (ODbL), cópia de <span id="data"></span>. Endereços: <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a> e <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>. Relevo: Mapzen Terrain Tiles, dados SRTM</div>
 </div>
 <script src="lib/maplibre-gl.js"></script>
 <script src="dados/dados.js"></script>
@@ -117,7 +117,7 @@ const {vias:VIAS,pontos:PONTOS,quadras:QUADRAS,area:AREA,avisos:AVISOS=[],passei
 const dentro=([x,y])=>{let r=false;for(let i=1;i<AREA.length;i++){const[a,b]=AREA[i-1],[c,d]=AREA[i];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)r=!r}return r};
 const fc=features=>({type:'FeatureCollection',features});
 const LIM=[[-48.2,-16.06],[-47.6,-15.52]];
-const AREAS={norte:[[-47.905,-15.79],[-47.868,-15.737]],sul:[[-47.932,-15.84],[-47.882,-15.796]],sudoeste:[[-47.937,-15.812],[-47.912,-15.785]]};
+const AREAS={norte:[[-47.905,-15.79],[-47.868,-15.737]],sul:[[-47.932,-15.84],[-47.882,-15.796]],sudoeste:[[-47.937,-15.812],[-47.912,-15.785]],cruzeiro:[[-47.9462,-15.8065],[-47.9293,-15.7773]],guara:[[-48.0049,-15.8643],[-47.9484,-15.7996]],planalto:[[-47.856,-15.800],[-47.838,-15.785]]};
 const NOMES={ciclovia:'Ciclovia fora da pista dos carros',compartilhada:'Caminho dividido com pedestres',ciclofaixa:'Ciclofaixa pintada na rua',ciclorrota:'Ciclorrota, dividida com os carros'};
 const LUGAR={oficina:'Loja ou oficina',bicicletario:'Bicicletário',estacao:'Estação de bicicleta compartilhada'};
 const PISO={asphalt:'asfalto',concrete:'concreto',paved:'pavimentado',paving_stones:'bloquete',unpaved:'sem pavimento',ground:'terra',dirt:'terra'};
@@ -389,6 +389,20 @@ async function externos(q,preso){
  for(const x of await r.json()){const ps=x.display_name.split(', '),n=(x.name||ps[0]),resto=ps.filter(v=>v!==n&&!/^(Brasília|Plano Piloto|Distrito Federal|Região .*|Brasil|\d{5}-?\d{3}|\d{8})$/.test(v)).slice(0,2).join(', ');
   const c=n+resto;if(vistos.has(c))continue;vistos.add(c);o.push({n:/^bloco /i.test(n)&&resto?n+', '+resto.split(', ')[0]:n,d:resto,ll:[+x.lon,+x.lat],tudo:x.display_name})}
  guardado.set(k,o);return o}
+// ----- sugestões enquanto a pessoa digita: Photon (komoot), também com dados do OpenStreetMap
+const SUGESTOES=true; // false deixa só a lista guardada no próprio mapa
+const sugerido=new Map();let semPhoton=0;
+const TIPO={amenity:'Lugar',shop:'Comércio',tourism:'Turismo',leisure:'Lazer',office:'Escritório',highway:'Rua',building:'Prédio',place:'Bairro ou quadra',railway:'Estação',public_transport:'Transporte',historic:'Lugar histórico',natural:'Natureza',healthcare:'Saúde'};
+async function sugestoes(q,centro){
+ const k=limpo(q).trim();if(!SUGESTOES||k.length<3||Date.now()<semPhoton)return[];if(sugerido.has(k))return sugerido.get(k);
+ const u=new URL('https://photon.komoot.io/api/');u.search=new URLSearchParams({q,limit:7,lang:'default',bbox:[LIM[0][0],LIM[0][1],LIM[1][0],LIM[1][1]].join(','),lat:centro.lat.toFixed(3),lon:centro.lng.toFixed(3),zoom:12});
+ let j;try{const r=await fetch(u,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw 0;j=await r.json()}catch{semPhoton=Date.now()+60000;return[]} // sem resposta: fica um minuto sem pedir
+ const vistos=new Set(),o=[];
+ for(const f of j.features||[]){const p=f.properties||{},c=f.geometry?.coordinates;if(!c||p.type==='country'||p.type==='state')continue;
+  const rua=[p.street,p.housenumber].filter(Boolean).join(', '),n=p.name||rua;if(!n)continue;
+  const d=[...new Set([p.name&&rua!==n?rua:'',p.locality,p.district,p.city].filter(v=>v&&v!==n&&v!=='Brasília'))].slice(0,2).join(', ')||TIPO[p.osm_key]||'';
+  const ch=junto(n+d);if(vistos.has(ch))continue;vistos.add(ch);o.push({n,d,ll:[+c[0].toFixed(5),+c[1].toFixed(5)]})}
+ sugerido.set(k,o);return o}
 /** Procura um lugar: devolve {um}, {varios, nota} ou {} quando não acha. */
 async function achar(q){
  const meus=locais(q);if(meus[0]?.p===0)return{um:meus[0]};
@@ -415,14 +429,18 @@ function ligarBusca(m){
  const ir=l=>{fechar();Q.value=l.n;Q.blur();vez++;const ll=new maplibregl.LngLat(...l.ll);
   if(!dentro(l.ll))return m.getMaxBounds().contains(ll)?(ficha(m,{ll,tit:l.n,txt:frase([l.d])+' Fica fora da área das ciclovias deste mapa.'}),m.flyTo({center:ll,zoom:15.5})):ficha(m,{ll,semPino:true,tit:l.n,txt:frase([l.d])+' Fica fora deste mapa, que cobre o Plano Piloto e 10 km em volta. Você ainda pode ver a rua.'});
   ficha(m,{ll,tit:l.n,txt:frase([l.d]),medir:true});m.flyTo({center:ll,zoom:16.5,offset:[0,-60]})};
- // enquanto digita, só a lista guardada no próprio mapa
- Q.oninput=()=>{vez++;mostrar(locais(Q.value).slice(0,5),ir)};
+ // enquanto digita: na hora, a lista guardada no próprio mapa; depois de uma pausa, as sugestões de fora
+ let pausa=0;
+ const sugerir=(campo,escolher)=>{const eu=++vez,q=campo.value.trim(),meus=locais(q).slice(0,4);mostrar(meus,escolher);clearTimeout(pausa);
+  pausa=setTimeout(async()=>{if(eu!==vez)return;const fora=await sugestoes(q,m.getCenter());if(eu!==vez||!fora.length)return;
+   const tenho=new Set(meus.map(l=>junto(l.n)));mostrar([...meus,...fora.filter(l=>!tenho.has(junto(l.n)))].slice(0,8),escolher)},450)};
+ Q.oninput=()=>sugerir(Q,ir);
  $('busca').onsubmit=e=>{e.preventDefault();const q=Q.value.trim();if(q)procurar(q,ir);else Q.focus()};
  // ----- de um lugar a outro
  const poe=(c,l)=>{fechar();vez++;VAI[c]=l&&{n:l.n,eu:l.eu,ll:new maplibregl.LngLat(...l.ll)};$(c).value=l?.n||'';$(c).blur()};
  const seguir=()=>{for(const c of['de','ate']){const q=$(c).value.trim();if(VAI[c]&&VAI[c].n===q)continue;VAI[c]=null;if(!q){fechar();limpar(m);return painel(c==='de'?'De onde você sai?':'Para onde você vai?',c==='de'?'Digite um endereço, toque no mapa ou use o botão azul para partir de onde está.':'Digite um endereço ou toque no mapa.')}
    return procurar(q,l=>{poe(c,l);seguir()})}fechar();caminho(m)};
- for(const c of['de','ate']){$(c).oninput=()=>{vez++;VAI[c]=null;$('rota').className='';mostrar(locais($(c).value).slice(0,5),l=>{poe(c,l);if(VAI.de&&VAI.ate)seguir()})}}
+ for(const c of['de','ate']){$(c).oninput=()=>{VAI[c]=null;$('rota').className='';sugerir($(c),l=>{poe(c,l);if(VAI.de&&VAI.ate)seguir()})}}
  for(const i of['q','de','ate'])$(i).onkeydown=e=>{if(e.key==='Escape')fechar()};
  const abrirRota=v=>{$('rota').hidden=!v;$('busca').hidden=$('areas').hidden=v;$('rota').className='';document.body.classList.toggle('rotando',v);medirTopo()};
  $('rota').onsubmit=e=>{e.preventDefault();seguir()};
