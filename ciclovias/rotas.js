@@ -10,7 +10,7 @@ const PISO_RUIM = 4, LADEIRA = 0.04;
 const dist = (a, b) => Math.hypot((a[0] - b[0]) * KX, (a[1] - b[1]) * KY);
 
 /** Abre o arquivo compacto. Trecho: [de, para, classe, mão única, metros, desenho]. */
-function abrir({ n, e, h }) {
+function abrir({ n, e, h, nm, r }) {
   const N = [], T = []; let x = 0, y = 0, alt = 0;
   const H = h && h.map((v) => (alt += v)); // altitude de cada esquina, em metros
   for (let i = 0; i < n.length; i += 2) N.push([(x += n[i]) / F, (y += n[i + 1]) / F]);
@@ -19,7 +19,7 @@ function abrir({ n, e, h }) {
     a += e[i]; const b = a + e[i + 1], c = e[i + 2], m = e[i + 3], q = e[i + 4]; i += 5;
     const l = [N[a]]; let u = Math.round(N[a][0] * F), w = Math.round(N[a][1] * F);
     for (let k = 0; k < q; k++, i += 2) l.push([(u += e[i]) / F, (w += e[i + 1]) / F]);
-    l.push(N[b]); T.push([a, b, (c >> 1) & 7, c & 1, m, l, c >> 4]);
+    l.push(N[b]); T.push([a, b, (c >> 1) & 7, c & 1, m, l, c >> 4, (nm && r && nm[r[T.length]]) || '']);
   }
   const V = N.map(() => []);
   T.forEach((t, i) => { if (t[2] === 3) return; V[t[0]].push(i); if (!t[3]) V[t[1]].push(i); });
@@ -100,15 +100,16 @@ function caminho(R, de, para, modo = 'ciclovia', eixao = false) {
   function refaz(k) { const o = []; while (k !== undefined) { const v = veio.get(k); o.unshift([v.t, v.x, v.y]); k = v.de; } return o; }
 }
 function montarCom(R, p) {
-  const partes = [], l = [], perfil = []; let m = 0, ruim = 0, escuro = 0;
+  const partes = [], l = [], perfil = [], nos = []; let m = 0, ruim = 0, escuro = 0;
   for (const [t, x, y] of p) {
     const g = pedaco(t, x, y), z = Math.abs(x - y), c = t[2] === 4 ? 1 : t[2] === 5 ? 3 : t[2];
+    nos.push({ m, n: t[7], z }); // esquina em que começa cada trecho, com o nome da rua
     if (R.H) { const a = R.H[t[0]], b = R.H[t[1]], n = inteiro(t) || 1; perfil.push([m, a + ((b - a) * x) / n], [m + z, a + ((b - a) * y) / n]); }
     m += z; if (t[6] & 1) ruim += z; if (t[6] & 2) escuro += z;
     if (partes.at(-1)?.c === c) { partes.at(-1).m += z; partes.at(-1).l.push(...g.slice(1)); } else partes.push({ c, m: z, l: g });
     l.push(...(l.length ? g.slice(1) : g));
   }
-  return { l, partes, m, ruim, escuro, ...subidas(perfil) };
+  return { l, partes, nos, m, ruim, escuro, ...subidas(perfil) };
 }
 /** Subida acumulada e trecho mais íngreme. O relevo vem de satélite e tem ruído de prédios e árvores:
  *  a conta usa a média de 300 m em volta de cada ponto e ignora desníveis menores que 4 m. */
