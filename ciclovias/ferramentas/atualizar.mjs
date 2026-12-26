@@ -27,10 +27,16 @@ node[highway~"traffic_signals"];
 out;
 node[crossing=traffic_signals];
 out;
+node[highway=crossing];
+out;
 nwr[amenity~"^(bicycle_parking|bicycle_rental)$"];
 out tags center;
 nwr[shop=bicycle];
 out tags center;
+nwr[amenity~"^(drinking_water|toilets|bicycle_repair_station|compressed_air)$"];
+out tags center;
+node[man_made=water_tap][drinking_water=yes];
+out;
 nwr[railway=station][station=subway];
 out tags center;
 wr[amenity=bus_station][name];
@@ -41,7 +47,7 @@ out;`;
 const cinco = (n) => +n.toFixed(5);
 
 export function converter(json) {
-  const rede = [], vias = [], pontos = [], quadras = [];
+  const rede = [], vias = [], pontos = [], quadras = [], faixas = new Map();
   const visto = new Set();
   for (const e of json.elements) {
     const t = e.tags || {};
@@ -53,15 +59,17 @@ export function converter(json) {
     }
     const lon = e.lon ?? e.center?.lon, lat = e.lat ?? e.center?.lat;
     if (lon == null || !dentro([lon, lat])) continue;
+    // travessia de pedestres: [lon, lat, 1 se tem semáforo]; fica de fora a marcada como sem pintura
+    if (t.highway === 'crossing' && !['unmarked', 'no'].includes(t.crossing) && t['crossing:markings'] !== 'no') { faixas.set(e.id, [cinco(lon), cinco(lat), +(t.crossing === 'traffic_signals' || t['crossing:signals'] === 'yes')]); continue; }
     const k = ponto(t);
     if (k && visto.has(e.type + e.id)) continue;
     if (k) visto.add(e.type + e.id);
-    if (k) pontos.push({ type: 'Feature', properties: { k, n: t.name || '', v: t.capacity || '' }, geometry: { type: 'Point', coordinates: [cinco(lon), cinco(lat)] } });
+    if (k) pontos.push({ type: 'Feature', properties: { k, n: t.name || '', v: t.capacity || '', ...(t.opening_hours && ['agua', 'banheiro', 'conserto', 'oficina'].includes(k) ? { h: t.opening_hours } : {}), ...(k === 'banheiro' && t.wheelchair === 'yes' ? { a: 1 } : {}), ...(k === 'conserto' && t.amenity === 'compressed_air' ? { ar: 1 } : {}) }, geometry: { type: 'Point', coordinates: [cinco(lon), cinco(lat)] } });
     else if (t.place && t.name) quadras.push([t.name, cinco(lon), cinco(lat)]);
   }
   // a rede inteira entra na conta, para a borda da área não parecer fim de ciclovia
   const av = avisos(json.elements, rede);
-  return { data: (json.osm3s?.timestamp_osm_base || new Date().toISOString()).slice(0, 10), area: AREA, vias, pontos, quadras, avisos: av, passeios: passeios(rede, av), ruas: montarRuas(json.elements, rede) };
+  return { data: (json.osm3s?.timestamp_osm_base || new Date().toISOString()).slice(0, 10), area: AREA, vias, pontos, quadras, faixas: [...faixas.values()], avisos: av, passeios: passeios(rede, av), ruas: montarRuas(json.elements, rede) };
 }
 
 export function gravar({ ruas, ...d }, destino = DESTINO) {
