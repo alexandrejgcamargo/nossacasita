@@ -107,3 +107,9 @@ Segurar o dedo no mapa durante o Seguir abre só o balão "Ver a rua aqui" (Stre
 O mapa acompanha a posição a cada sinal do GPS, com zoom mínimo de 17. Se a pessoa arrastar ou usar a pinça, o mapa fica onde ela deixou por 8 s e depois volta a acompanhar.
 
 Por padrão o mapa gira para o rumo do caminho logo à frente (dos 4 aos 38 m adiante na linha, não a bússola do aparelho), com o marcador mais embaixo para sobrar mapa adiante. O botão do canto de cima à esquerda alterna entre "Mapa gira" e "Norte travado"; a escolha fica em `ciclovias-norte`. Ao sair do Seguir o mapa volta ao norte.
+
+## Modo foco e simulação
+
+O modo foco (`body.foco`, guardado em `ciclovias-foco`) usa o fundo escuro e deixa na tela só o que serve para ir de um lugar a outro: some a fileira de bairros, o menu fica com Caminho, Salvos e Mais, o resumo do caminho vira três frases e os tipos de trajeto e botões secundários ficam atrás de "Mais opções". No mapa, somem os pontos de apoio e as faixas de pedestre fora do caminho; no Seguir, some a linha "Depois". Liga sozinho ao escolher uma pessoa marcada com `foco:true` em `QUEM` e desliga ao escolher outra; também há o botão na Legenda e em Mais. Os créditos das fontes continuam em Mais, Legenda.
+
+"Simular trajeto" faz o marcador percorrer a linha do caminho (20 m a cada 0,4 s) com a mesma tela do Seguir, sem GPS, sem voz e sem registrar distância. O botão "Ver a rua deste ponto" abre o Street View em outra aba, já virado para o rumo do caminho; a simulação para enquanto a aba do mapa está escondida. O Street View não é embutido na página: os termos da Google Maps Platform (3.2.3(e)) não permitem o conteúdo deles junto de mapa que não seja Google.
