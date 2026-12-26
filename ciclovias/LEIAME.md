@@ -84,6 +84,13 @@ O caminho é uma linha fina de borda escura (`fio` em `index.html`), com a cor d
 - **Feriados do Eixão**: `FERIADOS` traz os de 2027, tirados de lista do Metrópoles de 24/12/2026 (a portaria do GDF ainda não tinha saído). Carnaval e Corpus Christi ficaram de fora de propósito. O funcionamento "aos domingos e feriados, das 6h às 18h" está no art. 3º do Plano de Uso e Ocupação do Eixão do Lazer, do DER-DF. Atualize a lista a cada ano.
 - **Cores vizinhas**: botões que se encostam, lado a lado ou um sobre o outro, nunca têm a mesma cor. Uma faixa escura separa o menu de baixo da ficha. O tipo de caminho escolhido leva "✓" além do azul.
 
+### Avatares, distância da semana e layout do caminho
+- **Fundo**: o mapa abre no modo desenhado. O satélite só volta para quem tocar no botão de troca (chave `ciclovias-fundo2`).
+- **Quem usa**: na primeira visita, a pessoa escolhe o avatar (`QUEM`) ou entra como visitante. A escolha fica no aparelho (`ciclovias-quem`).
+- **Distância**: com o Seguir ligado, o mapa soma o que foi percorrido (sinal com erro de até 40 m, passos de 4 a 250 m, até 50 km/h) na semana de segunda a domingo (`ciclovias-km`). Não há servidor: cada aparelho guarda a do dono. "Enviar minha semana", em Salvos > Distância da semana, gera um link `?km=` que leva os números para o outro aparelho. Na primeira abertura da semana aparece o resumo da anterior.
+- **Imagens**: `imagens/avatar-xan.webp`, `imagens/avatar-isa.webp` e `imagens/autopropelido.webp` substituem os desenhos provisórios assim que existirem; não é preciso mexer no código.
+- **Tipos de trajeto**: uma linha por tipo, com tempo, distância e subida; o botão Seguir ocupa a largura toda.
+
 ## Licenças
 
 - Dados: © colaboradores do OpenStreetMap, ODbL. Mantenha o crédito visível no mapa. A cópia em `dados/` segue a mesma licença.
