@@ -15,7 +15,7 @@ jobs:
           node-version: 22
       - run: node ciclovias/ferramentas/atualizar.mjs || test -s bruto.json
       - run: |
-          gzip -9 bruto.json && git add bruto.json.gz
+          gzip -9f bruto.json && git add bruto.json.gz
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Dados brutos (temporário)" && git push
