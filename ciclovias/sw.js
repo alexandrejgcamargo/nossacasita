@@ -2,7 +2,7 @@
 // Este arquivo vale só para /ciclovias/ e usa gavetas com nome próprio: nunca mexe na cópia da casita.
 const PAGINA = 'ciclovias-pagina-v1', MAPA = 'ciclovias-mapa-v1', BAIXADO = 'ciclovias-baixado-v1', TETO = 700;
 const BLOCO = /\/\d+\/\d+\/\d+\.\w+$/;
-const FIXOS = ['./', 'rotas.js', 'dados/dados.js', 'dados/ruas.json', 'lib/maplibre-gl.js', 'lib/maplibre-gl.css', 'fontes/urbanist.woff2', 'fontes/reddit-sans.woff2', 'imagens/segurar.webp', 'imagens/longe.webp', 'icone.svg', 'manifest.webmanifest'];
+const FIXOS = ['./', 'rotas.js', 'dados/dados.js', 'dados/ruas.json', 'lib/maplibre-gl.js', 'lib/maplibre-gl.css', 'fontes/urbanist.woff2', 'fontes/reddit-sans.woff2', 'imagens/segurar.webp', 'imagens/longe.webp', 'imagens/avatar-xan.webp', 'imagens/avatar-isa.webp', 'imagens/autopropelido.webp', 'icone.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(PAGINA).then((c) => Promise.allSettled(FIXOS.map((u) => c.add(u))))); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys()

@@ -172,7 +172,7 @@ const BONECO={xan:'<path fill="#1F4D9B" d="M0 0h48v48H0z"/><path fill="#5E3724" 
 const MOTO='<g transform="translate(64 0) scale(-1 1)"><path fill="#1A1A1A" d="M3 9h12v10H3z"/><path fill="#1A1A1A" d="M12 4h11v3H12z"/><path fill="#9AA0A6" d="M14 7h5l4 26h-7z"/><path fill="#9AA0A6" d="M18 29h28v6H18z"/><path fill="#CFE0EE" d="M33 18h18l2 14H33z"/><path fill="#B5683A" d="M31 12h23v6H31z"/><path fill="#F2EBDD" d="M19 34h27l8-13-3-2-7 11H19z"/><circle cx="13" cy="39" r="8" fill="#1A1A1A"/><circle cx="52" cy="39" r="8" fill="#1A1A1A"/><circle cx="13" cy="39" r="3" fill="#B9BDBF"/><circle cx="52" cy="39" r="3" fill="#B9BDBF"/></g>';
 /** Imagem de imagens/<arquivo>; se o arquivo não existe, entra o desenho reserva. */
 function figura(arquivo,reserva,w,h,alt){const i=new Image(w,h);i.alt=alt;i.style.display='block';i.onerror=()=>{i.onerror=null;i.src='data:image/svg+xml,'+encodeURIComponent(reserva)};i.src='imagens/'+arquivo;return i}
-const avatar=(k,t)=>{const i=new Image(t,t);i.alt='';i.style.display='block';i.src='data:image/svg+xml,'+encodeURIComponent(svg(BONECO[k],'0 0 48 48',t,t));return i};
+const avatar=(k,t)=>figura('avatar-'+k+'.webp',svg(BONECO[k],'0 0 48 48',t,t),t,t,'');
 let moto;const novaMoto=()=>{const e=document.createElement('div');e.style.cssText='display:grid;justify-items:center';if(QUEM[quem]){const a=avatar(quem,30);a.style.cssText='display:block;border-radius:50%;margin-bottom:-4px';e.append(a)}e.append(figura('autopropelido.webp',svg(MOTO,'0 0 64 48',64,48),64,48,''));return new maplibregl.Marker({element:e,anchor:'bottom'})};
 // ----- distância por semana (segunda a domingo, no horário de Brasília)
 const segunda=(dia=agoraDF().dia,menos=0)=>{const d=new Date(dia+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7-7*menos);return d.toISOString().slice(0,10)};
@@ -433,7 +433,7 @@ function passo(m,p){
   :{d:emKm(falta),t:'Siga em frente até a chegada',a:seg.fora?'Você parece fora da linha do caminho.':'',falta:'Faltam '+emKm(falta)+' · cerca de '+minutos(falta,modo)+' min'});
  // ao começar, aproxima um pouco; depois respeita o zoom que a pessoa escolher com a pinça
  if(!seg.perto){seg.perto=true;m.easeTo({center:ll,zoom:Math.max(m.getZoom(),17.2),duration:900,offset:[0,30]})}else
- if(Date.now()-seg.livre>8000)m.easeTo({center:ll,zoom:Math.max(m.getZoom(),16.5),duration:800,offset:[0,30]})}
+ if(Date.now()-seg.livre>8000)m.easeTo({center:ll,zoom:Math.max(m.getZoom(),17),duration:1000,easing:t=>t,offset:[0,30]})} // 8 s depois de a pessoa mexer no mapa, ele volta a acompanhar de perto
 /** Começo de uma linha, até `m` metros. */
 function ate(l,m){const o=[l[0]];let s=0;for(let k=1;k<l.length;k++){const z=ROTAS.dist(l[k-1],l[k]);if(s+z>=m){const f=z?(m-s)/z:0;o.push([l[k-1][0]+f*(l[k][0]-l[k-1][0]),l[k-1][1]+f*(l[k][1]-l[k-1][1])]);break}o.push(l[k]);s+=z}return o}
 /** Encerra o acompanhamento. Sem `fica`, volta ao resumo do caminho. */
@@ -701,7 +701,7 @@ estilo().then(s=>{
  bF.onclick=()=>{bF.firstChild.style.transform='rotate('+(giro+=90)+'deg)';fundo(!sat)};
  const busca=BUSCA=ligarBusca(m),fecharLista=busca.fechar,acabouDeSegurar=ligarSegurar(m);
  m.on('click',e=>{if(seg||acabouDeSegurar())return;fecharLista();if(!busca.toque(e.lngLat))abrir(m,e)});
- m.on('dragstart',()=>{fecharLista();if(seg)seg.livre=Date.now()});
+ m.on('dragstart',()=>{fecharLista();if(seg)seg.livre=Date.now()});m.on('zoomstart',e=>{if(seg&&e.originalEvent)seg.livre=Date.now()});
  document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{limpar(m);fecharLista();$('ficha').hidden=true;m.fitBounds(AREAS[b.dataset.ir],{padding:{top:120,bottom:60,left:10,right:60}})});
  $('fechar').onclick=()=>{if(passoAtual>=0)return tour(PASSOS.length);if(seg)return parar(m);if(ponto0?.caminho)return $('fecharRota').click();limpar(m);$('ficha').hidden=true};
  for(const[b,f]of[['bLeg',legenda],['bPas',passeios],['bSal',verSalvos],['bApo',verApoio]])$(b).onclick=()=>{fecharLista();busca.abrirRota(false);f(m)};

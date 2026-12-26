@@ -102,4 +102,6 @@ O caminho é uma linha fina de borda escura (`fio` em `index.html`), com a cor d
 
 Com o Seguir ligado, o mapa aproxima um pouco (zoom 17,2 na primeira posição; depois vale o zoom que a pessoa escolher com a pinça) e o canto de cima à direita mostra o próximo passo: sinal, distância e o que fazer. O próximo passo é o que vier primeiro no caminho, curva ou aviso (cruzamento, faixa de pedestres, fim de ciclovia); a faixa azul embaixo do cartão diz o que vem depois. "Pare e olhe" aparece nos cruzamentos sem semáforo informado no OpenStreetMap; o dado não foi conferido na rua.
 
-Segurar o dedo no mapa durante o Seguir abre só o balão "Ver a rua aqui" (Street View em outra aba), sem mexer no caminho. Sair do Seguir continua sendo apenas pelo botão de segurar 1,2 s. Os avatares de Xan (capacete branco) e Isa (capacete rosa) são desenhados no próprio código (`BONECO`), sem arquivo de imagem.
+Segurar o dedo no mapa durante o Seguir abre só o balão "Ver a rua aqui" (Street View em outra aba), sem mexer no caminho. Sair do Seguir continua sendo apenas pelo botão de segurar 1,2 s. Os avatares e o autopropelido vêm de `imagens/avatar-xan.webp`, `avatar-isa.webp` e `autopropelido.webp` (ilustrações geradas por Xan; no avatar do Xan o capacete foi trocado para branco e os dois ganharam fundo de cor). Se um arquivo faltar, entra o desenho reserva do código (`BONECO`, `MOTO`).
+
+O mapa acompanha a posição a cada sinal do GPS, com zoom mínimo de 17. Se a pessoa arrastar ou usar a pinça, o mapa fica onde ela deixou por 8 s e depois volta a acompanhar.
