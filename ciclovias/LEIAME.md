@@ -64,6 +64,12 @@ Regra das cores: tudo o que se toca tem cor própria; papel e cinza ficam para t
 
 O caminho é uma linha fina de borda escura (`fio` em `index.html`), com a cor do tipo de via: azul-céu em ciclovia, branco em rua até 40 km/h, magenta em via acima de 40, amarelo no Eixão. Setas mostram o sentido. Os outros tipos de caminho aparecem pontilhados. No modo Seguir, o trecho já percorrido fica cinza.
 
+### Faixas de pedestre, caminhos salvos e créditos
+
+- **Faixas de pedestre**: `highway=crossing` do OpenStreetMap, menos as marcadas como sem pintura. Verde quando há semáforo. Aparecem a partir da aproximação 14,5.
+- **Caminhos salvos**: guardados em `ciclovias-caminhos`, só no aparelho. Quem partiu de "Onde estou" salva só a chegada.
+- **Créditos**: saíram do rodapé e ficam na Legenda. Não apague: OpenStreetMap, OpenFreeMap e Esri exigem o crédito ao alcance de quem usa o mapa.
+
 ## Licenças
 
 - Dados: © colaboradores do OpenStreetMap, ODbL. Mantenha o crédito visível no mapa. A cópia em `dados/` segue a mesma licença.
