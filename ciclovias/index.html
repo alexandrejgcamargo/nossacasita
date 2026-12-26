@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ciclovias do Plano Piloto com visão de rua</title>
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<style>
+:root{--ink:#17231b;--azul:#1467C8;--laranja:#E8751A;--papel:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+#map{position:absolute;inset:0}
+button,a.b{font:inherit;font-weight:600;min-height:44px;border-radius:10px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+#topo{position:absolute;top:10px;left:10px;right:60px;display:flex;gap:8px;flex-wrap:wrap;z-index:2;pointer-events:none}
+#topo>*{pointer-events:auto}
+.grupo{display:flex;background:var(--papel);border-radius:10px;box-shadow:0 1px 6px #0005;overflow:hidden}
+.grupo button{border:0;background:none;color:var(--ink);padding:0 14px;border-radius:0}
+#q{border:0;font:inherit;width:190px;padding:0 12px;min-height:44px;background:none;color:var(--ink)}#q:focus{outline:3px solid #ffb703;outline-offset:-3px}#busca button{border-left:1px solid #dde3de}
+.grupo button+button{border-left:1px solid #dde3de}
+.grupo button[aria-pressed=true]{background:var(--azul);color:#fff}
+#ficha{position:absolute;z-index:3;left:10px;bottom:58px;width:min(380px,calc(100% - 20px));background:var(--papel);border-radius:14px;box-shadow:0 2px 14px #0006;padding:16px}
+#ficha h1{font-size:18px;line-height:1.25;margin:0 36px 4px 0}#ficha p{margin:0 0 12px;color:#46554b;font-size:15px}
+#fechar{position:absolute;top:6px;right:6px;width:44px;border:0;background:none;font-size:22px;color:#46554b}
+.acoes{display:grid;gap:8px}
+a.b{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:8px 14px;border:2px solid var(--azul);color:var(--azul)}
+a.b.p{background:var(--azul);color:#fff}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}.leg span{display:flex;align-items:center;gap:6px}
+.leg i{width:26px;height:0;border-top:5px solid var(--azul)}.leg i.c{border-top-style:dashed}.leg i.f{border-color:var(--laranja)}.leg b{width:12px;height:12px;border-radius:50%;margin:0 7px}
+#aviso{position:absolute;z-index:4;top:204px;left:10px;right:10px;margin:auto;max-width:420px;background:#7a1f14;color:#fff;border-radius:10px;padding:10px 14px}
+#cred{position:absolute;z-index:2;left:0;right:0;bottom:0;background:#fffd;padding:3px 10px;font-size:11px;line-height:1.35}#cred a{color:inherit}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="map"></div>
+<div id="topo">
+ <div class="grupo" role="group" aria-label="Fundo do mapa"><button id="bSat" aria-pressed="true">Satélite</button><button id="bMapa" aria-pressed="false">Mapa</button></div>
+ <form id="busca" class="grupo" role="search"><input id="q" list="lq" placeholder="Quadra: SQS 308" aria-label="Buscar quadra" autocomplete="off"><button>Ir</button><datalist id="lq"></datalist></form>
+ <div class="grupo" role="group" aria-label="Ir para"><button data-ir="norte">Asa Norte</button><button data-ir="sul">Asa Sul</button><button data-ir="sudoeste">Sudoeste</button></div>
+</div>
+<div id="aviso" role="status" hidden></div>
+<section id="ficha" aria-live="polite">
+ <button id="fechar" aria-label="Fechar">×</button>
+ <h1 id="tit">Toque no mapa para ver a rua</h1>
+ <p id="txt">Escolha um ponto da ciclovia ou da rua. O Street View abre em outra aba, já virado no sentido da via quando o ponto é uma ciclovia.</p>
+ <div class="acoes" id="acoes" hidden>
+  <a class="b p" id="sv" target="_blank" rel="noopener">Ver a rua no Street View</a>
+  <a class="b" id="ml" target="_blank" rel="noopener">Ver fotos no Mapillary</a>
+ </div>
+ <div class="leg" id="leg"></div>
+</section>
+<div id="cred"><a href="../"><b>Voltar ao site</b></a> · Satélite: Esri, Vantor, Earthstar Geographics, comunidade GIS. Base: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © OpenMapTiles. Ciclovias: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a> (ODbL), cópia de <span id="data"></span></div>
+<script src="lib/maplibre-gl.js"></script>
+<script src="dados/dados.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const {vias:VIAS,pontos:PONTOS,quadras:QUADRAS,area:AREA}=window.DADOS;
+const dentro=([x,y])=>{let r=false;for(let i=1;i<AREA.length;i++){const[a,b]=AREA[i-1],[c,d]=AREA[i];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)r=!r}return r};
+const fc=features=>({type:'FeatureCollection',features});
+const LIM=[[-47.955,-15.86],[-47.85,-15.725]];
+const AREAS={norte:[[-47.905,-15.79],[-47.868,-15.737]],sul:[[-47.932,-15.84],[-47.882,-15.796]],sudoeste:[[-47.937,-15.812],[-47.912,-15.785]]};
+const NOMES={ciclovia:'Ciclovia separada dos carros',compartilhada:'Caminho dividido com pedestres',ciclofaixa:'Ciclofaixa pintada na rua',ciclorrota:'Ciclorrota, dividida com os carros'};
+const LUGAR={oficina:'Loja ou oficina',bicicletario:'Bicicletário',estacao:'Estação de bicicleta compartilhada'};
+const PISO={asphalt:'asfalto',concrete:'concreto',paved:'pavimentado',paving_stones:'bloquete',unpaved:'sem pavimento',ground:'terra',dirt:'terra'};
+let some;const aviso=t=>{$('aviso').textContent=t;$('aviso').hidden=!t;clearTimeout(some);if(t)some=setTimeout(()=>aviso(''),9000)};
+const SAT={type:'raster',tileSize:256,maxzoom:19,tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],attribution:'Imagem: Esri, Vantor, Earthstar Geographics e comunidade GIS'};
+// a legenda mostra só o que existe nos dados
+$('leg').innerHTML=[['ciclovia','<i></i>Ciclovia'],['compartilhada','<i class="c"></i>Dividida com pedestres'],['ciclofaixa','<i class="f"></i>Ciclofaixa'],['ciclorrota','<i class="f c"></i>Ciclorrota']].filter(([t])=>VIAS.some(v=>v.properties.t===t)).concat([['bicicletario','<b style="background:#5B3FA8"></b>Bicicletário'],['oficina','<b style="background:#C2185B"></b>Loja ou oficina'],['estacao','<b style="background:#00796B"></b>Bicicleta compartilhada']].filter(([t])=>PONTOS.some(v=>v.properties.k===t))).map(x=>'<span>'+x[1]+'</span>').join('');
+$('data').textContent=window.DADOS.data.split('-').reverse().join('/');
+let sat=true,pino;
+async function estilo(){
+ let s;
+ try{const r=await fetch('https://tiles.openfreemap.org/styles/liberty');if(!r.ok)throw 0;s=await r.json()}
+ catch{s={version:8,sources:{},layers:[]};aviso('Os nomes de ruas e quadras não carregaram. O satélite e as ciclovias continuam funcionando.')}
+ s.layers=s.layers.filter(l=>l.type!=='fill-extrusion');
+ s.layers=[...s.layers.filter(l=>l.type!=='symbol'),...s.layers.filter(l=>l.type==='symbol')];
+ const i=s.layers.findIndex(l=>l.type==='symbol'),k=i<0?s.layers.length:i;
+ s.sources.sat=SAT;
+ s.sources.ciclo={type:'geojson',data:fc(VIAS)};s.sources.pontos={type:'geojson',data:fc(PONTOS)};
+ s.sources.mascara={type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[-49,-17],[-46,-17],[-46,-14],[-49,-14],[-49,-17]],AREA]}}};
+ s.sources.quadras={type:'geojson',data:{type:'FeatureCollection',features:QUADRAS.map(([n,x,y])=>({type:'Feature',properties:{n},geometry:{type:'Point',coordinates:[x,y]}}))}};
+ const AZUL='#1467C8',LARANJA='#E8751A';
+ const larg=f=>['interpolate',['linear'],['zoom'],12,2*f,15,4*f,18,8*f];
+ const linha=(id,t,cor,tr)=>({id,type:'line',source:'ciclo',filter:['==',['get','t'],t],layout:{'line-join':'round','line-cap':tr?'butt':'round'},paint:{'line-color':cor,'line-width':larg(1),...(tr?{'line-dasharray':tr}:{})}});
+ s.layers.splice(k,0,{id:'sat',type:'raster',source:'sat'},
+  {id:'borda',type:'line',source:'ciclo',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#fff','line-width':larg(1.7)}},
+  linha('l1','ciclovia',AZUL),linha('l2','compartilhada',AZUL,[1.5,1]),linha('l3','ciclofaixa',LARANJA),linha('l4','ciclorrota',LARANJA,[1.5,1]),
+  {id:'mascara',type:'fill',source:'mascara',paint:{'fill-color':'#0d1712','fill-opacity':.6}});
+ s.layers.push({id:'poi',type:'circle',source:'pontos',minzoom:13.5,paint:{'circle-radius':['interpolate',['linear'],['zoom'],13.5,4,17,9],'circle-color':['match',['get','k'],'oficina','#C2185B','estacao','#00796B','#5B3FA8'],'circle-stroke-color':'#fff','circle-stroke-width':2}});
+ // nomes das quadras aparecem mais cedo que no mapa de base
+ if(s.glyphs)s.layers.push({id:'quadras',type:'symbol',source:'quadras',minzoom:13.6,layout:{'text-field':['get','n'],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],13.6,11,17,17],'text-padding':4},paint:{'text-color':'#17231b','text-halo-color':'#fff','text-halo-width':1.6}});
+ for(const l of s.layers)if(l.id==='label_other')l.filter=['all',l.filter,['match',['get','class'],['suburb'],true,false]];
+ return s}
+function rotulos(m){for(const l of m.getStyle().layers)if(l.type==='symbol'&&l.layout?.['text-field']){
+  orig[l.id]??=[l.paint?.['text-color'],l.paint?.['text-halo-color'],l.paint?.['text-halo-width']];const o=orig[l.id];
+  m.setPaintProperty(l.id,'text-color',sat?'#fff':o[0]);m.setPaintProperty(l.id,'text-halo-color',sat?'#10201a':o[1]);m.setPaintProperty(l.id,'text-halo-width',sat?1.6:o[2])}}
+const orig={};
+const rumo=(a,b)=>{const r=Math.PI/180,d=(b[0]-a[0])*r,p=a[1]*r,q=b[1]*r;return(Math.atan2(Math.sin(d)*Math.cos(q),Math.cos(p)*Math.sin(q)-Math.sin(p)*Math.cos(q)*Math.cos(d))/r+360)%360};
+// trecho mais próximo do toque, em pixels de tela
+function trecho(m,pt,f){let melhor=null;const g=f.geometry,ls=g.type==='LineString'?[g.coordinates]:g.coordinates;
+ for(const l of ls)for(let i=1;i<l.length;i++){const a=m.project(l[i-1]),b=m.project(l[i]),dx=b.x-a.x,dy=b.y-a.y,q=dx*dx+dy*dy;if(!q)continue;
+  const t=Math.max(0,Math.min(1,((pt.x-a.x)*dx+(pt.y-a.y)*dy)/q)),x=a.x+t*dx,y=a.y+t*dy,d=Math.hypot(pt.x-x,pt.y-y);
+  if(!melhor||d<melhor.d)melhor={d,ll:m.unproject([x,y]),h:rumo(l[i-1],l[i])}}return melhor}
+const quadraPerto=ll=>{const b=QUADRAS.map(([n,x,y])=>[n,ll.distanceTo(new maplibregl.LngLat(x,y))]).sort((a,b)=>a[1]-b[1])[0];return b[1]<300?'perto de: '+b[0]:''};
+function abrir(m,e){
+ const p=e.point,R=14;let alvo=null;
+ if(!dentro([e.lngLat.lng,e.lngLat.lat])){pino?.remove();$('tit').textContent='Fora da área deste mapa';$('txt').textContent='Este mapa cobre Asa Norte, Asa Sul e Sudoeste.';$('acoes').hidden=true;$('leg').hidden=true;$('ficha').hidden=false;return}
+ const ponto=m.getLayer('poi')&&m.queryRenderedFeatures([[p.x-R,p.y-R],[p.x+R,p.y+R]],{layers:['poi']})[0];
+ if(!ponto)for(const f of m.queryRenderedFeatures([[p.x-R,p.y-R],[p.x+R,p.y+R]],{layers:['l1','l2','l3','l4']})){const t=trecho(m,p,f);if(t&&(!alvo||t.d<alvo.d))alvo={...t,p:f.properties}}
+ const ll=alvo?alvo.ll:ponto?new maplibregl.LngLat(...ponto.geometry.coordinates):e.lngLat,la=ll.lat.toFixed(6),lo=ll.lng.toFixed(6);
+ (pino??=new maplibregl.Marker({color:'#d62828'})).setLngLat(ll).addTo(m);
+ const perto=quadraPerto(ll);$('tit').textContent=ponto?(ponto.properties.n||LUGAR[ponto.properties.k]):alvo?(alvo.p.n||NOMES[alvo.p.t]):'Ponto fora de ciclovia';
+ $('txt').textContent=ponto?[ponto.properties.n&&LUGAR[ponto.properties.k],ponto.properties.v&&ponto.properties.v+' vagas',perto].filter(Boolean).join(' · '):alvo?[alvo.p.n&&NOMES[alvo.p.t],PISO[alvo.p.s]&&'piso: '+PISO[alvo.p.s],alvo.p.l==='yes'?'iluminada':alvo.p.l==='no'?'sem iluminação':'',perto].filter(Boolean).join(' · '):[perto,'abre a foto de rua mais próxima'].filter(Boolean).join(' · ');
+ const u=new URL('https://www.google.com/maps/@');u.search=new URLSearchParams({api:1,map_action:'pano',viewpoint:la+','+lo,...(alvo?{heading:Math.round(alvo.h)}:{})});
+ $('sv').href=u;$('ml').href='https://www.mapillary.com/app/?lat='+la+'&lng='+lo+'&z=17';
+ $('acoes').hidden=false;$('leg').hidden=true;$('ficha').hidden=false}
+if(location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+estilo().then(s=>{
+ const m=window.mapa=new maplibregl.Map({container:'map',style:s,bounds:[[-47.94,-15.842],[-47.865,-15.737]],maxBounds:LIM,maxZoom:19,hash:true,attributionControl:false,locale:{'NavigationControl.ZoomIn':'Aproximar','NavigationControl.ZoomOut':'Afastar','NavigationControl.ResetBearing':'Voltar o norte para cima','GeolocateControl.FindMyLocation':'Onde estou','GeolocateControl.LocationNotAvailable':'Localização indisponível'}});
+ m.addControl(new maplibregl.NavigationControl(),'top-right');
+ const g=new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true},trackUserLocation:true});m.addControl(g,'top-right');
+ g.on('outofmaxbounds',()=>aviso('Você está fora da área deste mapa.'));g.on('error',()=>aviso('Não consegui obter sua localização. Veja a permissão no navegador.'));
+ m.on('load',()=>rotulos(m));
+ m.on('click',e=>abrir(m,e));
+ const fundo=v=>{sat=v;$('bSat').setAttribute('aria-pressed',v);$('bMapa').setAttribute('aria-pressed',!v);m.setLayoutProperty('sat','visibility',v?'visible':'none');rotulos(m)};
+ $('bSat').onclick=()=>fundo(true);$('bMapa').onclick=()=>fundo(false);
+ document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{$('ficha').hidden=true;m.fitBounds(AREAS[b.dataset.ir],{padding:{top:170,bottom:60,left:10,right:50}})});
+ $('lq').innerHTML=QUADRAS.map(q=>q[0]).sort().map(n=>'<option value="'+n.replace(/"/g,'')+'">').join('');
+ const norm=t=>t.normalize('NFD').replace(/[^\w]/g,'').toUpperCase();
+ $('busca').onsubmit=e=>{e.preventDefault();const t=norm($('q').value);if(!t)return;const h=QUADRAS.find(q=>norm(q[0])===t)||QUADRAS.find(q=>norm(q[0]).includes(t));
+  if(!h)return aviso('Não achei essa quadra. Tente, por exemplo, SQN 208.');aviso('');$('q').blur();$('ficha').hidden=true;m.flyTo({center:[h[1],h[2]],zoom:16})};
+ $('fechar').onclick=()=>{$('ficha').hidden=true;pino?.remove()};
+});
+}
+</script></body></html>

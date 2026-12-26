@@ -1,0 +1,70 @@
+// Baixa as ciclovias direto do OpenStreetMap e grava a cópia usada pelo mapa.
+//   node ciclovias/ferramentas/atualizar.mjs                 baixa e grava
+//   node ciclovias/ferramentas/atualizar.mjs exportado.json  usa um JSON salvo no overpass-turbo.eu
+import { readFileSync, writeFileSync } from 'node:fs';
+import { AREA, dentro, classificar, ponto } from './regras.mjs';
+
+const DESTINO = new URL('../dados/dados.js', import.meta.url);
+const SERVIDOR = 'https://overpass-api.de/api/interpreter';
+const xs = AREA.map((p) => p[0]), ys = AREA.map((p) => p[1]);
+export const CONSULTA = `[out:json][timeout:90][bbox:${Math.min(...ys)},${Math.min(...xs)},${Math.max(...ys)},${Math.max(...xs)}];
+(
+  way[highway=cycleway];
+  way[highway][~"^cycleway(:left|:right|:both)?$"~"^(track|lane|shared_lane|share_busway|opposite_track|opposite_lane|opposite_share_busway)$"];
+  way[highway~"^(path|footway|pedestrian)$"][bicycle=designated];
+  way[highway~"^(path|footway|pedestrian)$"][segregated];
+  way[highway][cyclestreet=yes];
+  way[highway][bicycle_road=yes];
+);
+out tags geom;
+nwr[amenity~"^(bicycle_parking|bicycle_rental)$"];
+out tags center;
+nwr[shop=bicycle];
+out tags center;
+node[place~"^(neighbourhood|quarter)$"][name];
+out;`;
+
+const cinco = (n) => +n.toFixed(5);
+
+export function converter(json) {
+  const vias = [], pontos = [], quadras = [];
+  for (const e of json.elements) {
+    const t = e.tags || {};
+    if (e.type === 'way' && e.geometry) {
+      const tipo = classificar(t), c = e.geometry.filter(Boolean).map((p) => [cinco(p.lon), cinco(p.lat)]);
+      if (tipo && c.length > 1 && c.some(dentro)) vias.push({ type: 'Feature', properties: { t: tipo, n: t.name || '', s: t.surface || '', l: t.lit || '' }, geometry: { type: 'LineString', coordinates: c } });
+      continue;
+    }
+    const lon = e.lon ?? e.center?.lon, lat = e.lat ?? e.center?.lat;
+    if (lon == null || !dentro([lon, lat])) continue;
+    const k = ponto(t);
+    if (k) pontos.push({ type: 'Feature', properties: { k, n: t.name || '', v: t.capacity || '' }, geometry: { type: 'Point', coordinates: [cinco(lon), cinco(lat)] } });
+    else if (t.place && t.name) quadras.push([t.name, cinco(lon), cinco(lat)]);
+  }
+  return { data: (json.osm3s?.timestamp_osm_base || new Date().toISOString()).slice(0, 10), area: AREA, vias, pontos, quadras };
+}
+
+export function gravar(d, destino = DESTINO) {
+  let antes = null;
+  try { antes = JSON.parse(readFileSync(destino, 'utf8').replace(/^[^{]*/, '').replace(/;\s*$/, '')); } catch {}
+  // Proteção: resposta vazia ou muito menor que a anterior não substitui a cópia boa.
+  for (const k of ['vias', 'pontos', 'quadras']) {
+    if (!d[k].length || (antes && d[k].length < antes[k].length * 0.5)) throw new Error(`"${k}" veio com ${d[k].length} itens (antes: ${antes?.[k].length ?? 0}). Cópia anterior mantida.`);
+  }
+  writeFileSync(destino, `/* © colaboradores do OpenStreetMap, licença ODbL: openstreetmap.org/copyright */\nwindow.DADOS=${JSON.stringify(d)};\n`);
+  console.log(`Gravado: ${d.vias.length} vias, ${d.pontos.length} pontos, ${d.quadras.length} quadras (${d.data}).`);
+}
+
+async function baixar() {
+  const quem = process.env.GITHUB_REPOSITORY ? ` (+https://github.com/${process.env.GITHUB_REPOSITORY})` : '';
+  const r = await fetch(SERVIDOR, { method: 'POST', headers: { 'User-Agent': 'mapa-ciclovias-plano-piloto/1.0' + quem, Accept: 'application/json' }, body: new URLSearchParams({ data: CONSULTA }), signal: AbortSignal.timeout(120000) });
+  if (!r.ok) throw new Error(`O servidor do OpenStreetMap respondeu ${r.status}. Tente de novo em algumas horas.`);
+  const j = await r.json();
+  if (j.remark) throw new Error(j.remark);
+  return j;
+}
+
+if (process.argv[1]?.endsWith('atualizar.mjs')) {
+  try { gravar(converter(process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : await baixar())); }
+  catch (e) { console.error(e.message); process.exit(1); }
+}

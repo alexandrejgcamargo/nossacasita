@@ -60,6 +60,8 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Firebase e jsdelivr seguem direto
+  // O mapa de ciclovias é uma página à parte: não pode virar a cópia do app sem internet.
+  if (url.pathname.startsWith(new URL("ciclovias/", self.registration.scope).pathname)) return;
   if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html")) {
     e.respondWith(pagina(req, e));
     return;
